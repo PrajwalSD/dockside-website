@@ -1,0 +1,83 @@
+---
+import { shelfShowcase as shelves } from '~/data/shelf-showcase';
+---
+
+<section id="shelf-sources" class="shelf-showcase" aria-label="Make Dockside your own">
+  <shelf-screenshot-strip>
+    <div class="shelf-frame">
+      <button type="button" class="shelf-chevron shelf-previous" data-shelf-direction="-1" aria-label="Previous shelf" aria-controls="shelf-strip-viewport">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="m14 6-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
+      <div id="shelf-strip-viewport" class="shelf-strip" tabindex="0" role="region" aria-label="Shelf examples. Use the arrow keys or choose an example below." aria-busy="false" data-active-shelf={shelves[0].id}>
+        <div class="shelf-track">
+          {[0, 1, 2].map((copy) => (
+            <div class="shelf-group" data-primary={copy === 1 ? '' : undefined} aria-hidden={copy === 1 ? undefined : 'true'}>
+              {shelves.map(({ id, image, title, alt }) => (
+                <figure class="shelf-shot" data-shelf-id={id}>
+                  <img src={image} alt={copy === 1 ? alt : ''} width="950" height="176" decoding="async" />
+                  <figcaption class="sr-only">{title}</figcaption>
+                </figure>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <button type="button" class="shelf-chevron shelf-next" data-shelf-direction="1" aria-label="Next shelf" aria-controls="shelf-strip-viewport">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="m10 6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
+    </div>
+    <ul class="shelf-sources" aria-label="Choose a shelf example">
+      {shelves.map(({ id, label }, index) => (
+        <li><button type="button" data-shelf-index={index} data-shelf-target={id} aria-controls="shelf-strip-viewport" aria-pressed={index === 0 ? 'true' : 'false'}>{label}</button></li>
+      ))}
+    </ul>
+    <p class="sr-only" data-shelf-status aria-live="polite"></p>
+  </shelf-screenshot-strip>
+</section>
+
+<style>
+  .shelf-showcase { margin: 2.5rem auto 3rem; max-width: 72rem; scroll-margin-top: 7rem; }
+  shelf-screenshot-strip { display: block; }
+  .shelf-frame { position: relative; padding-inline: 3rem; }
+  .shelf-strip {
+    overflow: hidden;
+    scroll-margin-block: 7rem 2rem;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent);
+  }
+  .shelf-strip:focus-visible { outline: 2px solid #60a5fa; outline-offset: 4px; border-radius: .5rem; }
+  .shelf-track { position: relative; display: flex; width: max-content; }
+  .shelf-group { display: flex; flex-shrink: 0; gap: 1.5rem; padding-right: 1.5rem; }
+  .shelf-shot { flex: 0 0 auto; width: min(clamp(15rem, 32vw, 24rem), var(--shelf-native-max, 24rem)); margin: 0; }
+  .shelf-shot img { display: block; width: 100%; height: auto; aspect-ratio: 950 / 176; border-radius: .75rem; }
+  .shelf-chevron {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+    border: 1px solid #cbd5e1; border-radius: 50%; color: #475569;
+    background: #f8fafce6; cursor: pointer;
+  }
+  .shelf-previous { left: 0; }
+  .shelf-next { right: 0; }
+  .shelf-chevron:hover { border-color: #60a5fa; color: #2563eb; background: #eff6ff; }
+  .shelf-chevron:focus-visible, .shelf-sources button:focus-visible { outline: 2px solid #60a5fa; outline-offset: 3px; }
+  .shelf-sources { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1.5rem auto 0; padding: 0; max-width: 65rem; list-style: none; }
+  .shelf-sources button { padding: .4rem .75rem; border: 1px solid #cbd5e1; border-radius: 999px; font-size: .875rem; color: #475569; background: transparent; cursor: pointer; }
+  .shelf-sources button:hover { border-color: #60a5fa; color: #2563eb; }
+  .shelf-sources button[aria-pressed='true'] { color: #1d4ed8; border-color: #60a5fa; background: #dbeafe; }
+  :global(.dark) .shelf-sources button { border-color: #334155; color: #cbd5e1; }
+  :global(.dark) .shelf-sources button:hover { border-color: #60a5fa; color: #93c5fd; }
+  :global(.dark) .shelf-sources button[aria-pressed='true'] { border-color: #60a5fa; background: #1e3a5f; color: #bfdbfe; }
+  :global(.dark) .shelf-chevron { color: #cbd5e1; border-color: #334155; background: #111a30e6; }
+  :global(.dark) .shelf-chevron:hover { border-color: #60a5fa; color: #bfdbfe; }
+  @media (max-width: 640px) {
+    .shelf-showcase { margin-top: 2rem; }
+    .shelf-frame { padding-inline: 2.5rem; }
+    .shelf-group { gap: 1rem; padding-right: 1rem; }
+    .shelf-shot { width: min(calc(100vw - 8rem), 24rem, var(--shelf-native-max, 24rem)); }
+  }
+</style>
+
+<script>
+  import { ShelfScreenshotStrip } from '~/utils/shelf-strip';
+  if (!customElements.get('shelf-screenshot-strip')) customElements.define('shelf-screenshot-strip', ShelfScreenshotStrip);
+</script>

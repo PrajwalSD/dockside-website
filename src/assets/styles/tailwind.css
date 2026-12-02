@@ -130,6 +130,11 @@
   }
   .hero-title-mobile-center .hero-tagline-words {
     justify-content: center;
+    /* Leave room for descenders and the existing reveal's vertical movement. */
+    line-height: 1.2;
+    padding-block: 0.08em 0.45em;
+    margin-bottom: -0.25em;
+    overflow: visible;
   }
 }
 /* Drag, Drop, Done. – continuous looping reveal */

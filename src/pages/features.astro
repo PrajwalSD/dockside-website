@@ -8,11 +8,11 @@ const metadata = {
   title: 'Dockside features — full list (Mac file shelf & Dock companion)',
   ignoreTitleTemplate: true,
   description:
-    'Full Dockside feature list for macOS: Dock-side file shelf, multiple staging areas, drop zones, screenshots & downloads strip, folder watch, clipboard, previews, shortcuts, license, and privacy—useful when comparing shelf apps for Mac.',
+    'Explore Dockside for Mac: file shelves, Apps, World Clock, Calendar, System Info, shelf and Cling search, scrollable previews, Drop and Grid Shelves, automation, privacy locks and settings backups.',
   openGraph: {
     title: 'Dockside for Mac — every feature',
     description:
-      'Spec-style list: drag-and-drop shelf beside the Dock, multiple file areas, automation, clipboard history, Dock-aware layout, previews, and more.',
+      'The full feature list: files, apps and widgets; search and previews; floating shelves; automation; custom materials; profiles and backups.',
     type: 'website',
   },
 };
@@ -55,11 +55,9 @@ const metadata = {
           Dockside for Mac — full feature list
         </h1>
         <p class="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-          If you are researching a <strong>Mac file shelf</strong>, a <strong>shelf app for macOS</strong>, or a
-          <strong>Dock-adjacent</strong> way to stage files before opening or moving them, this page is the authoritative
-          breakdown. Dockside is a <strong>native Dock companion</strong> (not a Dock replacement): a strip beside the Dock
-          for drag-and-drop staging, optional multiple file areas, recent screenshots and downloads, folder watch, and
-          deep customisation—see the <a
+          Keep files close, launch apps, check your calendar and world clocks, or turn a drop into a workflow.
+          Dockside’s native shelves can follow the Dock or keep an independent arrangement, with search, scrollable
+          previews, floating workspaces and detailed customisation. Browse the full list below, visit the <a
             href="/dockside-app"
             class="font-medium text-blue-600 underline decoration-slate-400/50 underline-offset-2 hover:decoration-current dark:text-blue-400"
             >app overview</a
@@ -271,3 +269,10 @@ const metadata = {
     })();
   </script>
 </Layout>
+
+<style>
+  /* Mobile card display utilities must still respect the collapsed section state. */
+  .feature-spec-item[hidden] {
+    display: none;
+  }
+</style>

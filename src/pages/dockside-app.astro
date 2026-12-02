@@ -6,6 +6,8 @@ import { Icon } from 'astro-icon/components';
 import HeroText from '~/components/widgets/HeroText.astro';
 
 import Prices from '~/components/widgets/Pricing.astro';
+import PricingAlternatives from '~/components/common/PricingAlternatives.astro';
+import ShelfShowcase from '~/components/common/ShelfShowcase.astro';
 
 import Hero2 from '~/components/widgets/Hero2.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
@@ -23,8 +25,11 @@ import Button from '~/components/ui/Button.astro';
 import Image from '~/components/common/Image.astro';
 import AutoSlidingSectionImages from '~/components/common/AutoSlidingSectionImages.astro';
 import SectionImage from '~/components/common/SectionImage.astro';
+import FeatureRecording from '~/components/common/FeatureRecording.astro';
+import IMacFrame from '~/components/common/IMacFrame.astro';
 import VimeoAutoplayOnVisible from '~/components/VimeoAutoplayOnVisible.astro';
 import DocksideJsonLd from '~/components/seo/DocksideJsonLd.astro';
+import { vimeoDemoUrl } from '~/utils/vimeo';
 
 import { docksideFaqItems } from '~/data/docksideFaqItems';
 
@@ -112,7 +117,7 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
         target: '_blank',
       },
     ]}
-    video="https://vimeo.com/1057500088?autoplay=1&background=0&controls=1&title=0&byline=0&portrait=0&pip=0"
+    video="https://vimeo.com/1057500088"
 	>
     <Fragment slot="title">
       <span class="text-accent dark:text-blue-600 font-semibold">Dockside for Mac:</span>
@@ -318,7 +323,7 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
 		e.preventDefault();
 		open();
 	  };
-	  modal.querySelectorAll('[data-homebrew-modal-close]').forEach((el) => {
+	  modal.querySelectorAll<HTMLElement>('[data-homebrew-modal-close]').forEach((el) => {
 		el.onclick = () => closeDocksideHomebrewModal();
 	  });
 
@@ -357,7 +362,7 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
 
   <Testimonials
 	id="reviews"
-	title="Loved & Trusted by 1000+ Dockside Users"
+	title="Loved & Trusted by 3,000+ Dockside Users"
 	subtitle="5.0 ★★★★★"
 	tagline="Reviews"
 	layout="infinite"
@@ -547,6 +552,8 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
       </p>
     </div>
 
+    <ShelfShowcase />
+
     <div class="mx-auto mt-8 w-full max-w-xl min-w-0 md:mt-10" data-reveal="focus">
       <div class="pixel-compare relative w-full overflow-hidden rounded-2xl shadow-lg select-none" style="cursor: ew-resize;">
         <!-- Dark (background, full) -->
@@ -561,6 +568,7 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
           </div>
         </div>
       </div>
+      <p class="mt-3 text-center text-sm text-muted">Light / Dark Mode · Liquid Glass</p>
     </div>
 
     <script is:inline>
@@ -602,32 +610,31 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
     data-reveal="section"
   >
     <div class="mb-8 md:mb-12 text-center max-w-3xl mx-auto px-0 sm:px-2">
-      <p class="text-sm sm:text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase" data-reveal="blur">Flexibility</p>
+      <p class="text-sm sm:text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase" data-reveal="blur">Your setup, your workflow</p>
       <h2
         class="font-bold leading-tight sm:leading-tighter tracking-tighter font-heading text-heading text-2xl sm:text-3xl md:text-4xl mt-2 text-balance px-1"
         data-reveal="blur"
       >
-        Wherever your Dock goes, Dockside follows
+        Fits your setup. Works your way.
       </h2>
       <p class="mt-3 sm:mt-4 text-muted text-base sm:text-lg md:text-xl leading-relaxed text-pretty px-0.5" data-reveal="blur">
-        <span class="text-accent dark:text-blue-600 font-semibold">Works with the Dock in any mode</span>—bottom, left, or right. Pin to any screen, pin to any edge. Your setup, your rules.
+        Keep Dockside beside the Dock or pin it to any screen and edge. Tailor its appearance and behaviour, then turn drop zones into workflows with Shortcuts, AppleScript, commands and utilities.
       </p>
     </div>
 
-    <!-- Vimeo: stacks demo (part 1) -->
+    <!-- Feature and customisation demos play in order in one display. -->
     <div class="mx-auto w-full max-w-4xl min-w-0 px-0" data-reveal="focus">
-      <div
-        class="relative aspect-video w-full overflow-hidden rounded-xl bg-black shadow-xl ring-1 ring-slate-200/90 sm:rounded-2xl dark:ring-slate-600/50"
-      >
+      <IMacFrame>
         <iframe
-          class="absolute inset-0 h-full w-full rounded-none border-0 sm:rounded-md"
-          src="https://player.vimeo.com/video/1179381932?autoplay=0&muted=1&loop=1&background=0&controls=1&title=0&byline=0&portrait=0&pip=0"
-          title="Dockside stacks (1)"
+          class="absolute inset-0 h-full w-full border-0"
+          src={vimeoDemoUrl('https://vimeo.com/1179381932', { loop: false })}
+          title="Dockside setup and customisation"
+          data-vimeo-playlist="1179381932,1179382783"
           allow="autoplay; fullscreen; picture-in-picture"
           allowfullscreen
           data-vimeo-autoplay-on-visible
         />
-      </div>
+      </IMacFrame>
     </div>
   </section>
 
@@ -767,7 +774,7 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
         <img
           src="/cling-dockside.png"
           alt="Dockside search ready to use Cling: fuzzy syntax for extensions, folders, exclusions, dates, and file size, with Home, Applications, and iCloud Drive indexed"
-          class="w-full rounded-2xl shadow-lg ring-1 ring-slate-200/80 dark:ring-slate-600/50"
+          class="w-full rounded-md shadow-lg ring-1 ring-slate-200/80 dark:ring-slate-600/50"
           width="2190"
           height="1696"
           loading="lazy"
@@ -781,7 +788,7 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
         <img
           src="/cling-dockside-2.png"
           alt="Fuzzy Dockside search results powered by Cling, with a file preview and Open, Finder, Copy, Share, and Email actions"
-          class="w-full rounded-2xl shadow-lg ring-1 ring-slate-200/80 dark:ring-slate-600/50"
+          class="w-full rounded-md shadow-lg ring-1 ring-slate-200/80 dark:ring-slate-600/50"
           width="2190"
           height="1670"
           loading="lazy"
@@ -793,76 +800,6 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
       </figure>
     </div>
 
-    <div class="mx-auto mt-12 max-w-6xl md:mt-16">
-      <h3 class="text-center font-heading text-2xl font-bold tracking-tight text-heading dark:text-white md:text-3xl">
-        The same with the other apps
-      </h3>
-      <p class="mx-auto mt-3 max-w-2xl text-center text-lg text-muted">
-        Clop, Popclip, and Dropshare sit beside Cling: shrink a file, send selected text, or upload a shareable link.
-      </p>
-      <div class="mt-6 flex flex-wrap justify-center gap-4 md:gap-6">
-        <a
-          href="https://lowtechguys.com/clop/#integration"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex w-[180px] flex-col items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/90 p-5 shadow-lg transition-all duration-300 hover:scale-[1.03] hover:border-slate-300 hover:shadow-xl dark:border-slate-600/50 dark:bg-slate-800/80 dark:hover:border-slate-500 md:w-[210px]"
-        >
-          <img
-            src="https://lowtechguys.com/static/img/clop-icon.png"
-            alt=""
-            class="h-12 w-12 rounded-xl object-contain shadow-sm md:h-14 md:w-14"
-            width="56"
-            height="56"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="text-sm font-semibold text-slate-700 dark:text-slate-200">Clop</span>
-          <span class="text-center text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-            Shrink images, video, and PDFs on the shelf in one click. Optimised files can come back to the shelf.
-          </span>
-        </a>
-        <a
-          href="https://www.popclip.app/extensions/x/p8rrp7"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex w-[180px] flex-col items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/90 p-5 shadow-lg transition-all duration-300 hover:scale-[1.03] hover:border-slate-300 hover:shadow-xl dark:border-slate-600/50 dark:bg-slate-800/80 dark:hover:border-slate-500 md:w-[210px]"
-        >
-          <img
-            src="https://www.popclip.app/icon128.png"
-            alt=""
-            class="h-12 w-12 rounded-xl object-contain shadow-sm md:h-14 md:w-14"
-            width="56"
-            height="56"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="text-sm font-semibold text-slate-700 dark:text-slate-200">Popclip</span>
-          <span class="text-center text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-            Select text anywhere. The Popclip extension sends it straight onto the shelf.
-          </span>
-        </a>
-        <a
-          href="https://dropshare.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex w-[180px] flex-col items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/90 p-5 shadow-lg transition-all duration-300 hover:scale-[1.03] hover:border-slate-300 hover:shadow-xl dark:border-slate-600/50 dark:bg-slate-800/80 dark:hover:border-slate-500 md:w-[210px]"
-        >
-          <img
-            src="https://dropshare.app/logo.png"
-            alt=""
-            class="h-12 w-12 rounded-xl object-contain shadow-sm md:h-14 md:w-14"
-            width="56"
-            height="56"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="text-sm font-semibold text-slate-700 dark:text-slate-200">Dropshare</span>
-          <span class="text-center text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-            Upload a shelf file and get a shareable link. 29+ cloud services.
-          </span>
-        </a>
-      </div>
-    </div>
   </section>
 
   <!-- Drop Shelf Section -->
@@ -878,38 +815,17 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
     </div>
 
     <div class="mx-auto mt-8 w-full max-w-4xl min-w-0 px-0 md:mt-10" data-reveal="focus" id="drop-shelf-media">
-      <img src="/drop-shelf-dockside2.gif" alt="Drop Shelf — shake and drop to create a temporary floating shelf" class="mx-auto max-w-sm md:max-w-md rounded-2xl shadow-lg" loading="lazy" />
+      <FeatureRecording
+        src="/recordings/drop-shelf.mp4"
+        poster="/recordings/drop-shelf-poster.jpg"
+        label="Drop Shelf — shake and drop to create a temporary floating shelf"
+        width={966}
+        height={800}
+        class="mx-auto max-w-sm md:max-w-md rounded-2xl shadow-lg"
+      />
     </div>
   </div>
 
-  <div class="relative mx-auto max-w-7xl px-4 md:px-6 py-4 md:py-16 lg:py-20 text-default" data-reveal="section">
-    <div class="mb-8 md:mx-auto md:mb-12 text-center max-w-3xl">
-      <p class="text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase" data-reveal="blur">Customise your experience</p>
-      <h2 class="font-bold leading-tighter tracking-tighter font-heading text-heading text-3xl md:text-4xl" data-reveal="blur">
-        Make the Dockside work for you
-      </h2>
-      <p class="mt-4 text-muted text-xl" data-reveal="blur">
-	  Dockside offers extensive customisation with fine-grained controls, allowing you to tailor its behavior, appearance, and functionality to suit your workflow. Set up drop zones to run workflows and automation—Shortcuts, AppleScript, CLI commands, utilities, and more—right from the shelf.
-	  Explore the features below.
-	</p>
-    </div>
-
-    <!-- Vimeo: stacks demo (part 2) -->
-    <div class="mx-auto mt-8 w-full max-w-4xl min-w-0 px-0 md:mt-10" data-reveal="focus">
-      <div
-        class="relative aspect-video w-full overflow-hidden rounded-xl bg-black shadow-xl ring-1 ring-slate-200/90 sm:rounded-2xl dark:ring-slate-600/50"
-      >
-        <iframe
-          class="absolute inset-0 h-full w-full rounded-none border-0 sm:rounded-md"
-          src="https://player.vimeo.com/video/1179382783?autoplay=0&muted=1&loop=0&background=0&controls=1&title=0&byline=0&portrait=0&pip=0"
-          title="Dockside stacks (2)"
-          allow="autoplay; fullscreen; picture-in-picture"
-          allowfullscreen
-          data-vimeo-autoplay-on-visible
-        />
-      </div>
-    </div>
-</div>
   <!-- Content Widget **************** -->
 
   <Content
@@ -995,12 +911,13 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
       slot="image"
       class="flex w-full flex-col gap-3 pt-4 md:items-stretch md:gap-3 md:pt-0 md:pl-2 lg:pl-4"
     >
-      <SectionImage
-        src="/media-shelf.gif"
-        alt="Dockside media shelf, widgets, and system monitoring on the shelf"
-        class="mx-auto w-full max-w-2xl rounded-xl shadow-lg object-contain"
-        width={960}
-        height={600}
+      <FeatureRecording
+        src="/recordings/media-shelf.mp4"
+        poster="/recordings/media-shelf-poster.jpg"
+        label="Dockside media shelf, widgets, and system monitoring on the shelf"
+        class="mx-auto max-w-2xl rounded-xl shadow-lg object-contain"
+        width={1920}
+        height={1484}
       />
       <SectionImage
         src="/nested-folders.gif"
@@ -1208,12 +1125,12 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
   <Prices
     id="pricing"
     title="Simple pricing. No subscriptions."
-    subtitle="Purchase once, use forever. One lifetime license covers up to three Macs, with updates and support included."
+    subtitle="One price. Up to three Macs. Yours forever, with every update and support included."
     tagline=""
     prices={[
       {
-        title: 'standard',
-        subtitle: 'Personal use',
+        title: 'All in one',
+        subtitle: 'The complete Dockside experience',
         price: 5.99,
         period: 'Lifetime License',
         items: [
@@ -1221,10 +1138,10 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
             description: 'Lifetime license',
           },
           {
-            description: 'Up to 3 devices',
+            description: 'Up to 3 Macs. No device tiers.',
           },
           {
-            description: 'Unlimited updates and support',
+            description: 'Every update and support included',
           },
         ],
         callToAction: {
@@ -1236,7 +1153,9 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
         ribbonTitle: 'Lifetime',
       },
     ]}
-  />
+  >
+    <PricingAlternatives slot="alternatives" />
+  </Prices>
 
   <section class="not-prose border-t border-slate-200/80 bg-slate-50/80 dark:border-slate-700/60 dark:bg-slate-900/40" data-reveal="section">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 py-6 text-center text-sm text-muted dark:text-slate-400 md:py-8 md:text-base">

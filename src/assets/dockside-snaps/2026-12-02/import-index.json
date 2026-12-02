@@ -1,0 +1,119 @@
+[
+  {
+    "original": "Image 2026-12-02_3-43-49-059 pm.png",
+    "width": 2632,
+    "height": 362,
+    "sha256": "c262b4dd5a28044eeef0ed4e40c999906d69abffc3b6503e29fb5c5b4783c4ff",
+    "kind": "website-reference",
+    "category": "Website reference: source navigation",
+    "notes": "Existing website source-chip layout; reference only, not a shelf capture."
+  },
+  {
+    "original": "Image 2026-12-02_3-44-17-051 pm.png",
+    "width": 1882,
+    "height": 444,
+    "sha256": "ecfaf1df919ed9a8f5969c30558729a1bfa67e7bcdd01e6d720c441eac09759d",
+    "kind": "website-reference",
+    "category": "Website reference: obsolete System Info",
+    "notes": "Old website System Info image with Usage, Memory, Free and Network tiles. Do not use as the current app example."
+  },
+  {
+    "original": "Image 2026-12-02_3-45-39-043 pm.png",
+    "width": 950,
+    "height": 176,
+    "sha256": "0c2d85022a623b05a8070e3088f8814fcadf730025d0e8810b3962293f978138",
+    "kind": "shelf-capture",
+    "category": "Recent files + World Clock",
+    "slug": "recents-and-clock",
+    "notes": "Mixed recent-file and clock source; local time, date, UTC offset and week number are visible.",
+    "galleryAsset": "/recordings/shelves/current/recents-and-clock.webp"
+  },
+  {
+    "original": "Image 2026-12-02_3-45-51-699 pm.png",
+    "width": 950,
+    "height": 176,
+    "sha256": "ea1d7ff7f9fb8e92c1c853804c02726ee6e95be7b499e33c6e37d6f484aca6d1",
+    "kind": "shelf-capture",
+    "category": "Media controls",
+    "slug": "media-controls",
+    "notes": "Current media controls: artwork, title/artist, progress and transport controls.",
+    "galleryAsset": "/recordings/shelves/current/media-controls.webp"
+  },
+  {
+    "original": "Image 2026-12-02_3-46-01-885 pm.png",
+    "width": 950,
+    "height": 176,
+    "sha256": "62a882ad6f5d7fb5362e2176fb5726466a884e25ad95ba76902daca59ed48db8",
+    "kind": "shelf-capture",
+    "category": "Calendar shelf",
+    "slug": "calendar",
+    "notes": "Current Calendar layout. Contains a personal event title; the provided original is preserved unchanged.",
+    "galleryAsset": "/recordings/shelves/current/calendar.webp"
+  },
+  {
+    "original": "Image 2026-12-02_3-46-08-504 pm.png",
+    "width": 950,
+    "height": 176,
+    "sha256": "cda80b61e3afc175aa693fe495040bf0298b91d2ae2fc8462151a2b6766dddcf",
+    "kind": "shelf-capture",
+    "category": "World Clock",
+    "slug": "world-clock",
+    "notes": "Full World Clock source with secondary AM/PM and timezone metadata.",
+    "galleryAsset": "/recordings/shelves/current/world-clock.webp"
+  },
+  {
+    "original": "Image 2026-12-02_3-46-13-634 pm.png",
+    "width": 950,
+    "height": 176,
+    "sha256": "bed40c21c3f4eb7ab9d9c3d3711b5e8a710d776ace9f17d6dc95ae1f1836fe93",
+    "kind": "shelf-capture",
+    "category": "System info",
+    "slug": "system-info",
+    "notes": "Latest three-metric presentation: Memory, GPU and CPU. Replaces the obsolete four-tile website example.",
+    "galleryAsset": "/recordings/shelves/current/system-info.webp"
+  },
+  {
+    "original": "Image 2026-12-02_3-46-30-118 pm.png",
+    "width": 950,
+    "height": 176,
+    "sha256": "e05410683e5ec7a6ce5c8085343ef8f3430e6fdaa26895ad5ee908d6678e1195",
+    "kind": "shelf-capture",
+    "category": "Split file areas",
+    "slug": "file-areas",
+    "notes": "Two areas: text/ZIP documents and image files, with a remaining-count badge.",
+    "galleryAsset": "/recordings/shelves/current/file-areas.webp"
+  },
+  {
+    "original": "Image 2026-12-02_3-46-38-117 pm.png",
+    "width": 950,
+    "height": 176,
+    "sha256": "98faeae0cdcac91fa6f55f37eeee67c8c07471b4d50651157e9706c1fea7da87",
+    "kind": "shelf-capture",
+    "category": "Files shelf",
+    "slug": "files",
+    "notes": "Single Files area; visible shelf chrome and the compact expansion handle.",
+    "galleryAsset": "/recordings/shelves/current/files.webp"
+  },
+  {
+    "original": "Image 2026-12-02_3-47-27-603 pm.png",
+    "width": 950,
+    "height": 176,
+    "sha256": "08339a87372f379e527c2b930672592661c0f120c2a18d756a7e8eaa75c550c5",
+    "kind": "shelf-capture",
+    "category": "Applications shelf",
+    "slug": "applications",
+    "notes": "Full Applications source, including Dockside and Chrome; running indicators are visible.",
+    "galleryAsset": "/recordings/shelves/current/applications.webp"
+  },
+  {
+    "original": "Image 2026-12-02_3-47-38-831 pm.png",
+    "width": 950,
+    "height": 176,
+    "sha256": "26561a61d967f651ad2d424111b4c6a863706f1943fed7ecac873c2428540134",
+    "kind": "shelf-capture",
+    "category": "Applications + files",
+    "slug": "applications-and-files",
+    "notes": "Split Applications and image-file areas, with a remaining-count badge.",
+    "galleryAsset": "/recordings/shelves/current/applications-and-files.webp"
+  }
+]

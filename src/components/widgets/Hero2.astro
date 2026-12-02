@@ -1,6 +1,8 @@
 ---
 import Image from '~/components/common/Image.astro';
 import Button from '~/components/ui/Button.astro';
+import MacBookFrame from '~/components/common/MacBookFrame.astro';
+import { vimeoDemoUrl } from '~/utils/vimeo';
 
 import type { Hero as Props } from '~/types';
 
@@ -31,10 +33,10 @@ const isVimeo = (url: string) => url.includes('vimeo.com');
       {bg ? <Fragment set:html={bg} /> : null}
     </slot>
   </div>
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
+  <div class="relative max-w-[90rem] mx-auto px-4 sm:px-6">
     <div class="pt-0 md:pt-[76px] pointer-events-none"></div>
-    <div class="py-12 md:py-20 lg:py-0 lg:flex lg:items-center lg:h-screen lg:gap-8 lg:min-w-0">
-      <div class="flex w-full min-w-0 flex-col items-center pb-10 text-center md:pb-16 lg:flex-1 lg:items-start lg:text-left mx-auto">
+    <div class="py-12 md:py-20 lg:py-0 lg:flex lg:items-center lg:min-h-screen lg:gap-8 lg:min-w-0">
+      <div class="flex w-full min-w-0 flex-col items-center pb-10 text-center md:pb-16 lg:flex-1 xl:flex-[0.92] lg:items-start lg:text-left mx-auto">
         {tagline && (
           <p
             class="text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase"
@@ -67,36 +69,25 @@ const isVimeo = (url: string) => url.includes('vimeo.com');
         </div>
         {content && <Fragment set:html={content} />}
       </div>
-      <div class="w-full min-w-0 lg:flex-1">
+      <div class="w-full min-w-0 lg:flex-1 xl:flex-[1.08]">
         {videoUrl ? (
           <div class="relative m-auto max-w-full min-w-0 lg:max-w-5xl">
-            {isVimeo(videoUrl) ? (
-              <div class="relative w-full overflow-hidden rounded-md aspect-video">
+            <MacBookFrame>
+              {isVimeo(videoUrl) ? (
                 <iframe
-                  class="absolute inset-0 h-full w-full max-w-full rounded-md"
-                  src={`${videoUrl.replace('vimeo.com', 'player.vimeo.com/video')}?autoplay=1&muted=1&loop=1`}
-                  frameborder="0"
-                  allow="autoplay; fullscreen; picture-in-picture"
+                  class="absolute inset-0 h-full w-full border-0"
+                  src={vimeoDemoUrl(videoUrl)}
+                  allow="autoplay; fullscreen"
                   allowfullscreen
-                  title="Embedded Vimeo Video"
-                ></iframe>
-              </div>
-            ) : (
-              // Standard video element for non-Vimeo links
-              <video
-                class="mx-auto rounded-md w-full"
-                src={videoUrl}
-                autoplay
-                muted
-                loop
-                controls
-                playsinline
-                width="100%"
-                height="auto"
-              >
-                Your browser does not support the video tag.
-              </video>
-            )}
+                  title="Dockside overview"
+                  data-vimeo-autoplay-on-visible
+                />
+              ) : (
+                <video class="absolute inset-0 h-full w-full object-contain" src={videoUrl} autoplay muted loop playsinline>
+                  Your browser does not support the video tag.
+                </video>
+              )}
+            </MacBookFrame>
           </div>
         ) : (
           image && (
