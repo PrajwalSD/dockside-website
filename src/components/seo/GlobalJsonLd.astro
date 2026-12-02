@@ -6,10 +6,7 @@
 import { SITE, METADATA, I18N } from 'astrowind:config';
 
 const base = String(SITE.site || '').replace(/\/$/, '');
-const desc =
-  typeof METADATA?.description === 'string'
-    ? METADATA.description.replace(/\s+/g, ' ').trim()
-    : '';
+const desc = typeof METADATA?.description === 'string' ? METADATA.description.replace(/\s+/g, ' ').trim() : '';
 
 const graph = [
   {

@@ -34,7 +34,7 @@ export const featureHighlights = [
     {
       title: 'Recents, Folders, Clipboard History, Media, System Monitor',
       description:
-        'Configure shelves for more than files: keep favorite folders or Recents as usual, add a media shelf to control Spotify or Apple Music from the shelf, monitor your Mac with live system readouts, or build a widget shelf for the panels you rely on—all in one place.',
+        'Configure shelves for more than files: keep favourite folders or Recents as usual, add a media shelf to control Spotify or Apple Music from the shelf, monitor your Mac with live system readouts, or build a widget shelf for the panels you rely on—all in one place.',
       icon: 'tabler:adjustments',
       classes: { panel: 'max-w-none', title: 'text-base sm:text-lg font-bold leading-snug' },
     },

@@ -39,25 +39,25 @@ You represent that you are over the age of 18. The Company does not permit those
 
 Your access to and use of the Service is also conditioned on Your acceptance of and compliance with the Privacy Policy of the Company. Our Privacy Policy describes Our policies and procedures on the collection, use, and disclosure of Your personal information when You use the Application or the Website and tells You about Your privacy rights and how the law protects You. Please read Our Privacy Policy carefully before using Our Service.
 
-## Free Trial and License Purchase
+## Free Trial and Licence Purchase
 
-- Dockside offers a **14-day free trial** with full access to its features. After the trial period expires, continued use of the Service requires the purchase of a license.
-- Licenses can be purchased via **Gumroad**, and are valid for use on up to **three (3) machines** simultaneously.
-- To continue using the Service after the trial, You must activate the license by entering the key provided after purchase.
+- Dockside offers a **14-day free trial** with full access to its features. After the trial period expires, continued use of the Service requires the purchase of a licence.
+- Licences can be purchased via **Gumroad**, and are valid for use on up to **three (3) machines** simultaneously.
+- To continue using the Service after the trial, You must activate the licence by entering the key provided after purchase.
 
 ## Refunds
 
 For refunds, see our [14-day refund policy](/refund-policy). Purchases through Gumroad are also subject to [Gumroad’s terms](https://gumroad.com/terms).
 
-## License Activation and Device Changes
+## Licence Activation and Device Changes
 
-- Each license supports up to **three (3) Macs**.
-- When You switch to a new Mac, Your license transfers automatically. You do not need to deregister the previous device first.
-- If You need help activating Your license, [contact Us](/contact).
+- Each licence supports up to **three (3) Macs**.
+- When You switch to a new Mac, Your licence transfers automatically. You do not need to deregister the previous device first.
+- If You need help activating Your licence, [contact Us](/contact).
 
-## License Sharing Prohibited
+## Licence Sharing Prohibited
 
-- **License sharing is strictly prohibited**. The license You purchase is intended for use only by You and is non-transferable. Sharing the license with others is a violation of these Terms and may result in termination of the license without notice or refund.
+- **Licence sharing is strictly prohibited**. The licence You purchase is intended for use only by You and is non-transferable. Sharing the licence with others is a violation of these Terms and may result in termination of the licence without notice or refund.
 
 ## Links to Other Websites
 

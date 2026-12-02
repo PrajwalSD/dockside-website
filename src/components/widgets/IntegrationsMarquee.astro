@@ -1,5 +1,6 @@
 ---
 import Headline from '~/components/ui/Headline.astro';
+import DeveloperIntegrationNote from '~/components/common/DeveloperIntegrationNote.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import { Icon } from 'astro-icon/components';
 
@@ -73,27 +74,10 @@ const INTEGRATION_APPS = [
       <span class="text-sm font-medium text-slate-500 dark:text-slate-400 text-center"> Add yours </span>
     </a>
   </div>
-  <p class="integration-developer-note">
-    Are you a developer looking to integrate your app with Dockside? See our <a href="/integrations"
-      >Third-party App Integrations</a
-    > guide.
-  </p>
+  <DeveloperIntegrationNote centred />
 </WidgetWrapper>
 
 <style>
-  .integration-developer-note {
-    margin: 1rem auto 0;
-    max-width: 46rem;
-    text-align: center;
-    color: var(--aw-color-text-muted);
-    font-size: 0.95rem;
-    line-height: 1.7;
-  }
-  .integration-developer-note a {
-    color: var(--site-link);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
   .integration-card-row {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));

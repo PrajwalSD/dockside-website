@@ -77,66 +77,75 @@ const commentItems: RedditFeedItem[] = comments
   .filter((x) => !EXCLUDED_COMMENT_AUTHORS.includes((x.author || '').toLowerCase()))
   .filter((x) => (x.score ?? 0) > 0);
 
-const apiItems: RedditFeedItem[] = [...postItems, ...commentItems]
-  .sort((a, b) => (b.score || 0) - (a.score || 0));
+const apiItems: RedditFeedItem[] = [...postItems, ...commentItems].sort((a, b) => (b.score || 0) - (a.score || 0));
 
 const displayItems = apiItems.slice(0, 50);
 const infiniteTrack = [...displayItems, ...displayItems, ...displayItems];
 const hasItems = infiniteTrack.length > 0;
 ---
 
-{hasItems && (
-<WidgetWrapper id={id} isDark={isDark} containerClass="max-w-none">
-  <Headline title={title} subtitle={subtitle} tagline={tagline} />
+{
+  hasItems && (
+    <WidgetWrapper id={id} isDark={isDark} containerClass="max-w-none">
+      <Headline title={title} subtitle={subtitle} tagline={tagline} />
 
-  <div id="reddit-feed-mount">
-    <div class="reddit-infinite-outer relative overflow-hidden -mx-4 sm:-mx-6 md:-mx-8 mt-6 md:mt-8">
-      <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 md:w-32 reddit-infinite-fade reddit-infinite-fade--left" aria-hidden="true"></div>
-      <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 md:w-32 reddit-infinite-fade reddit-infinite-fade--right" aria-hidden="true"></div>
-      <div class="reddit-infinite-track flex gap-4 py-6 md:py-8" aria-hidden="true">
-        {infiniteTrack.map((item) => (
-          <a
-            href={item.permalink}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="reddit-infinite-card group flex-shrink-0 w-[300px] md:w-[340px] block rounded-2xl border border-white/30 dark:border-slate-500/40 bg-white/90 dark:bg-slate-800/80 backdrop-blur-md p-5 md:p-6 shadow-xl hover:shadow-2xl hover:scale-[1.02] transition-all duration-300"
-          >
-            <header class="flex items-center gap-2 mb-3">
-              <span class="flex-shrink-0 text-[#FF4500]">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor">
-                  <path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.25-1.249z"/>
-                </svg>
-              </span>
-              <span class="text-sm font-semibold text-slate-700 dark:text-slate-200 group-hover:text-[#FF4500] transition-colors">
-                /u/{item.author}
-              </span>
-              {item.score > 0 && (
-                <span class="ml-auto text-xs text-slate-500 dark:text-slate-400">{item.score} ↑</span>
-              )}
-            </header>
-            {item.isComment && item.title && (
-              <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-2 line-clamp-1">Re: {item.title}</p>
-            )}
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-4">{item.body}</p>
-            <span class="mt-3 inline-flex items-center text-xs text-slate-500 dark:text-slate-400">
-              r/{item.subreddit}
-              <span class="ml-1 opacity-0 group-hover:opacity-100 transition-opacity">→</span>
-            </span>
-          </a>
-        ))}
+      <div id="reddit-feed-mount">
+        <div class="reddit-infinite-outer relative overflow-hidden -mx-4 sm:-mx-6 md:-mx-8 mt-6 md:mt-8">
+          <div
+            class="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 md:w-32 reddit-infinite-fade reddit-infinite-fade--left"
+            aria-hidden="true"
+          />
+          <div
+            class="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 md:w-32 reddit-infinite-fade reddit-infinite-fade--right"
+            aria-hidden="true"
+          />
+          <div class="reddit-infinite-track flex gap-4 py-6 md:py-8" aria-hidden="true">
+            {infiniteTrack.map((item) => (
+              <a
+                href={item.permalink}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="reddit-infinite-card group flex-shrink-0 w-[300px] md:w-[340px] block rounded-2xl border border-white/30 dark:border-slate-500/40 bg-white/90 dark:bg-slate-800/80 backdrop-blur-md p-5 md:p-6 shadow-xl hover:shadow-2xl hover:scale-[1.02] transition-all duration-300"
+              >
+                <header class="flex items-center gap-2 mb-3">
+                  <span class="flex-shrink-0 text-[#FF4500]">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor">
+                      <path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.25-1.249z" />
+                    </svg>
+                  </span>
+                  <span class="text-sm font-semibold text-slate-700 dark:text-slate-200 group-hover:text-[#FF4500] transition-colors">
+                    /u/{item.author}
+                  </span>
+                  {item.score > 0 && (
+                    <span class="ml-auto text-xs text-slate-500 dark:text-slate-400">{item.score} ↑</span>
+                  )}
+                </header>
+                {item.isComment && item.title && (
+                  <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-2 line-clamp-1">
+                    Re: {item.title}
+                  </p>
+                )}
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-4">{item.body}</p>
+                <span class="mt-3 inline-flex items-center text-xs text-slate-500 dark:text-slate-400">
+                  r/{item.subreddit}
+                  <span class="ml-1 opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
 
-  {callToAction?.href && (
-    <div class="mt-10 text-center">
-      <Button href={callToAction.href} variant="secondary" target={callToAction.target ?? '_blank'}>
-        {callToAction.text}
-      </Button>
-    </div>
-  )}
-</WidgetWrapper>
-)}
+      {callToAction?.href && (
+        <div class="mt-10 text-center">
+          <Button href={callToAction.href} variant="secondary" target={callToAction.target ?? '_blank'}>
+            {callToAction.text}
+          </Button>
+        </div>
+      )}
+    </WidgetWrapper>
+  )
+}
 
 <style is:global>
   .reddit-infinite-fade {
@@ -159,8 +168,12 @@ const hasItems = infiniteTrack.length > 0;
     animation-play-state: paused;
   }
   @keyframes reddit-infinite-scroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-33.333%); }
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-33.333%);
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .reddit-infinite-track {
@@ -178,49 +191,57 @@ const hasItems = infiniteTrack.length > 0;
   const opts = { headers: { 'User-Agent': 'DocksideWebsite/1.0 (by /u/hachipoo)' } };
 
   Promise.all([
-    fetch(`https://www.reddit.com/r/macapps/search.json?q=${q}&restrict_sr=on&type=link&limit=25&sort=top`, opts).then((r) => r.json()),
-    fetch(`https://www.reddit.com/r/macapps/search.json?q=${q}&restrict_sr=on&type=comment&limit=50&sort=top`, opts).then((r) => r.json()),
-  ]).then(([postsJson, commentsJson]) => {
-    const postItems = (postsJson?.data?.children ?? [])
-      .filter((c) => c.kind === 't3')
-      .map((c) => {
-        const d = c.data;
-        return {
-          author: String(d?.author ?? ''),
-          title: String(d?.title ?? ''),
-          body: (d?.selftext || d?.title || '').toString(),
-          permalink: `https://reddit.com${String(d?.permalink ?? '')}`,
-          score: Number(d?.score ?? 0),
-          subreddit: String(d?.subreddit ?? 'macapps'),
-          isComment: false,
-        };
-      })
-      .filter((x) => x.body && x.body.length > 10 && x.author !== '[deleted]')
-      .filter((x) => x.score > 0);
+    fetch(`https://www.reddit.com/r/macapps/search.json?q=${q}&restrict_sr=on&type=link&limit=25&sort=top`, opts).then(
+      (r) => r.json()
+    ),
+    fetch(
+      `https://www.reddit.com/r/macapps/search.json?q=${q}&restrict_sr=on&type=comment&limit=50&sort=top`,
+      opts
+    ).then((r) => r.json()),
+  ])
+    .then(([postsJson, commentsJson]) => {
+      const postItems = (postsJson?.data?.children ?? [])
+        .filter((c) => c.kind === 't3')
+        .map((c) => {
+          const d = c.data;
+          return {
+            author: String(d?.author ?? ''),
+            title: String(d?.title ?? ''),
+            body: (d?.selftext || d?.title || '').toString(),
+            permalink: `https://reddit.com${String(d?.permalink ?? '')}`,
+            score: Number(d?.score ?? 0),
+            subreddit: String(d?.subreddit ?? 'macapps'),
+            isComment: false,
+          };
+        })
+        .filter((x) => x.body && x.body.length > 10 && x.author !== '[deleted]')
+        .filter((x) => x.score > 0);
 
-    const commentItems = (commentsJson?.data?.children ?? [])
-      .filter((c) => c.kind === 't1')
-      .map((c) => {
-        const d = c.data;
-        return {
-          author: String(d?.author ?? ''),
-          title: String(d?.link_title ?? ''),
-          body: String(d?.body ?? ''),
-          permalink: `https://reddit.com${String(d?.permalink ?? '')}`,
-          score: Number(d?.score ?? 0),
-          subreddit: String(d?.subreddit ?? 'macapps'),
-          isComment: true,
-        };
-      })
-      .filter((x) => x.body && x.body.length > 10)
-      .filter((x) => !EXCLUDED_COMMENT_AUTHORS.includes((x.author || '').toLowerCase()))
-      .filter((x) => x.score > 0);
+      const commentItems = (commentsJson?.data?.children ?? [])
+        .filter((c) => c.kind === 't1')
+        .map((c) => {
+          const d = c.data;
+          return {
+            author: String(d?.author ?? ''),
+            title: String(d?.link_title ?? ''),
+            body: String(d?.body ?? ''),
+            permalink: `https://reddit.com${String(d?.permalink ?? '')}`,
+            score: Number(d?.score ?? 0),
+            subreddit: String(d?.subreddit ?? 'macapps'),
+            isComment: true,
+          };
+        })
+        .filter((x) => x.body && x.body.length > 10)
+        .filter((x) => !EXCLUDED_COMMENT_AUTHORS.includes((x.author || '').toLowerCase()))
+        .filter((x) => x.score > 0);
 
-    const items = [...postItems, ...commentItems].sort((a, b) => b.score - a.score);
-    if (items.length === 0) return;
+      const items = [...postItems, ...commentItems].sort((a, b) => b.score - a.score);
+      if (items.length === 0) return;
 
-    const track = [...items.slice(0, 50), ...items.slice(0, 50), ...items.slice(0, 50)];
-    const html = track.map((item) => `
+      const track = [...items.slice(0, 50), ...items.slice(0, 50), ...items.slice(0, 50)];
+      const html = track
+        .map(
+          (item) => `
         <a href="${item.permalink}" target="_blank" rel="noopener noreferrer" class="reddit-infinite-card group flex-shrink-0 w-[300px] md:w-[340px] block rounded-2xl border border-white/30 dark:border-slate-500/40 bg-white/90 dark:bg-slate-800/80 backdrop-blur-md p-5 md:p-6 shadow-xl hover:shadow-2xl hover:scale-[1.02] transition-all duration-300">
           <header class="flex items-center gap-2 mb-3">
             <span class="flex-shrink-0 text-[#FF4500]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.25-1.249z"/></svg></span>
@@ -231,7 +252,9 @@ const hasItems = infiniteTrack.length > 0;
           <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-4">${item.body.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>
           <span class="mt-3 inline-flex items-center text-xs text-slate-500 dark:text-slate-400">r/${item.subreddit}<span class="ml-1 opacity-0 group-hover:opacity-100 transition-opacity">→</span></span>
         </a>
-      `).join('');
+      `
+        )
+        .join('');
 
       mount.innerHTML = `
         <div class="reddit-infinite-outer relative overflow-hidden -mx-4 sm:-mx-6 md:-mx-8 mt-6 md:mt-8">

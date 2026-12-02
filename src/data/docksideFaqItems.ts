@@ -3,32 +3,46 @@ export const docksideFaqItems = [
   {
     title: 'Is Dockside a Mac shelf app or a Dock extension?',
     description:
-      'Dockside is a <strong>native macOS file shelf</strong> that sits beside the Dock—think drag-and-drop staging, recent screenshots and downloads, and optional folder watch—so it behaves like a <strong>Dock companion</strong> for file flow. It is <strong>not</strong> a system Dock replacement; it is purpose-built for shelf-style workflows next to the Dock.',
+      'Dockside is a <strong>native macOS file shelf and Dock companion</strong> for staging files, folders, links, apps and text. It provides recent screenshots and downloads, folder monitoring and configurable drop zones. Keep it beside your Dock or pin it independently to a screen edge. It works alongside the macOS Dock rather than replacing it.',
   },
   {
     title: 'How should I compare Dockside to other shelf apps for macOS?',
     description:
-      'When comparing <strong>shelf apps for Mac</strong>, look at where the shelf lives (edge of screen vs next to the Dock), how drag activation works, whether you get <strong>multiple staging areas</strong>, and how screenshots, downloads, and clipboard fit your workflow. Dockside emphasizes a <strong>Dock-adjacent strip</strong>, offline privacy, Apple Notarization, and a simple <strong>$5.99 lifetime</strong> license—see the <a href="/features" class="text-blue-600 dark:text-blue-400 underline" style="text-decoration: underline; text-decoration-style: dotted;">full feature list</a> for specifics.',
+      'Compare placement, drag activation, staging areas, previews, screenshots, downloads and clipboard support. Dockside combines a <strong>Dock companion</strong> with independent shelf placement, customisable drop zones and folder monitoring. See the <a href="/features" class="text-blue-600 dark:text-blue-400 underline">full feature list</a> and try the complete app free for 14 days.',
+  },
+  {
+    title: 'Which macOS versions does Dockside support?',
+    description: 'Dockside requires <strong>macOS 13 (Ventura) or later</strong>.',
   },
   {
     title: 'Is Dockside safe to use?',
     description:
-      'Yes! Dockside is Apple Notarized, which means it has passed Apple’s security checks and is free from malware. It also operates entirely offline, uses native APIs, ensuring your files and data stay on your device.',
+      'Dockside is <strong>Apple-notarised</strong>: Apple checks the distributed app for known malicious content. It uses native macOS APIs and keeps your shelf data on your device.',
   },
   {
     title: 'Can I try Dockside before buying it?',
     description:
-      'Absolutely! Dockside offers a 14-day free trial so you can explore all of its features before deciding to purchase a lifetime license for $5.99.',
+      'Yes. The <strong>free 14-day trial</strong> includes the full app. A <strong>$5.99 USD lifetime licence</strong> covers up to three Macs, with updates and support included. There is no subscription.',
+  },
+  {
+    title: 'Can I move my Dockside licence to a new Mac?',
+    description:
+      'Yes. Your licence transfers automatically when you switch devices, with no need to deregister your previous Mac. One licence covers up to three Macs.',
+  },
+  {
+    title: 'Does Dockside work offline?',
+    description:
+      'Yes. Dockside’s shelf works offline after licence activation. Activation requires an internet connection; your shelf files and data stay on your Mac.',
   },
   {
     title: 'Does Dockside store my files or data in the cloud?',
     description:
-      'No, Dockside does not use any external servers. All your files, actions, and data remain entirely on your device, ensuring your privacy and security.',
+      'No. Dockside does not upload your shelf files or data to cloud storage. They remain on your Mac. If you choose to share a file through another app, that app handles the transfer.',
   },
   {
     title: 'What happens after my free trial ends?',
     description:
-      'After the 14-day trial period, Dockside will prompt you to purchase a lifetime license for $5.99. Once purchased, all features will remain unlocked permanently—no subscriptions, just a one-time fee.',
+      'After the 14-day trial, continued use requires a <strong>$5.99 USD lifetime licence</strong>. The one-time purchase unlocks all features permanently, with no subscription.',
   },
   {
     title: "What's the future roadmap for Dockside?",
@@ -51,7 +65,7 @@ export const docksideFaqItems = [
       'Yes, Dockside will remain hidden whenever the Dock is hidden, whether in hidden mode or during full-screen apps. When you need to access Dockside, simply move your mouse to the bottom of the screen, and it will appear right where you would expect it, just like the Dock.',
   },
   {
-    title: 'Does Dockside integrate with other apps OR others app integrate with Dockside?',
+    title: 'Can other apps integrate with Dockside?',
     description:
       'Yes, apps can integrate with Dockside to send plain text or files/folders to the shelf. See <a href="/integrations" class="text-blue-600 dark:text-blue-400 underline" style="text-decoration: underline;  text-decoration-style: dotted;">Third-party App Integrations</a> for more info.',
   },

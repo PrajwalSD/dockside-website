@@ -1,0 +1,45 @@
+---
+import { Icon } from 'astro-icon/components';
+interface Props {
+  centred?: boolean;
+}
+const { centred = false } = Astro.props;
+---
+
+<p class:list={['developer-integration-note', { 'is-centred': centred }]}>
+  <Icon name="tabler:link" aria-hidden="true" />
+  <span>
+    Are you a developer looking to integrate your app with Dockside? See our <a href="/integrations"
+      >Third-party App Integrations</a
+    > guide.
+  </span>
+</p>
+
+<style>
+  .developer-integration-note {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    color: var(--aw-color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .developer-integration-note.is-centred {
+    max-width: 48rem;
+    margin-inline: auto;
+  }
+  .developer-integration-note svg {
+    align-self: flex-start;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+    color: var(--site-link);
+  }
+  .developer-integration-note a {
+    color: var(--site-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

@@ -238,13 +238,13 @@ export interface Pricing extends Omit<Headline, 'classes'>, Widget {
 }
 
 export interface Testimonials extends Omit<Headline, 'classes'>, Widget {
-	testimonials?: Array<Testimonial>;
-	callToAction?: CallToAction;
-	/** enables auto-scrolling marquee */
-	isRolling?: boolean;
-	/** 'reddit' = vertical grid; 'carousel' = horizontal scroll; 'infinite' = endless marquee; else grid */
-	layout?: 'grid' | 'carousel' | 'reddit' | 'infinite';
-  }
+  testimonials?: Array<Testimonial>;
+  callToAction?: CallToAction;
+  /** enables auto-scrolling marquee */
+  isRolling?: boolean;
+  /** 'reddit' = vertical grid; 'carousel' = horizontal scroll; 'infinite' = endless marquee; else grid */
+  layout?: 'grid' | 'carousel' | 'reddit' | 'infinite';
+}
 
 export interface Brands extends Omit<Headline, 'classes'>, Widget {
   icons?: Array<string>;

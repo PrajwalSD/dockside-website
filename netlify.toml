@@ -1,6 +1,10 @@
 [build]
   publish = "dist"
   command = "npm run build"
+[[redirects]]
+  from = "/api/roadmap-status"
+  to = "/.netlify/functions/roadmap-status"
+  status = 200
 [build.processing.html]
   pretty_urls = false
 [[headers]]

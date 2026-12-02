@@ -23,7 +23,7 @@ const { slides = [], class: className, imageClass, width, height, intervalMs = 3
       data-auto-slide-gallery
       data-auto-slide-interval={String(intervalMs)}
     >
-      <div class="auto-slide-gallery-skeleton absolute inset-0 bg-slate-200 dark:bg-slate-700" aria-hidden="true"></div>
+      <div class="auto-slide-gallery-skeleton absolute inset-0 bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
       {slides.map((slide, index) => (
         <img
           src={slide.src}
