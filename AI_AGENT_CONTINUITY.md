@@ -1,0 +1,84 @@
+# Dockside website continuity
+
+Updated: 2 December 2026. Compact handoff for future sessions.
+
+## Repository and status
+
+- Repository: `/Users/prajwalshettyd/Developer/git/dockside-website`; remote: `PrajwalSD/dockside-website`.
+- Astro 6, Tailwind, static output; Node **22.12+**. Production: `https://hachipoo.com`, hosted on Netlify.
+- `/` is the **Hachipoo Apps studio**; `/dockside-app` is the **Dockside product**. Local preview: `http://127.0.0.1:4321`.
+- Functional baseline: **`fbda518` on `main`**, including earlier merges `03fd714` and `0ab72d6`. Changes were pushed and deployed. GitHub Actions passed for both `fbda518` and `03fd714`.
+- All requested website work was completed. No native application or Kandi edits were part of this work.
+- Read `PRODUCT.md` and `DESIGN.md` for the established visual system. Reports under `docs/website-*2026-12-02*` provide detail, but include intermediate decisions. **The final state below supersedes their six-card dashboards and separate featured-review grids.**
+
+## Final accepted dashboard — preserve this arrangement
+
+Inside the **roadmap section, directly above the Featurebase iframe**, show **three coloured cards in one desktop row**; stack on phones:
+
+| Card   | Content                                                                                                                 | Full-width action                                 |
+| ------ | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| Blue   | **Releases shipped (since Oct 2024)**; total; subtext `v2.9.39 · Today · 14 new` with live version/date/addition values | **Changelog**, opening the on-site release reader |
+| Orange | **Releases in 90 days**; rolling count; **Regular fixes and refinements**                                               | **View GitHub Releases**                          |
+| Teal   | **User Feedbacks Addressed** (exact user-requested label); completed Featurebase total; in-progress/next-up counts      | **Share an idea or report a bug**                 |
+
+- Keep buttons equal-width, aligned at the bottom and tinted to match their cards. Cards have subtle colour-matched borders.
+- Do not restore the issues-completed card, a separate new-features card, a separate latest-release summary or the visible source/refresh notice. Latest additions belong after the relative date in the first card.
+- The hero has only its compact assurances/version row, including **Apple-notarised**, **Native**, **2+ years active**, and `v… (100+ releases)`; no dashboard there.
+- Roadmap iframe remains dark, 680px desktop / 640px mobile. The remaining header action opens the full roadmap.
+
+## Live data and changelog
+
+- Site endpoints: `/api/development-status` for GitHub and `/api/roadmap-status` for Featurebase. Netlify functions serve production; `astro.config.ts` mounts the same handlers for local development. Preserve `netlify.toml` rewrites.
+- GitHub source paginates the full release history, excludes drafts/prereleases/future publications, and parses the latest release's **New Features** list. Avoid counting fixes or repeated historical notes as new features. Completed-issue filtering remains in the data helper, although that card was removed.
+- Featurebase uses **public SSR query totals**, not the first ten visible cards. No Featurebase API key or private content is used. Treat upstream markup changes as a fetch failure, not a zero count.
+- Browser caches: GitHub one hour; Featurebase fifteen minutes. Refresh when the dashboard approaches view and periodically while visible. Opening Changelog requests a fresh check. Netlify responses are also cached.
+- `npm run build` runs `scripts/update-development-stats.mjs` first. Tracked JSON snapshots provide initial HTML and last-known fallback when sources are unavailable/rate-limited. Never invent fresh timestamps or figures for failed reads. Tooltips/accessibility status retain provenance without a visible notice.
+- Latest source snapshot during this session: **240 releases**, **11 in 90 days**, **14 latest additions**; Featurebase **98 completed, 2 in progress, 1 next up, 3 backlog**. These are dated observations, not constants to hard-code.
+- Changelog is a native dialog with full notes rendered as **plain-text DOM**, never raw remote HTML. Preserve Escape, focus return, scrolling and the source link.
+
+## Other decisions that were repeatedly refined
+
+- Geist for UI/body; Newsreader true italic for quotations. Preserve blue `#0161ef`, purple and navy. Follow system theme with a temporary manual override; respect reduced motion.
+- **All text reviews share one flowing row directly below the featured YouTube review.** No separate three-card featured grid; no **Read all reviews** button. Keep real quotations and their spelling intact.
+- MacVince review link: `https://www.youtube.com/watch?v=06Zn0NVoG2g&t=52s`; embed uses `?start=52`. Thumbnail colours softly spill into the quote side.
+- Put **Discussions / Ideas** and the contrasting community card **between roadmap and FAQs**.
+- Root footer stays Hachipoo-branded. Other pages use Dockside's icon/name, the nearby **one-line** tagline **By your Dock. By your side.**, then a small elephant + Hachipoo Apps link. Small light directory badges stack below with white fill removed by CSS. The tagline does not belong above the hero.
+- Keep developer-integration help as compact text/link with a **link icon**; the earlier `</>` icon looked like stray markup. No full-width informational strips. Reseller information is a bounded card.
+- Blog list: wide cards with **text left / uncropped image right**, stacked on mobile. Features: wide searchable category directory with native disclosures. Preserve integration examples and wrapping on phones.
+- Product video stays compact, with stronger downward shadow and **no white rim**. Do not reintroduce an inset clip that exposes the page background. Search preview is capped at 44rem; mobile syntax examples remain swipeable with their scrollbar hidden.
+- Customisability uses 11 supplied settings screenshots in a fast controlled transition. Shelf groups fan from a stack on entry; comparison handle gives a one-time hint. Shelf progress line touches the selected rectangle's bottom and pauses with the timer.
+- Crisp persists through Astro navigation. Its SDK DOM lives in `#dockside-crisp-host`; preserve styles across swaps. The host is fixed with zero height so it cannot add empty space after the footer. Count direct host roots when checking duplicates; chat portals can legitimately add other `.crisp-client` nodes.
+
+## Copy, product facts and search
+
+- Use **UK English**: customisable, customisability, behaviour, colour, favourite, Apple-notarised; **licence** as a noun. Preserve API identifiers, URLs and verbatim reviews.
+- Shared title: **Dockside — Powerful & Customisable Shelf App for Mac**. Intro/social/schema identify a native file shelf and Dock companion for files, folders, links, apps and text, with screenshots/downloads, folder monitoring and drop zones.
+- Supplied facts: macOS 13+, free 14-day trial, **$5.99 USD lifetime**, up to three Macs, updates/support included. Licence moves automatically to a new device without deregistration. Shelf works offline after activation; activation requires internet.
+- Supplied performance figures: 31MB app, under 70MB idle memory, approximately zero idle CPU. Support replies: 24–48 hours. These are owner-provided, not measurements made here.
+- Refund policy includes the 14-day direct-purchase guarantee and **DIGITALYCHEE** clause: reseller refunds follow the original store's terms/process. Preserve the official reseller links.
+- HTML language `en-GB`, Open Graph `en_GB`. Intro, metadata and SoftwareApplication/WebPage schema share product data. FAQ schema uses the same answers as visible FAQs.
+- New social image is 1200 × 630. Astro image dimensions come from generated `attributes`, not top-level `width`/`height`.
+- Existing shelf-app guide now answers how to choose the best shelf app for Mac, links features/pricing/setup, and discloses the developer perspective. Keep claims accurate and crawlable; do not add fake rankings, review totals, keyword-stuffed pages or promises of search/AI placement. `llms.txt` is supplementary, not a ranking mechanism.
+
+## File map
+
+| Area                          | Main files                                                                                                                                                            |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Product page / hero / reviews | `src/pages/dockside-app.astro`, `src/components/widgets/Hero2.astro`, `Testimonials.astro`                                                                            |
+| Dashboard / embed             | `src/components/common/DevelopmentProgress.astro`, `RoadmapSection.astro`                                                                                             |
+| Runtime + source reads        | `src/utils/github-progress.ts`, `github-progress-source.mjs`, `featurebase-progress.mjs`, `development-stats.mjs`; `netlify/functions/`                               |
+| Snapshots / refresh           | `src/data/development-stats.json`, `featurebase-stats.json`; `scripts/update-development-stats.mjs`                                                                   |
+| Product facts / FAQs / SEO    | `src/data/docksideProduct.ts`, `docksideFaqItems.ts`; `src/components/seo/`; `src/config.yaml`; `public/llms.txt`                                                     |
+| Social asset                  | `src/assets/images/dockside-social.png`; regenerate via `node scripts/generate-social-card.mjs`                                                                       |
+| Shared presentation           | `src/assets/styles/breather.css`, `studio.css`; `src/components/widgets/Footer.astro`                                                                                 |
+| Shelf / media                 | `ShelfCapture.astro`, `ShelfShowcase.astro`, `SplitFeaturePanel.astro`, `SettingsDemo.astro`, `SearchDemo.astro`, `PerformanceDemo.astro` in `src/components/common/` |
+| Crisp                         | `src/components/CrispWidget.astro`, `src/utils/crisp-navigation.ts`                                                                                                   |
+
+## Verification and workflow
+
+- Baseline: **56 unit tests passed**; full `npm run check` (Astro, ESLint, Prettier) and production build passed. Final card-only correction was checked and built; CI passed on `fbda518`.
+- Browser checks covered desktop, 390px and 320px, light/dark mode, no page-level horizontal overflow, dialogue Escape/focus return, one flowing review row, and footer bounds with Crisp mounted. Both production data endpoints returned HTTP 200 with real counts.
+- Commands: `node --test tests/*.test.mjs`, `npm run check`, `npm run build`. Use meaningful checks for the change; documentation-only edits need formatting/link checks rather than rebuilding the app.
+- Builds update tracked snapshot timestamps. Inspect that diff; do not leave incidental generated timestamp-only changes or overwrite user changes. Refresh snapshots intentionally when needed.
+- CI uses Node 22 and runs tests; Node 18/20 were incompatible. ESLint/Prettier ignore nested `.claude/worktrees/`. Some old documentation fences were corrected so full formatting checks pass.
+- Work in this website directory explicitly; the chat's environment may default to native Dockside. Check current branch/status first and preserve concurrent edits. User authorised committing, merging and pushing this work to `main`; do not re-ask for the same approval within this task.
