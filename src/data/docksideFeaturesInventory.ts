@@ -208,7 +208,7 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
       {
         icon: 'tabler:layout-grid',
         name: 'App Drawer',
-        description: 'Optional launcher strip for favorite apps and shortcuts, inside the Files shelf.',
+        description: 'Optional launcher strip for favourite apps and shortcuts, inside the Files shelf.',
       },
       {
         icon: 'tabler:arrows-exchange',
@@ -311,7 +311,7 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
     sectionIcon: 'tabler:automation',
     title: 'Drop Zones: Workflow Automation',
     intro:
-      'Configurable drop zones along the shelf replace a single anonymous drop target. Each zone has its own icon, name, file-type rule, primary action, destination, post-drop behavior, and on/off state—mirroring the in-app settings table.',
+      'Configurable drop zones along the shelf replace a single anonymous drop target. Each zone has its own icon, name, file-type rule, primary action, destination, post-drop behaviour, and on/off state—mirroring the in-app settings table.',
     items: [
       {
         icon: 'tabler:box-multiple',
@@ -321,7 +321,7 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
       },
       {
         icon: 'tabler:layout-list',
-        name: 'Default behavior when no zones are set',
+        name: 'Default behaviour when no zones are set',
         description:
           'If you leave every zone unset (or inactive), Dockside falls back to the normal flow: expand and accept drops onto the Files shelf like a single landing area.',
       },
@@ -1013,7 +1013,7 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
         description:
           'Export preferences, profiles, shortcuts and saved shelf configurations to an importable settings file.',
         highlight:
-          'Files, passwords, license activation, macOS permissions and system-wide Dock/Finder settings are excluded.',
+          'Files, passwords, licence activation, macOS permissions and system-wide Dock/Finder settings are excluded.',
       },
       {
         icon: 'tabler:history',
@@ -1037,8 +1037,8 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
   {
     id: 'power-support',
     sectionIcon: 'tabler:keyboard',
-    title: 'Shortcuts, license & privacy',
-    intro: 'Keyboard control, startup, updates, license, languages, and how your data is treated.',
+    title: 'Shortcuts, licence & privacy',
+    intro: 'Keyboard control, startup, updates, licence, languages, and how your data is treated.',
     items: [
       {
         icon: 'tabler:keyboard',
@@ -1097,11 +1097,11 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
       {
         icon: 'tabler:lock',
         name: 'Privacy',
-        description: 'No collection or sale of your data; online use is mainly for license checks.',
+        description: 'No collection or sale of your data; online use is mainly for licence checks.',
       },
       {
         icon: 'tabler:currency-dollar',
-        name: 'One-time license',
+        name: 'One-time licence',
         description: 'Pay once (currently US $5.99 in the app) to unlock.',
       },
       {
@@ -1112,7 +1112,7 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
       {
         icon: 'tabler:lifebuoy',
         name: 'Ongoing support',
-        description: 'Help is included with your license.',
+        description: 'Help is included with your licence.',
       },
       {
         icon: 'tabler:messages',

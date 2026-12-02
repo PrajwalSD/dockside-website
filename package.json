@@ -8,6 +8,8 @@
     "node": ">=22.12.0"
   },
   "scripts": {
+    "prebuild": "node scripts/update-development-stats.mjs",
+    "refresh:progress": "node scripts/update-development-stats.mjs",
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",

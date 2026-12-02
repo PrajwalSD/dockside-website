@@ -33,17 +33,16 @@ import DocksideJsonLd from '~/components/seo/DocksideJsonLd.astro';
 import { vimeoDemoUrl } from '~/utils/vimeo';
 
 import { docksideFaqItems } from '~/data/docksideFaqItems';
-
-const docksideMetaDescription =
-  'Dockside for Mac: native file shelf and Dock companion beside your Dock—staging for files, folders, links, apps, and text; recent screenshots & downloads; folder watch and drop zones. Apple Notarized, offline, macOS 13+. 14-day trial; $5.99 lifetime.';
+import { docksideProduct } from '~/data/docksideProduct';
 
 const metadata = {
-  title: 'Dockside for Mac — native file shelf & Dock companion (drag, drop, done)',
+  title: docksideProduct.title,
   ignoreTitleTemplate: true,
-  description: docksideMetaDescription,
+  description: docksideProduct.description,
   openGraph: {
-    title: 'Dockside for Mac — file shelf & Dock companion',
-    description: docksideMetaDescription,
+    title: docksideProduct.title,
+    description: docksideProduct.description,
+    images: [{ url: docksideProduct.socialImage, width: 1200, height: 630 }],
     type: 'website',
   },
 };
@@ -104,7 +103,7 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
       },
       {
         variant: 'secondary',
-        text: 'Buy License',
+        text: 'Buy Licence',
         href: 'https://hachipoo.gumroad.com/l/dockside',
         target: '_blank',
       },
@@ -122,14 +121,13 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
     </Fragment>
 
     <Fragment slot="subtitle">
-      Dockside is the most powerful &amp; customisable file shelf ever built for Mac, designed to keep your essentials
-      close in a way that feels simple, flexible, and out of the way.
+      {docksideProduct.intro}
     </Fragment>
 
     <Fragment slot="details">
       <p>
         It can live beside your Dock or independently of your Dock on any edge of your screen, making the most of unused
-        space with remarkable customizability.
+        space with remarkable customisability.
       </p>
       <p>
         With flexible drag zones, workflow automations, quick access to recent screenshots and downloads, and folder
@@ -140,7 +138,7 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
     </Fragment>
 
     <Fragment slot="trial">
-      Explore the full app with a <a>free 14-day trial</a>, or purchase a <a>lifetime license for $5.99</a>, no
+      Explore the full app with a <a>free 14-day trial</a>, or purchase a <a>lifetime licence for $5.99</a>, no
       subscriptions.
     </Fragment>
 
@@ -151,7 +149,7 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
         >
           <span class="inline-flex items-center gap-1.5 whitespace-nowrap [&_svg]:opacity-80">
             <Icon name="tabler:circle-check" class="h-[0.95rem] w-[0.95rem] shrink-0" aria-hidden="true" />
-            <span>Notarised</span>
+            <span>Apple-notarised</span>
           </span>
           <span
             class="hidden select-none px-2 text-[11px] text-slate-400/30 dark:text-slate-500/35 sm:inline"
@@ -285,11 +283,11 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
           const tag = latest.tag_name || '';
           const pub = latest.published_at ? new Date(latest.published_at) : null;
           const dateStr = pub
-            ? pub.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+            ? pub.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
             : '';
           const count = releases.length;
           const countStr = count >= 100 ? '100+' : count;
-          el.textContent = tag || 'View releases';
+          el.textContent = tag ? `${tag} (${countStr} releases)` : 'View releases';
           const link = el.closest('a');
           const details = `${tag} · ${dateStr} · ${countStr} releases`;
           link?.setAttribute('title', details);
@@ -825,7 +823,7 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
     <p
       class="not-prose mx-auto mt-6 max-w-2xl px-2 text-center text-sm font-medium leading-relaxed text-slate-600 dark:text-slate-400 md:text-base"
     >
-      <span class="text-slate-700 dark:text-slate-300">Also checkout usage tips here: </span>
+      <span class="text-slate-700 dark:text-slate-300">Checkout: </span>
       <a
         href="/dockside-usage-tips"
         class="text-blue-600 underline decoration-dotted underline-offset-2 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
@@ -854,7 +852,7 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
           class="text-accent underline decoration-dotted underline-offset-2 hover:opacity-90 dark:text-blue-400"
           >Resellers</a
         >{' '}
-        page. Gumroad (above) remains our global store; use only authorised sellers so your license stays eligible for support
+        page. Gumroad (above) remains our global store; use only authorised sellers so your licence stays eligible for support
         and updates.
       </p>
     </div>
@@ -878,18 +876,18 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
       {
         title: 'Operates offline',
         description:
-          'Dockside works entirely offline, with the only exception being a one-time license activation. After that, the app functions without any internet connection, keeping your data local and private.',
+          'Dockside works entirely offline, with the only exception being a one-time licence activation. After that, the app functions without any internet connection, keeping your data local and private.',
         icon: 'tabler:cloud-off',
       },
       {
-        title: 'No external servers',
+        title: 'No cloud storage',
         description:
-          'Your files and data never leave your machine. Dockside does not interact with any external servers, ensuring everything stays on your local device for complete security.',
+          'Dockside does not upload your shelf files or data to cloud storage. If you choose to share a file through another app, that app handles the transfer.',
         icon: 'tabler:server-off',
       },
       {
-        title: 'Apple Notarized',
-        description: `Dockside is Apple Notarized, meaning it has been verified by Apple to be free of malware. This further ensures the security and privacy of the app on your Mac.`,
+        title: 'Apple-notarised',
+        description: `Dockside is signed and notarised by Apple, which checks the distributed app for known malicious content.`,
         icon: 'tabler:lock',
       },
       {
@@ -908,8 +906,12 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
 
   <!-- FAQs Widget ******************* -->
 
-  <CommunityCard contrast standalone />
   <RoadmapSection />
+
+  <section class="community-discussions" aria-labelledby="community-discussions-title">
+    <h2 id="community-discussions-title">Discussions / Ideas</h2>
+    <CommunityCard contrast />
+  </section>
 
   <FAQs
     id="FAQs"
@@ -924,3 +926,15 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
 
   <VimeoAutoplayOnVisible />
 </Layout>
+
+<style>
+  .community-discussions {
+    max-width: 76rem;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 2rem;
+  }
+  .community-discussions > h2 {
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    margin-bottom: 1.25rem;
+  }
+</style>

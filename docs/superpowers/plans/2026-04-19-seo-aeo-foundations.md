@@ -13,11 +13,13 @@
 ## File Structure
 
 **Create**
+
 - `src/components/seo/BreadcrumbJsonLd.astro` - reusable breadcrumb schema component for marketing and blog pages
 - `src/content/post/what-is-a-mac-shelf-app.mdx` - answer-first category explainer targeting educational shelf-app intent
 - `src/content/post/dockside-vs-yoink.mdx` - answer-first comparison page targeting alternative/comparison intent
 
 **Modify**
+
 - `src/components/seo/GlobalJsonLd.astro` - enrich organization and website graph with stronger entity signals
 - `src/components/seo/DocksideJsonLd.astro` - deepen Dockside product schema and align it with visible product facts
 - `src/components/blog/SinglePost.astro` - enrich `BlogPosting` with article section, keywords, and publisher logo
@@ -30,6 +32,7 @@
 - `public/robots.txt` - add explicit sitemap line if not emitted in source
 
 **Validate**
+
 - `src/config.yaml`
 - `src/content.config.ts`
 - `src/utils/permalinks.ts`
@@ -39,6 +42,7 @@
 ### Task 1: Reusable Breadcrumb Schema
 
 **Files:**
+
 - Create: `src/components/seo/BreadcrumbJsonLd.astro`
 - Modify: `src/layouts/PageLayout.astro`
 - Modify: `src/layouts/MarkdownLayout.astro`
@@ -76,12 +80,13 @@ const graph =
       }
     : null;
 ---
+
 {graph && <script type="application/ld+json" set:html={JSON.stringify(graph)} />}
 ```
 
 - [ ] **Step 2: Add optional breadcrumb props to shared layouts**
 
-```astro
+```typescript
 export interface Props {
   metadata?: MetaData;
   breadcrumbs?: Array<{ name: string; path: string }>;
@@ -96,7 +101,7 @@ export interface Props {
 
 - [ ] **Step 4: Pass blog-post breadcrumbs from the blog entry page**
 
-```astro
+```typescript
 const breadcrumbs = [
   { name: 'Home', path: '/dockside-app' },
   { name: 'Blog', path: '/blog' },
@@ -114,6 +119,7 @@ Expected: build succeeds and generated blog post HTML includes `BreadcrumbList`
 ### Task 2: Richer Organization and Product JSON-LD
 
 **Files:**
+
 - Modify: `src/components/seo/GlobalJsonLd.astro`
 - Modify: `src/components/seo/DocksideJsonLd.astro`
 - Validate: `src/config.yaml`
@@ -189,6 +195,7 @@ Expected: generated `/dockside-app` HTML contains enriched `Organization`, `WebS
 ### Task 3: Richer BlogPosting Schema
 
 **Files:**
+
 - Modify: `src/components/blog/SinglePost.astro`
 - Validate: `src/content.config.ts`
 
@@ -228,6 +235,7 @@ Expected: blog post HTML includes `BlogPosting` with `articleSection`, `keywords
 ### Task 4: Retrieval-Oriented Discovery Assets
 
 **Files:**
+
 - Modify: `public/llms.txt`
 - Modify: `public/robots.txt`
 - Modify: `src/navigation.ts`
@@ -284,6 +292,7 @@ Expected: `robots.txt` and `llms.txt` are emitted with the updated discovery gui
 ### Task 5: Publish an Answer-First Educational Landing Page
 
 **Files:**
+
 - Create: `src/content/post/what-is-a-mac-shelf-app.mdx`
 - Modify: `src/content.config.ts` (only if new metadata fields are needed)
 
@@ -302,8 +311,11 @@ A **Mac shelf app** is a utility that gives you a place to temporarily or perman
 
 ```mdx
 ## What problem does a shelf app solve?
+
 ## How is a shelf app different from the Dock or Finder?
+
 ## Who should use a shelf app?
+
 ## How Dockside fits this category
 ```
 
@@ -323,6 +335,7 @@ Expected: page is discoverable in blog output with article metadata and internal
 ### Task 6: Publish an Answer-First Comparison Page
 
 **Files:**
+
 - Create: `src/content/post/dockside-vs-yoink.mdx`
 
 - [ ] **Step 1: Open with a direct comparison summary**
@@ -340,9 +353,13 @@ If you want a quick answer: **Yoink** is excellent for lightweight drag-and-drop
 
 ```mdx
 ## Quick answer
+
 ## Best for temporary staging
+
 ## Best for persistent workflows
+
 ## Best for screenshots, downloads, and automation
+
 ## Which one should you choose?
 ```
 
@@ -369,4 +386,3 @@ Expected: new comparison page is included in static output and links cleanly int
 - **Spec coverage:** Covers schema depth, breadcrumb hierarchy, retrieval/discovery assets, internal linking support, and two high-intent answer-first content pages.
 - **Placeholder scan:** No `TODO`, `TBD`, or “implement later” markers remain.
 - **Type consistency:** Breadcrumb item shape is consistent across component and layout props; blog schema additions reuse existing post category/tags data.
-

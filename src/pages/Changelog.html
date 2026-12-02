@@ -1,147 +1,226 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dockside Changelog</title>
     <style>
+      :root {
+        --bg: #f4f4f6;
+        --surface: #ffffff;
+        --text: #1d1d1f;
+        --muted: #86868b;
+        --border: #ececef;
+        --accent: #0a84ff;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 1px rgba(0, 0, 0, 0.04);
+      }
+      @media (prefers-color-scheme: dark) {
         :root {
-            --bg: #f4f4f6;
-            --surface: #ffffff;
-            --text: #1d1d1f;
-            --muted: #86868b;
-            --border: #ececef;
-            --accent: #0a84ff;
-            --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 1px rgba(0, 0, 0, 0.04);
+          --bg: #1c1c1e;
+          --surface: #2a2a2c;
+          --text: #f2f2f2;
+          --muted: #98989d;
+          --border: #38383a;
+          --accent: #4c9eff;
+          --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
         }
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #1c1c1e;
-                --surface: #2a2a2c;
-                --text: #f2f2f2;
-                --muted: #98989d;
-                --border: #38383a;
-                --accent: #4c9eff;
-                --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-            }
-        }
-        * { box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-            font-size: 13px;
-            line-height: 1.5;
-            margin: 0;
-            padding: 14px;
-            color: var(--text);
-            background-color: var(--bg);
-            -webkit-font-smoothing: antialiased;
-        }
-        .header {
-            margin: 0 0 14px 0;
-        }
-        .title-row {
-            display: flex;
-            align-items: baseline;
-            gap: 8px;
-        }
-        h1 {
-            font-size: 15px;
-            font-weight: 600;
-            margin: 0;
-            letter-spacing: -0.01em;
-        }
-        .version {
-            font-size: 11px;
-            font-weight: 500;
-            color: var(--muted);
-            background: var(--border);
-            padding: 2px 8px;
-            border-radius: 20px;
-            letter-spacing: 0.01em;
-        }
-        .subtext {
-            font-size: 11px;
-            color: var(--muted);
-            margin: 4px 0 0 0;
-        }
-        .subtext a {
-            color: var(--accent);
-            text-decoration: none;
-        }
-        .subtext a:hover { text-decoration: underline; }
-        .subtext .sep {
-            margin: 0 6px;
-            opacity: 0.5;
-        }
-        .section {
-            background: var(--surface);
-            border-radius: 10px;
-            padding: 4px 14px;
-            margin: 0 0 10px 0;
-            box-shadow: var(--shadow);
-        }
-        h2 {
-            font-size: 10px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--muted);
-            margin: 12px 0 4px 0;
-        }
-        ul {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-        li {
-            position: relative;
-            padding: 7px 0 7px 18px;
-            border-bottom: 1px solid var(--border);
-        }
-        li:last-child { border-bottom: none; }
-        li::before {
-            content: "";
-            position: absolute;
-            left: 2px;
-            top: 13px;
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            background: var(--accent);
-        }
-        .footer {
-            margin: 14px 0 2px 0;
-            padding-top: 12px;
-            border-top: 1px solid var(--border);
-            text-align: center;
-            font-size: 11px;
-            color: var(--muted);
-        }
-        .footer .heart { color: #ff453a; }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+        font-size: 13px;
+        line-height: 1.5;
+        margin: 0;
+        padding: 14px;
+        color: var(--text);
+        background-color: var(--bg);
+        -webkit-font-smoothing: antialiased;
+      }
+      .header {
+        margin: 0 0 14px 0;
+      }
+      .title-row {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+      h1 {
+        font-size: 15px;
+        font-weight: 600;
+        margin: 0;
+        letter-spacing: -0.01em;
+      }
+      .version {
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--muted);
+        background: var(--border);
+        padding: 2px 8px;
+        border-radius: 20px;
+        letter-spacing: 0.01em;
+      }
+      .subtext {
+        font-size: 11px;
+        color: var(--muted);
+        margin: 4px 0 0 0;
+      }
+      .subtext a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      .subtext a:hover {
+        text-decoration: underline;
+      }
+      .subtext .sep {
+        margin: 0 6px;
+        opacity: 0.5;
+      }
+      .section {
+        background: var(--surface);
+        border-radius: 10px;
+        padding: 4px 14px;
+        margin: 0 0 10px 0;
+        box-shadow: var(--shadow);
+      }
+      h2 {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        margin: 12px 0 4px 0;
+      }
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      li {
+        position: relative;
+        padding: 7px 0 7px 18px;
+        border-bottom: 1px solid var(--border);
+      }
+      li:last-child {
+        border-bottom: none;
+      }
+      li::before {
+        content: '';
+        position: absolute;
+        left: 2px;
+        top: 13px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      .footer {
+        margin: 14px 0 2px 0;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+        text-align: center;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .footer .heart {
+        color: #ff453a;
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
     <div class="header">
-        <div class="title-row">
-            <h1>Dockside Changelog</h1>
-            <span class="version">v2.9.39</span>
-        </div>
-        <p class="subtext">
-            Join our <a href="https://discord.gg/dockside">Discord</a>/<a href="https://www.reddit.com/r/dockside/">Reddit</a> Community
-            <span class="sep">|</span>
-            Bugs: <a href="mailto:hachipoo.apps@gmail.com">hachipoo.apps@gmail.com</a>
-        </p>
+      <div class="title-row">
+        <h1>Dockside Changelog</h1>
+        <span class="version">v2.9.39</span>
+      </div>
+      <p class="subtext">
+        Join our <a href="https://discord.gg/dockside">Discord</a>/<a href="https://www.reddit.com/r/dockside/"
+          >Reddit</a
+        >
+        Community
+        <span class="sep">|</span>
+        Bugs: <a href="mailto:hachipoo.apps@gmail.com">hachipoo.apps@gmail.com</a>
+      </p>
     </div>
     <div class="section">
-        <h2>New Features</h2>
-        <ul><li>New source in shelf: Clock widget :)</li><li>You can now customise the on-hover actions shown on a file in shelf.</li><li>Now you can toggle a shelf to be your Apps shelf, a companion to the Dock if you need so with your favourite workflow relevant apps.</li><li>More details is shown in the preview of each widget inside the system info shelf</li><li>You can now enabled auto-deleting of files in folders that's configured in the shelf e.g., Downloads you can set .dmg to be deleted automatically after 7 days.</li><li>You can now keep a file private / locked in the shelf to avoid triggering it during screen sharing etc. - right click and hit the lock file or lock shelf option.</li><li>Introducing tinted liquid glass shelves, pick normal/gradient, set your favourite colour!</li><li>Added "Recents" in the search panel that tracks all files interacted through the shelf for easy access later. Also added date & time filters.</li><li>Dockside will now bring your recently touched files to the shelf promptly even if the macOS Recents has glitched or stopped working.</li><li>New info bars to show hotkeys through the action</li><li>Now you can cycle through the drop areas configured in the files shelf.</li><li>You can now use hotkey to toggle plain text drag outs - drag as a file or as a text using hotkey during the drag out</li><li>Added "Favourite Folders" tab to the search panel</li><li>The folder previewer in the search panel is navigable, double click to go inside the folder right there in the previewer.</li></ul>
+      <h2>New Features</h2>
+      <ul>
+        <li>New source in shelf: Clock widget :)</li>
+        <li>You can now customise the on-hover actions shown on a file in shelf.</li>
+        <li>
+          Now you can toggle a shelf to be your Apps shelf, a companion to the Dock if you need so with your favourite
+          workflow relevant apps.
+        </li>
+        <li>More details is shown in the preview of each widget inside the system info shelf</li>
+        <li>
+          You can now enabled auto-deleting of files in folders that's configured in the shelf e.g., Downloads you can
+          set .dmg to be deleted automatically after 7 days.
+        </li>
+        <li>
+          You can now keep a file private / locked in the shelf to avoid triggering it during screen sharing etc. -
+          right click and hit the lock file or lock shelf option.
+        </li>
+        <li>Introducing tinted liquid glass shelves, pick normal/gradient, set your favourite colour!</li>
+        <li>
+          Added "Recents" in the search panel that tracks all files interacted through the shelf for easy access later.
+          Also added date & time filters.
+        </li>
+        <li>
+          Dockside will now bring your recently touched files to the shelf promptly even if the macOS Recents has
+          glitched or stopped working.
+        </li>
+        <li>New info bars to show hotkeys through the action</li>
+        <li>Now you can cycle through the drop areas configured in the files shelf.</li>
+        <li>
+          You can now use hotkey to toggle plain text drag outs - drag as a file or as a text using hotkey during the
+          drag out
+        </li>
+        <li>Added "Favourite Folders" tab to the search panel</li>
+        <li>
+          The folder previewer in the search panel is navigable, double click to go inside the folder right there in the
+          previewer.
+        </li>
+      </ul>
     </div>
     <div class="section">
-        <h2>Fixes</h2>
-        <ul><li>Fixed a bug where the search panel was dismissing itself after an action inside the search results</li><li>Massively improved the cards design in the list view when expanded.</li><li>Scrollable previews for documents on shelf.</li><li>You can now run Dockside independent of Dock, for users who use Dock alternatives. Integrations coming soon...</li><li>Resolved all of the edge-case related app crashes reported by the users. Thanks</li><li>Fixed a bug related to stack right click issue</li><li>The corner radius of the shelf now matches to the Dock in various settings.</li><li>Updates to the shelf Liquid Glass material to make it more slick.</li><li>Fixed a video preview bug that froze the file actions.</li><li>Now Dockside will follow the mouse and show shelf in the respective screen during the drag</li><li>Fixed translations</li><li>Added data validations where necessary + better error handling</li><li>Many subtle improvements to the Settings</li><li>Updated search panel performance, should be much easier and lighter to use.</li><li>Updated icons for cloud files</li><li>On hover the cloud files won't auto download without an intended pause.</li><li>Shelf now expands wider in expand mode to reveal more files in one go.</li><li>Liquid glass when enabled, when expanded, the blur levels will be adjusted automatically to improve the legibility.</li><li>Worked on refining the Dock hide/reveal timing. Any issues please report.</li><li>Further refinements to the sync timing of Dock and Dockside shelf auto-hide behaviour.</li><li>Fixes a bug that may cause jittered shelf adjustment post launching a file or app from shelf.</li><li>Better previews in the search panel now, you can scroll through pages for docs.</li><li>On my mac search is restored on launching it again</li><li>Bulk actions don't result in alerts for each file anymore.</li><li>Updated info banner for text file drops.</li><li>Fixed stream of tips on fresh install of the app, can be overwhelming for a new user.</li><li>Updated actions in the new search panel and folder preview related improvements.</li><li>Search panel refinements and bug fixes</li></ul>
+      <h2>Fixes</h2>
+      <ul>
+        <li>Fixed a bug where the search panel was dismissing itself after an action inside the search results</li>
+        <li>Massively improved the cards design in the list view when expanded.</li>
+        <li>Scrollable previews for documents on shelf.</li>
+        <li>
+          You can now run Dockside independent of Dock, for users who use Dock alternatives. Integrations coming soon...
+        </li>
+        <li>Resolved all of the edge-case related app crashes reported by the users. Thanks</li>
+        <li>Fixed a bug related to stack right click issue</li>
+        <li>The corner radius of the shelf now matches to the Dock in various settings.</li>
+        <li>Updates to the shelf Liquid Glass material to make it more slick.</li>
+        <li>Fixed a video preview bug that froze the file actions.</li>
+        <li>Now Dockside will follow the mouse and show shelf in the respective screen during the drag</li>
+        <li>Fixed translations</li>
+        <li>Added data validations where necessary + better error handling</li>
+        <li>Many subtle improvements to the Settings</li>
+        <li>Updated search panel performance, should be much easier and lighter to use.</li>
+        <li>Updated icons for cloud files</li>
+        <li>On hover the cloud files won't auto download without an intended pause.</li>
+        <li>Shelf now expands wider in expand mode to reveal more files in one go.</li>
+        <li>
+          Liquid glass when enabled, when expanded, the blur levels will be adjusted automatically to improve the
+          legibility.
+        </li>
+        <li>Worked on refining the Dock hide/reveal timing. Any issues please report.</li>
+        <li>Further refinements to the sync timing of Dock and Dockside shelf auto-hide behaviour.</li>
+        <li>Fixes a bug that may cause jittered shelf adjustment post launching a file or app from shelf.</li>
+        <li>Better previews in the search panel now, you can scroll through pages for docs.</li>
+        <li>On my mac search is restored on launching it again</li>
+        <li>Bulk actions don't result in alerts for each file anymore.</li>
+        <li>Updated info banner for text file drops.</li>
+        <li>Fixed stream of tips on fresh install of the app, can be overwhelming for a new user.</li>
+        <li>Updated actions in the new search panel and folder preview related improvements.</li>
+        <li>Search panel refinements and bug fixes</li>
+      </ul>
     </div>
-    <div class="footer">
-        Crafted with <span class="heart">&#10084;</span> by an indie developer
-    </div>
-</body>
+    <div class="footer">Crafted with <span class="heart">&#10084;</span> by an indie developer</div>
+  </body>
 </html>

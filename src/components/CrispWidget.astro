@@ -1,4 +1,13 @@
 <div id="dockside-crisp-host" transition:persist="dockside-crisp"></div>
+<style>
+  /* Keep SDK markup out of document flow, including while its stylesheet is loading. */
+  #dockside-crisp-host {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 0;
+    z-index: 30;
+  }
+</style>
 <script>
   import type { TransitionBeforeSwapEvent } from 'astro:transitions/client';
   import { mountCrispWidget, preserveCrispStyles } from '~/utils/crisp-navigation';

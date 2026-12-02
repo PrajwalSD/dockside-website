@@ -12,6 +12,7 @@ import compress from 'astro-compress';
 import type { AstroIntegration } from 'astro';
 
 import astrowind from './vendor/integration';
+import roadmapStatus from './netlify/functions/roadmap-status.mjs';
 
 import { readingTimeRemarkPlugin, responsiveTablesRehypePlugin, lazyImagesRehypePlugin } from './src/utils/frontmatter';
 
@@ -25,6 +26,19 @@ export default defineConfig({
   output: 'static',
 
   integrations: [
+    {
+      name: 'dockside-roadmap-dev-endpoint',
+      hooks: {
+        'astro:server:setup': ({ server }) => {
+          server.middlewares.use('/api/roadmap-status', async (_req, res) => {
+            const response = await roadmapStatus();
+            res.statusCode = response.status;
+            response.headers.forEach((value, key) => res.setHeader(key, value));
+            res.end(await response.text());
+          });
+        },
+      },
+    },
     tailwind({
       applyBaseStyles: false,
     }),

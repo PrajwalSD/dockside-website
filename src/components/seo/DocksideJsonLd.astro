@@ -2,7 +2,8 @@
 /**
  * Product + FAQ JSON-LD for /dockside-app (SoftwareApplication, FAQPage).
  */
-import { SITE } from 'astrowind:config';
+import { SITE, I18N } from 'astrowind:config';
+import { docksideProduct } from '~/data/docksideProduct';
 
 export interface FaqItem {
   title: string;
@@ -37,42 +38,56 @@ const faqMainEntity = faqItems.map((item) => ({
 
 /** Curated for search + AI summaries; mirrors /features highlights without listing every row. */
 const featureList = [
-    'Native macOS file shelf beside the Dock (Dock companion, not a Dock replacement)',
-    'Drag-and-drop staging for files, folders, Finder tags, apps, URLs, and plain text',
-    'Smart drag activation and tunable drop zones',
-    'Multiple Files shelf areas (columns) with names, icons, and per-area folder watch',
-    'Recent screenshots and Downloads strip with previews and shortcuts',
-    'Search the shelf, and fuzzy-find files on your Mac via Cling when Cling is installed (under 100ms, free forever for Home and Applications)',
-    'Clipboard history and pasteboard-aware flows where supported',
-    'Works with hidden Dock and full-screen apps; multi-monitor and Spaces aware',
-    'Third-party integrations via dockside:// URL actions',
-    'Apple Notarized; offline-first; lifetime license with 14-day trial',
-  ];
+  'Native macOS file shelf beside the Dock (Dock companion, not a Dock replacement)',
+  'Drag-and-drop staging for files, folders, Finder tags, apps, URLs, and plain text',
+  'Smart drag activation and tunable drop zones',
+  'Multiple Files shelf areas (columns) with names, icons, and per-area folder watch',
+  'Recent screenshots and downloads shelf with previews and shortcuts',
+  'Search the shelf, and fuzzy-find files on your Mac via Cling when Cling is installed (under 100ms, free forever for Home and Applications)',
+  'Clipboard history and pasteboard-aware flows where supported',
+  'Works with hidden Dock and full-screen apps; multi-monitor and Spaces aware',
+  'Third-party integrations via dockside:// URL actions',
+  'Customisable appearance, placement, controls and drag-and-drop behaviour',
+  'Apple-notarised; works offline after licence activation; lifetime licence with a free 14-day trial',
+];
 
 const graph = [
   {
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: docksideProduct.title,
+    description: docksideProduct.description,
+    inLanguage: I18N.language,
+    isPartOf: { '@id': `${base}/#website` },
+    mainEntity: { '@id': `${pageUrl}#software` },
+    hasPart: { '@id': `${pageUrl}#faq` },
+  },
+  {
     '@type': 'SoftwareApplication',
     '@id': `${pageUrl}#software`,
-    name: 'Dockside',
+    name: docksideProduct.name,
     applicationCategory: 'UtilitiesApplication',
     additionalType: 'https://schema.org/DesktopApplication',
-    operatingSystem: 'macOS 13.0 or later',
+    operatingSystem: docksideProduct.operatingSystem,
     isAccessibleForFree: false,
     featureList,
     offers: {
       '@type': 'Offer',
-      price: '5.99',
-      priceCurrency: 'USD',
-      category: 'lifetime license',
-      description: 'Lifetime license; 14-day free trial available',
-      url: 'https://hachipoo.gumroad.com/l/dockside',
+      price: docksideProduct.price,
+      priceCurrency: docksideProduct.priceCurrency,
+      category: 'lifetime licence',
+      description: 'Lifetime licence for up to three Macs; free 14-day trial available',
+      url: docksideProduct.purchaseUrl,
     },
-    downloadUrl: 'https://hachipoo.com/distributions/Dockside.dmg',
+    downloadUrl: docksideProduct.downloadUrl,
     url: pageUrl,
+    mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
+    image: `${base}/appIcon1024px.png`,
+    license: `${base}/terms`,
     screenshot: [`${base}/IntroBannerWithoutIcon.png`],
     softwareHelp: `${base}/contact`,
-    description:
-      'Dockside is a native Mac file shelf and Dock-side companion for staging files before you open or move them. Drag and drop files, folders, links, apps, and text; quick access to recent screenshots, downloads, and monitored folders—built for shelf workflows next to the macOS Dock. Apple Notarized; works offline.',
+    description: docksideProduct.description,
     author: { '@id': `${base}/#organization` },
     publisher: { '@id': `${base}/#organization` },
   },
@@ -80,6 +95,9 @@ const graph = [
     '@type': 'FAQPage',
     '@id': `${pageUrl}#faq`,
     url: pageUrl,
+    inLanguage: I18N.language,
+    isPartOf: { '@id': `${pageUrl}#webpage` },
+    about: { '@id': `${pageUrl}#software` },
     mainEntity: faqMainEntity,
   },
 ];

@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
+import DevelopmentProgress from '~/components/common/DevelopmentProgress.astro';
 ---
 
 <section id="roadmap" class="roadmap-section" aria-labelledby="roadmap-heading">
@@ -18,6 +19,7 @@ import { Icon } from 'astro-icon/components';
       >
     </div>
   </div>
+  <DevelopmentProgress />
   <iframe
     src="https://dockside.featurebase.app/roadmap?theme=dark"
     data-force-dark
@@ -42,8 +44,30 @@ import { Icon } from 'astro-icon/components';
   .roadmap-links {
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
-    gap: 0.25rem;
+    align-items: stretch;
+    gap: 0.65rem;
+    flex-shrink: 0;
+    max-width: 100%;
+  }
+  .roadmap-links a {
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--site-line);
+    border-radius: 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    background: var(--site-surface);
+    white-space: normal;
+  }
+  .roadmap-links a:first-child {
+    background: #0161ef;
+    color: #fff;
+    border-color: #0161ef;
+  }
+  .roadmap-links a:hover {
+    text-decoration: none;
+    filter: brightness(0.95);
   }
   h2 {
     font-size: clamp(1.8rem, 3vw, 2.6rem);
@@ -92,7 +116,8 @@ import { Icon } from 'astro-icon/components';
       gap: 0.65rem;
     }
     .roadmap-links {
-      align-items: flex-start;
+      align-items: stretch;
+      width: 100%;
     }
     .roadmap-section {
       padding-inline: 1.25rem;

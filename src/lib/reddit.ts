@@ -45,11 +45,7 @@ async function redditFetch(url: string): Promise<Response> {
 /**
  * Search r/macapps for posts matching a query.
  */
-export async function fetchRedditSearch(
-  subreddit: string,
-  query: string,
-  limit = 25
-): Promise<RedditSearchResult> {
+export async function fetchRedditSearch(subreddit: string, query: string, limit = 25): Promise<RedditSearchResult> {
   try {
     const url = `https://www.reddit.com/r/${subreddit}/search.json?q=${encodeURIComponent(query)}&restrict_sr=on&limit=${limit}&sort=top`;
     const res = await redditFetch(url);
@@ -81,11 +77,7 @@ export async function fetchRedditSearch(
 /**
  * Search r/macapps for comments matching a query (top comments).
  */
-export async function fetchRedditComments(
-  subreddit: string,
-  query: string,
-  limit = 50
-): Promise<RedditCommentsResult> {
+export async function fetchRedditComments(subreddit: string, query: string, limit = 50): Promise<RedditCommentsResult> {
   try {
     const url = `https://www.reddit.com/r/${subreddit}/search.json?q=${encodeURIComponent(query)}&restrict_sr=on&type=comment&limit=${limit}&sort=top`;
     const res = await redditFetch(url);

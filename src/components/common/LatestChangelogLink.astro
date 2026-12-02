@@ -50,8 +50,7 @@ const apiUrl = 'https://api.github.com/repos/PrajwalSD/Dockside/releases?per_pag
         const dot =
           '<span class="mx-1.5 text-slate-400/35 dark:text-slate-500/40 select-none" aria-hidden="true">•</span>';
 
-        el.innerHTML =
-          `<span class="font-medium text-page opacity-90 dark:opacity-95">${tag}</span>${dot}<span>${dateStr}</span>${dot}<span>${countStr} releases</span>`;
+        el.innerHTML = `<span class="font-medium text-page opacity-90 dark:opacity-95">${tag}</span>${dot}<span>${dateStr}</span>${dot}<span>${countStr} releases</span>`;
       })
       .catch(() => {
         el.innerHTML = '<span class="text-muted opacity-80">View releases →</span>';

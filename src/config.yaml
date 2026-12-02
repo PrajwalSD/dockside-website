@@ -11,16 +11,16 @@ metadata:
   title:
     default: 'Hachipoo Apps'
     template: '%s — Hachipoo Apps'
-  description: 'Hachipoo Apps builds native Mac utilities. Dockside is a macOS file shelf and Dock-side companion—not a Dock replacement—built for staging files, folders, links, apps, and text beside the Dock. Compare shelf apps for Mac by workflow: Dockside adds smart drag zones, multiple file areas, recent screenshots & downloads, folder watch, and clipboard-aware flows. Apple Notarized, offline-first, macOS 13+. 14-day trial, lifetime license $5.99.'
+  description: 'Thoughtful native Mac apps by Prajwal. Meet Dockside, a powerful, customisable file shelf and Dock companion. Apple-notarised, macOS 13+. Free 14-day trial; $5.99 USD lifetime licence.'
   robots:
     index: true
     follow: true
   openGraph:
     site_name: 'Hachipoo Apps'
     images:
-      - url: '~/assets/images/default.png'
+      - url: '~/assets/images/dockside-social.png'
         width: 1200
-        height: 628
+        height: 630
     type: website
   twitter:
     handle: '@HachipooApps'
@@ -28,7 +28,7 @@ metadata:
     cardType: summary_large_image
 
 i18n:
-  language: en
+  language: en-GB
   textDirection: ltr
 
 apps:

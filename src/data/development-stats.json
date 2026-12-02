@@ -1,0 +1,71 @@
+{
+  "checkedAt": "2026-12-02T23:34:06.139Z",
+  "releases": 240,
+  "completedIssues": 21,
+  "releasesLast90Days": 11,
+  "latest": {
+    "version": "v2.9.39",
+    "publishedAt": "2026-12-02T01:34:33Z",
+    "url": "https://github.com/PrajwalSD/Dockside/releases/tag/v2.9.39",
+    "additions": 14,
+    "highlights": [
+      "New source in shelf: Clock widget :)",
+      "You can now customise the on-hover actions shown on a file in shelf.",
+      "Now you can toggle a shelf to be your Apps shelf, a companion to the Dock if you need so with your favourite workflow relevant apps."
+    ],
+    "sections": [
+      {
+        "title": "New Features",
+        "items": [
+          "New source in shelf: Clock widget :)",
+          "You can now customise the on-hover actions shown on a file in shelf.",
+          "Now you can toggle a shelf to be your Apps shelf, a companion to the Dock if you need so with your favourite workflow relevant apps.",
+          "More details is shown in the preview of each widget inside the system info shelf",
+          "You can now enabled auto-deleting of files in folders that's configured in the shelf e.g., Downloads you can set .dmg to be deleted automatically after 7 days.",
+          "You can now keep a file private / locked in the shelf to avoid triggering it during screen sharing etc. - right click and hit the lock file or lock shelf option.",
+          "Introducing tinted liquid glass shelves, pick normal/gradient, set your favourite colour!",
+          "Added \"Recents\" in the search panel that tracks all files interacted through the shelf for easy access later. Also added date & time filters.",
+          "Dockside will now bring your recently touched files to the shelf promptly even if the macOS Recents has glitched or stopped working.",
+          "New info bars to show hotkeys through the action",
+          "Now you can cycle through the drop areas configured in the files shelf.",
+          "You can now use hotkey to toggle plain text drag outs - drag as a file or as a text using hotkey during the drag out",
+          "Added \"Favourite Folders\" tab to the search panel",
+          "The folder previewer in the search panel is navigable, double click to go inside the folder right there in the previewer."
+        ]
+      },
+      {
+        "title": "Fixes",
+        "items": [
+          "Fixed a bug where the search panel was dismissing itself after an action inside the search results",
+          "Massively improved the cards design in the list view when expanded.",
+          "Scrollable previews for documents on shelf.",
+          "You can now run Dockside independent of Dock, for users who use Dock alternatives. Integrations coming soon...",
+          "Resolved all of the edge-case related app crashes reported by the users. Thanks",
+          "Fixed a bug related to stack right click issue",
+          "The corner radius of the shelf now matches to the Dock in various settings.",
+          "Updates to the shelf Liquid Glass material to make it more slick.",
+          "Fixed a video preview bug that froze the file actions.",
+          "Now Dockside will follow the mouse and show shelf in the respective screen during the drag",
+          "Fixed translations",
+          "Added data validations where necessary + better error handling",
+          "Many subtle improvements to the Settings",
+          "Updated search panel performance, should be much easier and lighter to use.",
+          "Updated icons for cloud files",
+          "On hover the cloud files won't auto download without an intended pause.",
+          "Shelf now expands wider in expand mode to reveal more files in one go.",
+          "Liquid glass when enabled, when expanded, the blur levels will be adjusted automatically to improve the legibility.",
+          "Worked on refining the Dock hide/reveal timing. Any issues please report.",
+          "Further refinements to the sync timing of Dock and Dockside shelf auto-hide behaviour.",
+          "Fixes a bug that may cause jittered shelf adjustment post launching a file or app from shelf.",
+          "Better previews in the search panel now, you can scroll through pages for docs.",
+          "On my mac search is restored on launching it again",
+          "Bulk actions don't result in alerts for each file anymore.",
+          "Updated info banner for text file drops.",
+          "Fixed stream of tips on fresh install of the app, can be overwhelming for a new user.",
+          "Updated actions in the new search panel and folder preview related improvements.",
+          "Search panel refinements and bug fixes"
+        ]
+      }
+    ]
+  }
+}

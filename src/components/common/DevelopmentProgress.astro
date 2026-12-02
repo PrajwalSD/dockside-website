@@ -1,0 +1,515 @@
+---
+import { Icon } from 'astro-icon/components';
+import stats from '~/data/development-stats.json';
+import roadmap from '~/data/featurebase-stats.json';
+import { relativeReleaseDate } from '~/utils/development-stats.mjs';
+const formatDate = (value: string) =>
+  new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(
+    new Date(value)
+  );
+const releasesUrl = 'https://github.com/PrajwalSD/Dockside/releases';
+const metrics = [
+  {
+    key: 'releases',
+    value: stats.releases,
+    label: 'Releases shipped',
+    detail: 'Since October 2024',
+    icon: 'tabler:package',
+    tone: 'blue',
+    href: releasesUrl,
+  },
+  {
+    key: 'completedIssues',
+    value: stats.completedIssues,
+    label: 'Issues completed',
+    detail: 'Marked completed on GitHub',
+    icon: 'tabler:circle-check',
+    tone: 'green',
+    href: 'https://github.com/PrajwalSD/Dockside/issues?q=is%3Aissue+is%3Aclosed+reason%3Acompleted',
+  },
+  {
+    key: 'additions',
+    value: stats.latest.additions,
+    label: 'New in this release',
+    detail: `Additions in ${stats.latest.version}`,
+    icon: 'tabler:sparkles',
+    tone: 'purple',
+    href: stats.latest.url,
+  },
+  {
+    key: 'releasesLast90Days',
+    value: stats.releasesLast90Days,
+    label: 'Releases in 90 days',
+    detail: 'Regular fixes and refinements',
+    icon: 'tabler:activity',
+    tone: 'orange',
+    href: releasesUrl,
+  },
+  {
+    key: 'roadmapCompleted',
+    value: roadmap.completed,
+    label: 'Roadmap items delivered',
+    detail: `${roadmap.inProgress} in progress · ${roadmap.planned} next up`,
+    icon: 'tabler:checks',
+    tone: 'teal',
+    href: 'https://dockside.featurebase.app/roadmap',
+  },
+  {
+    key: 'lastRelease',
+    value: relativeReleaseDate(stats.latest.publishedAt),
+    label: 'Last release',
+    detail: `${stats.latest.version} · ${formatDate(stats.latest.publishedAt)}`,
+    icon: 'tabler:calendar-check',
+    tone: 'rose',
+    href: stats.latest.url,
+  },
+];
+---
+
+<development-progress class="development-progress" aria-label="Dockside development progress">
+  <div class="progress-metrics">
+    {
+      metrics.map(({ key, value, label, detail, icon, tone, href }) => {
+        const Tag = key === 'lastRelease' ? 'article' : 'a';
+        return (
+          <Tag
+            class:list={['progress-metric', `tone-${tone}`]}
+            data-metric={key}
+            href={key === 'lastRelease' ? undefined : href}
+            target={key === 'lastRelease' ? undefined : '_blank'}
+            rel={key === 'lastRelease' ? undefined : 'noopener noreferrer'}
+            hidden={value === null}
+          >
+            <div class="metric-top">
+              <>
+                <Icon name={icon} aria-hidden="true" />
+                <span class="metric-value" data-value>
+                  {value}
+                </span>
+              </>
+            </div>
+            <>
+              <span class="metric-label">{label}</span>
+              <span class="metric-detail" data-detail>
+                {detail}
+              </span>
+            </>
+            {key === 'lastRelease' && (
+              <button type="button" class="release-view-more" data-open-changelog>
+                Changelog <Icon name="tabler:arrow-right" aria-hidden="true" />
+              </button>
+            )}
+          </Tag>
+        );
+      })
+    }
+  </div>
+  <p class="sr-only" aria-live="polite"><span data-status></span><span data-roadmap-status></span></p>
+  <dialog class="changelog-dialog" aria-labelledby="changelog-dialog-title">
+    <div class="changelog-dialog-heading">
+      <h3 id="changelog-dialog-title">Dockside changelog</h3><button
+        type="button"
+        data-close-changelog
+        aria-label="Close changelog"><Icon name="tabler:x" aria-hidden="true" /></button
+      >
+    </div>
+    <div class="changelog-content" tabindex="0" aria-label="Full release notes" data-changelog-content>
+      {
+        stats.latest.sections.map((section) => (
+          <section>
+            <>
+              <h4>{section.title}</h4>
+              <ul>
+                {section.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </>
+          </section>
+        ))
+      }
+    </div>
+    <a
+      class="changelog-full-page"
+      data-changelog-source
+      href={stats.latest.url}
+      target="_blank"
+      rel="noopener noreferrer">View source on GitHub <Icon name="tabler:arrow-up-right" aria-hidden="true" /></a
+    >
+  </dialog>
+</development-progress>
+
+<script>
+  import {
+    lastKnownProgress,
+    refreshGitHubProgress,
+    lastKnownRoadmap,
+    refreshRoadmapProgress,
+    type DevelopmentStats,
+    type RoadmapStats,
+  } from '~/utils/github-progress';
+  import { relativeReleaseDate } from '~/utils/development-stats.mjs';
+  class DevelopmentProgress extends HTMLElement {
+    private observer?: IntersectionObserver;
+    private interval?: ReturnType<typeof setInterval>;
+    private events?: AbortController;
+    private busy = false;
+    private formatDate(value: string) {
+      return new Intl.DateTimeFormat('en-GB', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'UTC',
+      }).format(new Date(value));
+    }
+    private render(stats: DevelopmentStats) {
+      for (const key of ['releases', 'completedIssues', 'releasesLast90Days'] as const) {
+        const value = this.querySelector(`[data-metric="${key}"] [data-value]`);
+        if (value) value.textContent = String(stats[key]);
+      }
+      const additions = this.querySelector<HTMLAnchorElement>('[data-metric="additions"]');
+      if (additions) {
+        additions.hidden = stats.latest.additions === null;
+        additions.href = stats.latest.url;
+        const value = additions.querySelector('[data-value]');
+        const detail = additions.querySelector('[data-detail]');
+        if (value) value.textContent = String(stats.latest.additions ?? '');
+        if (detail) detail.textContent = `Additions in ${stats.latest.version}`;
+      }
+      const last = this.querySelector<HTMLAnchorElement>('[data-metric="lastRelease"]');
+      if (last) {
+        last.title = `${stats.latest.version} · ${this.formatDate(stats.latest.publishedAt)}`;
+        const value = last.querySelector('[data-value]');
+        const detail = last.querySelector('[data-detail]');
+        if (value) value.textContent = relativeReleaseDate(stats.latest.publishedAt);
+        if (detail) detail.textContent = `${stats.latest.version} · ${this.formatDate(stats.latest.publishedAt)}`;
+      }
+      this.querySelectorAll<HTMLElement>('[data-metric]').forEach((card) => {
+        if (card.dataset.metric !== 'roadmapCompleted')
+          card.title = `GitHub · checked ${this.formatDate(stats.checkedAt)}`;
+      });
+      const status = this.querySelector('[data-status]');
+      if (status) status.textContent = `GitHub checked ${this.formatDate(stats.checkedAt)}. `;
+      const notes = this.querySelector('[data-changelog-content]');
+      if (notes)
+        notes.replaceChildren(
+          ...stats.latest.sections.map(({ title, items }) => {
+            const section = document.createElement('section');
+            const heading = document.createElement('h4');
+            heading.textContent = title;
+            const list = document.createElement('ul');
+            list.replaceChildren(
+              ...items.map((item) => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                return li;
+              })
+            );
+            section.append(heading, list);
+            return section;
+          })
+        );
+      if (notes && !stats.latest.sections.length)
+        notes.textContent = 'Full notes are available from the release source below.';
+      const source = this.querySelector<HTMLAnchorElement>('[data-changelog-source]');
+      if (source) source.href = stats.latest.url;
+      const dialogTitle = this.querySelector('#changelog-dialog-title');
+      if (dialogTitle) dialogTitle.textContent = `Dockside ${stats.latest.version} changelog`;
+    }
+    private renderRoadmap(stats: RoadmapStats) {
+      const value = this.querySelector('[data-metric="roadmapCompleted"] [data-value]');
+      const detail = this.querySelector('[data-metric="roadmapCompleted"] [data-detail]');
+      if (value) value.textContent = String(stats.completed);
+      if (detail) detail.textContent = `${stats.inProgress} in progress · ${stats.planned} next up`;
+      const card = this.querySelector<HTMLElement>('[data-metric="roadmapCompleted"]');
+      if (card) card.title = `Featurebase · checked ${this.formatDate(stats.checkedAt)}`;
+      const status = this.querySelector('[data-roadmap-status]');
+      if (status) status.textContent = `Featurebase checked ${this.formatDate(stats.checkedAt)}. `;
+    }
+    private async refresh(force = false) {
+      if (this.busy) return;
+      this.busy = true;
+      try {
+        const results = await Promise.allSettled([refreshGitHubProgress(force), refreshRoadmapProgress(force)]);
+        if (!this.isConnected) return;
+        if (results[0].status === 'fulfilled') this.render(results[0].value);
+        else {
+          const stats = lastKnownProgress();
+          this.render(stats);
+          const status = this.querySelector('[data-status]');
+          if (status) status.textContent = `GitHub unavailable · figures checked ${this.formatDate(stats.checkedAt)}. `;
+        }
+        if (results[1].status === 'fulfilled') this.renderRoadmap(results[1].value);
+        else {
+          const stats = lastKnownRoadmap();
+          this.renderRoadmap(stats);
+          const status = this.querySelector('[data-roadmap-status]');
+          if (status)
+            status.textContent = `Featurebase unavailable · figures checked ${this.formatDate(stats.checkedAt)}. `;
+        }
+      } catch {
+        if (this.isConnected) {
+          const stats = lastKnownProgress();
+          this.render(stats);
+          const status = this.querySelector('[data-status]');
+          if (status)
+            status.textContent = `GitHub unavailable · showing figures checked ${this.formatDate(stats.checkedAt)}. `;
+        }
+      } finally {
+        this.busy = false;
+      }
+    }
+    connectedCallback() {
+      this.events = new AbortController();
+      this.render(lastKnownProgress());
+      this.renderRoadmap(lastKnownRoadmap());
+      const dialog = this.querySelector<HTMLDialogElement>('dialog');
+      this.querySelector('[data-open-changelog]')?.addEventListener(
+        'click',
+        () => {
+          dialog?.showModal();
+          void this.refresh(true);
+        },
+        { signal: this.events.signal }
+      );
+      this.querySelector('[data-close-changelog]')?.addEventListener('click', () => dialog?.close(), {
+        signal: this.events.signal,
+      });
+      this.observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) void this.refresh();
+        },
+        { rootMargin: '200px' }
+      );
+      this.observer.observe(this);
+      this.interval = setInterval(
+        () => {
+          if (
+            !document.hidden &&
+            this.getBoundingClientRect().top < innerHeight &&
+            this.getBoundingClientRect().bottom > 0
+          )
+            void this.refresh();
+        },
+        15 * 60 * 1000
+      );
+    }
+    disconnectedCallback() {
+      this.observer?.disconnect();
+      this.events?.abort();
+      clearInterval(this.interval);
+    }
+  }
+  if (!customElements.get('development-progress')) customElements.define('development-progress', DevelopmentProgress);
+</script>
+
+<style>
+  .development-progress {
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+  .progress-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .progress-metric {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 1.1rem 1.25rem;
+    border-radius: 0.875rem;
+    background: var(--metric-surface);
+    text-decoration: none;
+    color: var(--metric-ink);
+  }
+  .progress-metric[hidden] {
+    display: none;
+  }
+  .tone-blue {
+    --metric-surface: #e8efff;
+    --metric-ink: #174caa;
+  }
+  .tone-green {
+    --metric-surface: #e0f5ed;
+    --metric-ink: #11634a;
+  }
+  .tone-purple {
+    --metric-surface: #f0e8ff;
+    --metric-ink: #6734ae;
+  }
+  .tone-orange {
+    --metric-surface: #fff0e1;
+    --metric-ink: #95430b;
+  }
+  .tone-teal {
+    --metric-surface: #e0f3f6;
+    --metric-ink: #165d70;
+  }
+  .tone-rose {
+    --metric-surface: #fce8ef;
+    --metric-ink: #9a2b54;
+  }
+  :global(.dark) .tone-teal {
+    --metric-surface: #12313e;
+    --metric-ink: #a0e0ef;
+  }
+  :global(.dark) .tone-rose {
+    --metric-surface: #3c2035;
+    --metric-ink: #ffc3d9;
+  }
+  [data-metric='lastRelease'] .metric-value {
+    font-size: clamp(1.15rem, 2vw, 1.7rem);
+    line-height: 1.45;
+  }
+  :global(.dark) .tone-blue {
+    --metric-surface: #132646;
+    --metric-ink: #b4d1ff;
+  }
+  :global(.dark) .tone-green {
+    --metric-surface: #12352f;
+    --metric-ink: #9ee1ca;
+  }
+  :global(.dark) .tone-purple {
+    --metric-surface: #2d1c47;
+    --metric-ink: #d7bbff;
+  }
+  :global(.dark) .tone-orange {
+    --metric-surface: #3d281c;
+    --metric-ink: #ffd1a8;
+  }
+  .metric-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.5rem;
+  }
+  .metric-top svg {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+  .metric-value {
+    font-size: 2.25rem;
+    font-weight: 600;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.035em;
+  }
+  .metric-label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-top: 0.6rem;
+  }
+  .metric-detail {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    margin-top: 0.15rem;
+  }
+  .progress-metric:hover .metric-label {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--site-link);
+    outline-offset: 4px;
+  }
+  .release-view-more {
+    margin-top: 0.65rem;
+    align-self: flex-start;
+    padding: 0.35rem 0.55rem;
+    gap: 0.25rem;
+    max-width: 100%;
+    background: var(--metric-ink);
+    color: var(--metric-surface);
+    border-radius: 0.65rem;
+    font-size: 0.8rem;
+  }
+  .changelog-dialog {
+    width: min(54rem, calc(100vw - 2rem));
+    max-height: 90dvh;
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--site-line);
+    border-radius: 1rem;
+    background: var(--aw-color-bg-page, #fff);
+    color: var(--aw-color-text-default);
+    overflow: hidden;
+    box-shadow: 0 24px 80px -24px rgb(0 0 0 / 45%);
+  }
+  .changelog-dialog::backdrop {
+    background: rgb(3 6 32 / 65%);
+    backdrop-filter: blur(5px);
+  }
+  .changelog-dialog-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+  }
+  .changelog-dialog-heading h3 {
+    font-size: 1rem;
+  }
+  .changelog-content {
+    max-height: 65dvh;
+    padding: 0 1.25rem 1.25rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .changelog-content :global(h4) {
+    font-size: 1rem;
+    margin-top: 1.25rem;
+    margin-bottom: 0.65rem;
+  }
+  .changelog-content :global(ul) {
+    list-style: disc;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.65rem;
+  }
+  .changelog-content :global(li) {
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+  .changelog-content :global(li::marker) {
+    color: var(--site-link);
+  }
+  .changelog-full-page {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+    color: var(--site-link);
+  }
+  .changelog-full-page svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    padding: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--site-link);
+  }
+  button svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  button:disabled {
+    opacity: 0.5;
+  }
+  @media (max-width: 700px) {
+    .progress-metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .progress-metric {
+      padding: 1rem;
+    }
+  }
+</style>

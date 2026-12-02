@@ -1,4 +1,5 @@
 ---
+import DeveloperIntegrationNote from '~/components/common/DeveloperIntegrationNote.astro';
 import SettingsDemo from './SettingsDemo.astro';
 import SplitFeaturePanel from './SplitFeaturePanel.astro';
 const dropZones = [
@@ -199,7 +200,7 @@ const settings = [
         ><img src="https://dropshare.app/logo.png" alt="Dropshare" width="64" height="64" loading="lazy" /></a
       >
     </div>
-    <a slot="after" class="panel-link" href="/integrations">Integration guides</a>
+    <DeveloperIntegrationNote slot="after" />
   </SplitFeaturePanel>
   <SplitFeaturePanel
     id="customisability"
