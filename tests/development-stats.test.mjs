@@ -7,6 +7,7 @@ import {
   releaseSections,
 } from '../src/utils/development-stats.mjs';
 import { parseFeaturebaseProgress } from '../src/utils/featurebase-progress.mjs';
+import { fetchGitHubProgress } from '../src/utils/github-progress-source.mjs';
 
 const now = new Date('2026-12-02T12:00:00Z');
 const release = (tag, date, extra = {}) => ({
@@ -108,4 +109,25 @@ test('Featurebase counts totals across all pages instead of visible cards', () =
   queries[3].state.data.pages[0].totalResults = undefined;
   const broken = `<script id="__NEXT_DATA__">${JSON.stringify({ props: { pageProps: { defaultRoadmap: { items: columns }, ptDehydratedState: { queries } } } })}</script>`;
   assert.throws(() => parseFeaturebaseProgress(broken), /missing/);
+});
+
+test('the site GitHub endpoint reads every release page and rejects failed upstream requests', async () => {
+  const urls = [];
+  const fetcher = async (url) => {
+    urls.push(url);
+    if (url.includes('/issues?'))
+      return Response.json([{ state_reason: 'completed' }, { state_reason: 'not_planned' }]);
+    const page = Number(new URL(url).searchParams.get('page'));
+    return Response.json(
+      Array.from({ length: page === 1 ? 100 : 2 }, (_, i) => release(`v${page}-${i}`, '2025-01-01'))
+    );
+  };
+  const stats = await fetchGitHubProgress(fetcher);
+  assert.equal(stats.releases, 102);
+  assert.equal(stats.completedIssues, 1);
+  assert.ok(urls.some((url) => url.endsWith('page=2')));
+  await assert.rejects(
+    fetchGitHubProgress(async () => new Response('', { status: 403 })),
+    /GitHub returned 403/
+  );
 });

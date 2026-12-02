@@ -162,6 +162,7 @@ export interface Testimonial {
   job?: string;
   image?: string | unknown;
   rating?: number; // ⭐ NEW: 0–5
+  href?: string;
 }
 
 export interface Input {

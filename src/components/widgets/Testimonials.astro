@@ -70,7 +70,7 @@ const infiniteCardThemes = [
 
   {
     Astro.slots.has('featured') && (
-      <div class="not-prose mx-auto mb-8 max-w-6xl w-full md:mb-10">
+      <div class="not-prose mx-auto mb-3 max-w-6xl w-full md:mb-4">
         <slot name="featured" />
       </div>
     )
@@ -79,9 +79,9 @@ const infiniteCardThemes = [
   {
     useInfinite ? (
       /* Infinite marquee — same card language as featured (gradient + accent bar + quote mark); fixed width */
-      <div class="testimonials-infinite-outer relative overflow-hidden -mx-4 md:-mx-6 mt-6 md:mt-8">
-        <div class="testimonials-infinite-track testimonials-infinite-track--left flex gap-4 py-6 md:py-8">
-          {infiniteTrack.map(({ title: cardTitle, testimonial, name, rating = 5 }, i) => {
+      <div class="testimonials-infinite-outer relative overflow-hidden -mx-4 md:-mx-6 mt-2 md:mt-3">
+        <div class="testimonials-infinite-track testimonials-infinite-track--left flex gap-4 py-3 md:py-4">
+          {infiniteTrack.map(({ title: cardTitle, testimonial, name, rating, href }, i) => {
             const theme = infiniteCardThemes[i % infiniteCardThemes.length];
             return (
               <article
@@ -99,19 +99,21 @@ const infiniteCardThemes = [
                   aria-hidden="true"
                 />
                 <div class="relative flex flex-1 flex-col">
-                  <div class="mb-3 flex gap-0.5" aria-label={`${rating} out of 5 stars`}>
-                    {[...Array(5)].map((_, j) => (
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                        class={`h-4 w-4 shrink-0 ${j < rating ? 'text-amber-400' : 'text-slate-300 dark:text-slate-600'}`}
-                        aria-hidden="true"
-                      >
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.966a1 1 0 00.95.69h4.174c.969 0 1.371 1.24.588 1.81l-3.378 2.455a1 1 0 00-.364 1.118l1.287 3.966c.299.921-.755 1.688-1.54 1.118l-3.378-2.455a1 1 0 00-1.176 0l-3.378 2.455c-.784.57-1.838-.197-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.05 9.393c-.783-.57-.38-1.81.588-1.81h4.174a1 1 0 00.95-.69l1.287-3.966z" />
-                      </svg>
-                    ))}
-                  </div>
+                  {rating && (
+                    <div class="mb-3 flex gap-0.5" aria-label={`${rating} out of 5 stars`}>
+                      {[...Array(5)].map((_, j) => (
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                          class={`h-4 w-4 shrink-0 ${j < rating ? 'text-amber-400' : 'text-slate-300 dark:text-slate-600'}`}
+                          aria-hidden="true"
+                        >
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.966a1 1 0 00.95.69h4.174c.969 0 1.371 1.24.588 1.81l-3.378 2.455a1 1 0 00-.364 1.118l1.287 3.966c.299.921-.755 1.688-1.54 1.118l-3.378-2.455a1 1 0 00-1.176 0l-3.378 2.455c-.784.57-1.838-.197-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.05 9.393c-.783-.57-.38-1.81.588-1.81h4.174a1 1 0 00.95-.69l1.287-3.966z" />
+                        </svg>
+                      ))}
+                    </div>
+                  )}
                   {cardTitle && (
                     <p class:list={['mb-2 text-[11px] font-bold uppercase tracking-[0.12em]', theme.kicker]}>
                       {cardTitle}
@@ -124,7 +126,23 @@ const infiniteCardThemes = [
                       </p>
                     </blockquote>
                   )}
-                  {name && <p class="mt-auto pt-3 text-xs font-medium text-slate-500 dark:text-slate-400">— {name}</p>}
+                  {name && (
+                    <p class="mt-auto pt-3 text-xs font-medium text-slate-500 dark:text-slate-400">
+                      —{' '}
+                      {href ? (
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="underline decoration-dotted underline-offset-4"
+                        >
+                          {name}
+                        </a>
+                      ) : (
+                        name
+                      )}
+                    </p>
+                  )}
                 </div>
               </article>
             );
@@ -344,6 +362,13 @@ const infiniteCardThemes = [
     callToAction && (
       <div class="flex justify-center mx-auto w-fit mt-8 md:mt-12 font-medium">
         <Button {...callToAction} />
+      </div>
+    )
+  }
+  {
+    Astro.slots.has('after') && (
+      <div class="reviews-after">
+        <slot name="after" />
       </div>
     )
   }

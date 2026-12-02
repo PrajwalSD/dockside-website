@@ -2,6 +2,10 @@
   publish = "dist"
   command = "npm run build"
 [[redirects]]
+  from = "/api/development-status"
+  to = "/.netlify/functions/development-status"
+  status = 200
+[[redirects]]
   from = "/api/roadmap-status"
   to = "/.netlify/functions/roadmap-status"
   status = 200

@@ -13,6 +13,7 @@ import type { AstroIntegration } from 'astro';
 
 import astrowind from './vendor/integration';
 import roadmapStatus from './netlify/functions/roadmap-status.mjs';
+import developmentStatus from './netlify/functions/development-status.mjs';
 
 import { readingTimeRemarkPlugin, responsiveTablesRehypePlugin, lazyImagesRehypePlugin } from './src/utils/frontmatter';
 
@@ -30,6 +31,12 @@ export default defineConfig({
       name: 'dockside-roadmap-dev-endpoint',
       hooks: {
         'astro:server:setup': ({ server }) => {
+          server.middlewares.use('/api/development-status', async (_req, res) => {
+            const response = await developmentStatus();
+            res.statusCode = response.status;
+            response.headers.forEach((value, key) => res.setHeader(key, value));
+            res.end(await response.text());
+          });
           server.middlewares.use('/api/roadmap-status', async (_req, res) => {
             const response = await roadmapStatus();
             res.statusCode = response.status;
