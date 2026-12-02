@@ -1,0 +1,44 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+}
+const { src, alt } = Astro.props;
+const outlineId = `shelf-outline-${crypto.randomUUID()}`;
+const warm = /\/(?:files|file-areas|applications|applications-and-files)\.webp$/.test(src);
+// The mixed recents capture ends before the native shelf's right edge.
+// Keep the supplied pixels; do not invent a rounded end over its clock.
+const openEnd = src.endsWith('/recents-and-clock.webp');
+const outline = openEnd
+  ? 'M57 11 H950 V165 H57 C22 165 8 151 8 117 V59 C8 25 22 11 57 11 Z'
+  : warm
+    ? 'M55 11 H892 C927 11 941 25 941 59 V117 C941 151 927 165 892 165 H55 C20 165 5 151 5 117 V59 C5 25 20 11 55 11 Z'
+    : 'M57 11 H894 C929 11 943 25 943 59 V117 C943 151 929 165 894 165 H57 C22 165 8 151 8 117 V59 C8 25 22 11 57 11 Z';
+---
+
+<svg
+  class="shelf-capture"
+  viewBox={openEnd ? '5 11 945 154' : '5 11 938 154'}
+  width={openEnd ? 945 : 938}
+  height="154"
+  role="img"
+  aria-label={alt}
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs><clipPath id={outlineId}><path d={outline}></path></clipPath></defs>
+  <image href={src} width="950" height="176" clip-path={`url(#${outlineId})`} />
+</svg>
+
+<style>
+  .shelf-capture {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 3px 4px rgb(15 23 42 / 12%)) drop-shadow(0 16px 14px rgb(15 23 42 / 22%));
+  }
+  :global(.dark) .shelf-capture {
+    filter: drop-shadow(0 3px 4px rgb(0 0 0 / 25%)) drop-shadow(0 18px 18px rgb(0 0 0 / 45%));
+  }
+</style>

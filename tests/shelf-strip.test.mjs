@@ -31,8 +31,11 @@ function fixture({ reduced = false } = {}) {
     getAttribute(key) {
       return this.attributes.get(key);
     }
-    closest() {
-      return this;
+    hasAttribute(key) {
+      return this.attributes.has(key);
+    }
+    closest(selector) {
+      return selector === '.shelf-sources' ? (this.sourceRail ?? null) : this;
     }
     scrollIntoView() {}
   }
@@ -40,6 +43,15 @@ function fixture({ reduced = false } = {}) {
     track = new Element(),
     group = new Element(),
     status = new Element();
+  const sourceRail = {
+    clientWidth: 300,
+    scrollWidth: 900,
+    scrollLeft: 0,
+    getBoundingClientRect: () => ({ left: 0, right: 300 }),
+    scrollTo({ left }) {
+      this.scrollLeft = left;
+    },
+  };
   const cards = Array.from({ length: 9 }, (_, index) => {
     const card = new Element();
     card.dataset.shelfId = 'shelf-' + index;
@@ -50,8 +62,16 @@ function fixture({ reduced = false } = {}) {
     const b = new Element();
     b.dataset.shelfIndex = String(index);
     b.textContent = 'Shelf ' + index;
+    b.sourceRail = sourceRail;
+    b.getBoundingClientRect = () => ({
+      left: index * 100 - sourceRail.scrollLeft,
+      right: index * 100 + 100 - sourceRail.scrollLeft,
+      width: 100,
+    });
     return b;
   });
+  const pause = new Element();
+  pause.setAttribute('data-shelf-pause', '');
   class HTMLElement extends Element {
     querySelector(selector) {
       return selector === '.shelf-strip'
@@ -66,7 +86,7 @@ function fixture({ reduced = false } = {}) {
       return selector.includes('data-primary') ? cards : buttons;
     }
     contains(element) {
-      return element === this || [viewport, ...buttons].includes(element);
+      return element === this || [viewport, pause, ...buttons].includes(element);
     }
   }
   const document = new EventTarget();
@@ -129,6 +149,8 @@ function fixture({ reduced = false } = {}) {
     track,
     viewport,
     buttons,
+    pause,
+    sourceRail,
     document,
     show(visible) {
       visibility([{ isIntersecting: visible }]);
@@ -166,6 +188,9 @@ function fixture({ reduced = false } = {}) {
     },
     hover(value) {
       emit(viewport, value ? 'pointerenter' : 'pointerleave', { pointerType: 'mouse' });
+    },
+    togglePause() {
+      emit(component, 'click', { target: pause });
     },
     hidden(value) {
       document.hidden = value;
@@ -253,4 +278,33 @@ test('reduced motion and hidden documents stay still; disconnect cancels schedul
   assert.notEqual(f.position(), paused);
   f.mouseSelect(2);
   assert.equal(f.disconnect(), 0);
+});
+
+test('the scrolling source bar brings a selected tab into view without scrolling the page', () => {
+  const f = fixture();
+  f.show(true);
+  f.mouseSelect(8);
+  assert.ok(f.sourceRail.scrollLeft >= 600);
+  assert.equal(f.buttons[8].getAttribute('aria-pressed'), 'true');
+  f.disconnect();
+});
+
+test('feature scrolling can be paused explicitly, retains manual navigation, and resumes on request', () => {
+  const f = fixture();
+  f.show(true);
+  f.togglePause();
+  const stopped = f.position();
+  f.advance(8000);
+  assert.equal(f.position(), stopped);
+  assert.equal(f.pause.getAttribute('aria-pressed'), 'true');
+  f.mouseSelect(3);
+  f.advance(1000);
+  assert.notEqual(f.position(), stopped);
+  const selected = f.position();
+  f.advance(6000);
+  assert.equal(f.position(), selected);
+  f.togglePause();
+  f.advance(1000);
+  assert.notEqual(f.position(), selected);
+  f.disconnect();
 });

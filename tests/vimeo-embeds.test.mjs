@@ -34,6 +34,9 @@ for (const input of [
       portrait: '0',
       badge: '0',
       pip: '0',
+      initial_quality: '1080p',
+      min_quality: '1080p',
+      quality: '1080p',
     })) {
       assert.equal(url.searchParams.get(key), value);
       assert.equal(url.searchParams.getAll(key).length, 1);

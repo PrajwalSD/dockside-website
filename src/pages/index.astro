@@ -1,73 +1,79 @@
 ---
+import ShelfCapture from '~/components/common/ShelfCapture.astro';
+import CommunityCard from '~/components/common/CommunityCard.astro';
 import Layout from '~/layouts/PageLayout.astro';
+import Button from '~/components/ui/Button.astro';
+import { Icon } from 'astro-icon/components';
+import { shelfShowcase } from '~/data/shelf-showcase';
 
-import Hero from '~/components/widgets/Hero.astro';
-import Note from '~/components/widgets/Note.astro';
-import Features from '~/components/widgets/Features.astro';
-import Features2 from '~/components/widgets/Features2.astro';
-import Steps from '~/components/widgets/Steps.astro';
-import Content from '~/components/widgets/Content.astro';
-import BlogLatestPosts from '~/components/widgets/BlogLatestPosts.astro';
-import FAQs from '~/components/widgets/FAQs.astro';
-import Stats from '~/components/widgets/Stats.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
-
+const previews = [shelfShowcase[0], shelfShowcase[5], shelfShowcase[8]];
 const metadata = {
-  title: 'Dockside — Mac file shelf & Dock companion | Hachipoo Apps',
+  title: 'Hachipoo Apps — Independent Mac apps by Prajwal',
   ignoreTitleTemplate: true,
   description:
-    'Dockside: a native macOS file shelf next to your Dock for drag-and-drop staging—files, folders, apps, media, and text—with screenshots, downloads, and folder watch. Offline, Apple Notarized, macOS 13+. 14-day trial; $5.99 lifetime.',
-  openGraph: {
-    title: 'Dockside — Mac file shelf & Dock companion',
-    description:
-      'Native macOS shelf app beside the Dock: staging, screenshots & downloads strip, folder watch, drop zones. Try free for 14 days.',
-    type: 'website',
-  },
+    'Useful Mac apps, made with care by Prajwal. Meet Dockside, a native file shelf and Dock companion. Try it free for 14 days, or buy a $5.99 lifetime license.',
+  openGraph: { title: 'Hachipoo Apps — Useful Mac apps, made with care', type: 'website' },
 };
 ---
+
 <Layout metadata={metadata}>
-  <!-- Hero Widget ******************* -->
-
-  <Hero
-    actions={[
-      {
-        variant: 'primary',
-        text: 'Learn more',
-        href: '/dockside-app',
-        target: ''
-      }
-    ]}
-  >
-  {/* Add image above the title */}
-  
-    <Fragment slot="title">
-      <a
-        href="/dockside-app"
-        class="mb-4 block w-full rounded-2xl shadow-sm ring-offset-2 ring-offset-[var(--aw-color-bg-page)] transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:ring-offset-slate-900"
-        aria-label="Dockside for Mac — open app page"
-      >
-        <img
-          class="shadow-sm"
-          src="/appIcon1024px.png"
-          alt=""
-          style={{
-            display: 'block',
-            margin: '0 auto',
-            width: '20%',
-            height: '20%',
-            objectFit: 'cover',
-            marginTop: '-3rem',
-            marginBottom: '1rem',
-          }}
-        />
-      </a>
-      <span class="text-accent dark:text-white highlight no-margin">Dockside for Mac</span>
-	   <span class="hidden xl:inline"></span>
-    </Fragment>
-
-    <Fragment slot="subtitle">
-      Explore the full app with a free 14-day trial, or purchase a lifetime license for $5.99, no subscriptions.
-    </Fragment>
-  </Hero>
-
+  <div class="studio-page">
+    <section class="studio-intro" aria-labelledby="studio-heading">
+      <p class="studio-kicker">Hachipoo Apps</p>
+      <h1 id="studio-heading">Useful Mac apps.<br /><span>Made with care.</span></h1>
+      <p class="studio-introduction">
+        Hi, I’m Prajwal, a software engineer and the indie developer behind Hachipoo Apps. I build Mac apps with a
+        passion for thoughtful design and an obsession with the small details that make them feel right.
+      </p>
+      <a class="studio-story-link" href="/about">A little about me <Icon name="tabler:arrow-up-right" /></a>
+    </section>
+    <section id="apps" class="studio-apps" aria-labelledby="apps-heading">
+      <div class="studio-section-heading">
+        <h2 id="apps-heading">Our apps</h2><p>Small tools for the things you do every day.</p>
+      </div>
+      <article class="studio-app-card">
+        <div class="studio-app-copy">
+          <a class="studio-app-identity" href="/dockside-app" aria-label="Dockside for Mac — open app page"
+            ><img src="/appIcon1024px.png" alt="" width="80" height="80" /><div>
+              <span class="studio-kicker">Productivity for Mac</span><h3>Dockside for Mac</h3>
+            </div></a
+          >
+          <p class="studio-app-tagline">Drag, Drop, Done.</p>
+          <p class="studio-app-description">
+            Keep files, notes and everyday essentials close. A native shelf beside your Dock, with quick previews,
+            recent downloads and flexible drop zones.
+          </p>
+          <div class="studio-app-actions">
+            <Button variant="primary" href="/dockside-app" text="Learn more" /><Button
+              variant="secondary"
+              href="https://hachipoo.com/distributions/Dockside.dmg"
+              text="Download"
+              icon="tabler:brand-apple"
+            />
+          </div>
+          <p class="studio-app-trial">
+            Explore the full app with a free 14-day trial, or purchase a lifetime license for $5.99, no subscriptions.
+          </p>
+        </div>
+        <div class="studio-app-preview" aria-label="Real Dockside shelves">
+          {previews.map(({ image, alt }) => <ShelfCapture src={image} alt={alt} />)}
+          <p>Files, music and a little more. All within reach.</p>
+        </div>
+      </article>
+      <aside class="studio-coming-soon">
+        <Icon name="tabler:apps" aria-hidden="true" />
+        <div><h3>More coming.</h3><p>More Mac apps, made with the same care and attention to detail.</p></div>
+      </aside>
+    </section>
+    <CommunityCard contrast />
+    <section class="studio-story" aria-labelledby="name-heading">
+      <img src="/logo.png" alt="Hachipoo elephant" width="80" height="60" loading="lazy" />
+      <div>
+        <p class="studio-kicker">Behind the name</p><h2 id="name-heading">A little family story.</h2><p>
+          “Hachipoo” was a child’s word for an elephant in my family. The name stayed with us, and eventually became the
+          home for the apps I make.
+        </p><a class="studio-story-link" href="/about">Read the story <Icon name="tabler:arrow-up-right" /></a>
+      </div>
+    </section>
+  </div>
 </Layout>

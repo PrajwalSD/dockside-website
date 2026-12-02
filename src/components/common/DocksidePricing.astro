@@ -1,0 +1,258 @@
+---
+import { Icon } from 'astro-icon/components';
+import Button from '~/components/ui/Button.astro';
+const benefits = [
+  {
+    icon: 'tabler:devices',
+    title: 'Three Macs. One license.',
+    copy: 'Up to three Macs. Your license moves automatically when you switch devices—no deregistration needed.',
+  },
+  { icon: 'tabler:refresh', title: 'Always up to date.', copy: 'Every update and support included' },
+  {
+    icon: 'tabler:messages',
+    title: 'A real person, here to help.',
+    copy: 'Support replies in 24–48 hours',
+    href: '/contact',
+  },
+  { icon: 'tabler:heart-handshake', title: 'Built for the long run.', copy: 'Actively maintained for over 2 years' },
+];
+---
+
+<section id="pricing" class="dockside-pricing marketing-section" aria-labelledby="pricing-heading">
+  <div class="pricing-heading">
+    <h2 id="pricing-heading">Simple pricing.<br />No subscriptions.</h2><p>
+      One price. Up to three Macs. Yours forever, with every update and support included.
+    </p>
+  </div>
+  <div class="license-grid">
+    <article class="license-purchase">
+      <div>
+        <p class="license-eyebrow">Lifetime license</p><h3>All in one</h3><p class="text-muted">
+          The complete Dockside experience
+        </p>
+      </div>
+      <div>
+        <p class="license-amount"><span>$</span>5.99 <span>USD</span></p><p>Lifetime License</p><p class="money-back">
+          <Icon name="tabler:shield-check" /><a href="/refund-policy">14-day money-back guarantee</a>
+        </p>
+      </div>
+      <div class="license-actions">
+        <Button variant="primary" href="https://hachipoo.gumroad.com/l/dockside" target="_blank" text="Buy License" /><a
+          href="https://hachipoo.com/distributions/Dockside.dmg"
+          >Start your free 14-day trial <Icon name="tabler:arrow-up-right" /></a
+        >
+      </div>
+    </article>
+    {
+      benefits.map(({ icon, title, copy, href }) => (
+        <article class="license-benefit">
+          <>
+            <Icon name={icon} />
+            <h3>{title}</h3>
+            <p>{copy}</p>
+            {href && (
+              <a class="pricing-support" href={href}>
+                Help & support
+              </a>
+            )}
+          </>
+        </article>
+      ))
+    }
+  </div>
+</section>
+<style>
+  .dockside-pricing {
+    max-width: 76rem;
+    margin-inline: auto;
+    scroll-margin-top: 7rem;
+  }
+  .dockside-pricing > .pricing-heading {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-bottom: 3rem;
+    max-width: none;
+    width: 100%;
+    text-align: left;
+  }
+  .pricing-heading p {
+    color: var(--aw-color-text-muted);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    max-width: 29rem;
+  }
+  .license-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr;
+    gap: 1.25rem;
+  }
+  .license-purchase,
+  .license-benefit {
+    border: 1px solid var(--site-line);
+    border-radius: 1.25rem;
+    padding: 2rem;
+    background: rgb(255 255 255 / 75%);
+  }
+  :global(.dark) :is(.license-purchase, .license-benefit) {
+    background: rgb(18 24 47 / 75%);
+  }
+  .license-purchase {
+    grid-row: span 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+    border-color: rgb(1 97 239 / 30%);
+    background: linear-gradient(145deg, rgb(1 97 239 / 7%), rgb(109 40 217 / 3%));
+  }
+  .license-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--site-link);
+    margin-bottom: 0.75rem;
+  }
+  .license-purchase h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .license-amount {
+    font-size: 3.75rem;
+    letter-spacing: -0.06em;
+    font-weight: 600;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .license-amount span {
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+    font-weight: 500;
+    color: var(--aw-color-text-muted);
+  }
+  .license-amount + p {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--aw-color-text-muted);
+  }
+  .license-actions {
+    display: grid;
+    gap: 1rem;
+  }
+  .license-actions > a:last-child {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    font-size: 0.8rem;
+    color: var(--site-link);
+  }
+  .license-actions svg {
+    width: 15px;
+    height: 15px;
+  }
+  .money-back {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: var(--aw-color-text-muted);
+  }
+  .money-back svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--site-link);
+  }
+  .pricing-support {
+    display: inline-block;
+    margin-top: 0.65rem;
+    font-size: 0.85rem;
+    color: var(--site-link);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .license-benefit > svg {
+    width: 28px;
+    height: 28px;
+    color: var(--site-link);
+    margin-bottom: 1.5rem;
+    stroke-width: 1.5;
+  }
+  .license-benefit h3 {
+    font-size: 1.1rem;
+    line-height: 1.4;
+    margin-bottom: 0.6rem;
+  }
+  .license-benefit p {
+    font-size: 0.9rem;
+    color: var(--aw-color-text-muted);
+    line-height: 1.7;
+  }
+  @media (max-width: 959px) {
+    .license-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .license-purchase {
+      grid-column: 1 / -1;
+      grid-row: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+    .license-actions {
+      grid-column: 1 / -1;
+    }
+    .dockside-pricing > .pricing-heading {
+      gap: 2rem;
+    }
+  }
+  @media (max-width: 600px) {
+    .dockside-pricing > .pricing-heading {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .license-grid {
+      gap: 0.75rem;
+    }
+    .license-purchase {
+      display: flex;
+      gap: 2rem;
+      align-items: stretch;
+      padding: 1.5rem;
+    }
+    .license-benefit {
+      padding: 1.25rem;
+    }
+    .license-benefit h3 {
+      font-size: 1rem;
+    }
+  }
+</style>
+
+<style>
+  .license-purchase {
+    --aw-color-text-default: #f1f5ff;
+    --aw-color-text-heading: #f1f5ff;
+    --aw-color-text-muted: #bac5dc;
+    --site-link: #8db9ff;
+    color: #f1f5ff;
+    background: linear-gradient(145deg, #121a37, #17112c);
+    border-color: rgb(141 185 255 / 18%);
+  }
+  :global(.dark) .license-purchase {
+    --aw-color-text-default: #141b30;
+    --aw-color-text-heading: #141b30;
+    --aw-color-text-muted: #536077;
+    --site-link: #005bd8;
+    color: #141b30;
+    background: #f3f5ff;
+    border-color: transparent;
+  }
+  .license-purchase h3,
+  .license-purchase .license-amount {
+    color: var(--aw-color-text-default);
+  }
+</style>

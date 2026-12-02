@@ -1,83 +1,453 @@
 ---
+import { Icon } from 'astro-icon/components';
+import ShelfCapture from './ShelfCapture.astro';
 import { shelfShowcase as shelves } from '~/data/shelf-showcase';
+const icons = [
+  'tabler:files',
+  'tabler:layout-columns',
+  'tabler:apps',
+  'tabler:layout-grid',
+  'tabler:history',
+  'tabler:music',
+  'tabler:calendar',
+  'tabler:world',
+  'tabler:cpu',
+];
+const arrangements = [
+  [0, 5, 8],
+  [1, 3, 0],
+  [2, 3, 0],
+  [3, 2, 1],
+  [4, 7, 1],
+  [5, 6, 7],
+  [6, 7, 5],
+  [7, 4, 6],
+  [8, 5, 7],
+];
+const palettes = [
+  ['#f1bd8c', '#b9a4e9', '#9fcdd9'],
+  ['#e8b67f', '#b6a6e5', '#c8d3ee'],
+  ['#b6a0ed', '#8bbbe7', '#f4c99c'],
+  ['#c7a1df', '#f0bc88', '#9bbfe4'],
+  ['#a8cec3', '#aac2e4', '#dec1ab'],
+  ['#8ec9af', '#9ac9d9', '#b8b0e8'],
+  ['#dbadc3', '#a9c4df', '#b3d4c2'],
+  ['#a7b8e7', '#9dcac5', '#c5afda'],
+  ['#9acec5', '#c6b5e9', '#e9b3a2'],
+];
 ---
 
-<section id="shelf-sources" class="shelf-showcase" aria-label="Make Dockside your own">
-  <shelf-screenshot-strip>
-    <div class="shelf-frame">
-      <button type="button" class="shelf-chevron shelf-previous" data-shelf-direction="-1" aria-label="Previous shelf" aria-controls="shelf-strip-viewport">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="m14 6-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-      </button>
-      <div id="shelf-strip-viewport" class="shelf-strip" tabindex="0" role="region" aria-label="Shelf examples. Use the arrow keys or choose an example below." aria-busy="false" data-active-shelf={shelves[0].id}>
-        <div class="shelf-track">
-          {[0, 1, 2].map((copy) => (
-            <div class="shelf-group" data-primary={copy === 1 ? '' : undefined} aria-hidden={copy === 1 ? undefined : 'true'}>
-              {shelves.map(({ id, image, title, alt }) => (
-                <figure class="shelf-shot" data-shelf-id={id}>
-                  <img src={image} alt={copy === 1 ? alt : ''} width="950" height="176" decoding="async" />
-                  <figcaption class="sr-only">{title}</figcaption>
-                </figure>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-      <button type="button" class="shelf-chevron shelf-next" data-shelf-direction="1" aria-label="Next shelf" aria-controls="shelf-strip-viewport">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="m10 6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-      </button>
+<section id="shelf-sources" class="shelf-showcase" aria-label="Choose your shelf sources">
+  <shelf-type-selector>
+    <div class="shelf-ambience" aria-hidden="true">
+      {
+        palettes.map(([a, b, c], index) => (
+          <span data-shelf-ambience={index} style={{ '--glow-a': a, '--glow-b': b, '--glow-c': c }} />
+        ))
+      }
     </div>
-    <ul class="shelf-sources" aria-label="Choose a shelf example">
-      {shelves.map(({ id, label }, index) => (
-        <li><button type="button" data-shelf-index={index} data-shelf-target={id} aria-controls="shelf-strip-viewport" aria-pressed={index === 0 ? 'true' : 'false'}>{label}</button></li>
-      ))}
-    </ul>
-    <p class="sr-only" data-shelf-status aria-live="polite"></p>
-  </shelf-screenshot-strip>
+    <div class="shelf-picker">
+      <h3><span>Pick your sources.</span><span>Mix them your way.</span></h3>
+      <div class="shelf-type-list" role="group" aria-label="Shelf types">
+        {
+          shelves.map(({ label }, index) => (
+            <button
+              type="button"
+              data-shelf-type={index}
+              aria-pressed={index === 0 ? 'true' : 'false'}
+              aria-controls="shelf-type-preview"
+            >
+              <>
+                <>
+                  <Icon name={icons[index]} class="shelf-type-icon" aria-hidden="true" />
+                  <span>{label}</span>
+                </>
+                <>
+                  <Icon class="shelf-type-chevron" name="tabler:chevron-right" aria-hidden="true" />
+                  <span class="shelf-countdown" aria-hidden="true">
+                    <span />
+                  </span>
+                </>
+              </>
+            </button>
+          ))
+        }
+      </div>
+      <button
+        type="button"
+        class="shelf-type-pause"
+        data-shelf-type-pause
+        aria-label="Pause shelf examples"
+        aria-pressed="false"
+        ><Icon name="tabler:player-pause" class="pause-symbol" /><Icon
+          name="tabler:player-play"
+          class="play-symbol"
+        /></button
+      >
+    </div>
+    <div id="shelf-type-preview" class="shelf-scenes">
+      {
+        arrangements.map((indices, index) => (
+          <div
+            class="shelf-scene"
+            data-active={index === 0 ? 'true' : 'false'}
+            aria-hidden={index === 0 ? 'false' : 'true'}
+            inert={index !== 0}
+          >
+            {indices.map((source) => (
+              <ShelfCapture src={shelves[source].image} alt={shelves[source].alt} />
+            ))}
+          </div>
+        ))
+      }
+    </div>
+    <p class="sr-only" data-shelf-type-status aria-live="polite"></p>
+  </shelf-type-selector>
 </section>
+<style>
+  .shelf-showcase {
+    margin: 3rem auto 0;
+    scroll-margin-top: 7rem;
+  }
+  shelf-type-selector {
+    display: grid;
+    grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 1.5fr);
+    border: 1px solid var(--site-line);
+    border-radius: 1.75rem;
+    overflow: clip;
+    background: rgb(255 255 255 / 60%);
+  }
+  :global(.dark) shelf-type-selector {
+    background: rgb(15 20 43 / 56%);
+  }
+  .shelf-picker,
+  .shelf-scenes {
+    min-width: 0;
+  }
+  .shelf-picker h3 span {
+    display: block;
+  }
+  .shelf-picker {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .shelf-picker h3 {
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.5rem;
+  }
+  .shelf-type-list {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .shelf-type-list button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    text-align: left;
+    padding: 0.65rem 0.85rem;
+    min-height: 40px;
+    border-radius: 0.6rem;
+    font-size: 0.9rem;
+    color: var(--aw-color-text-muted);
+    transition:
+      background 0.25s,
+      color 0.25s;
+  }
+  .shelf-type-list button[aria-pressed='true'] {
+    background: rgb(1 97 239 / 9%);
+    color: var(--site-link);
+    font-weight: 550;
+  }
+  .shelf-type-list svg {
+    width: 15px;
+    height: 15px;
+    opacity: 0;
+  }
+  .shelf-type-list [aria-pressed='true'] svg {
+    opacity: 1;
+  }
+  .shelf-type-list button:hover {
+    background: var(--site-surface);
+  }
+  .shelf-scenes {
+    display: grid;
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+    background: transparent;
+    align-items: center;
+  }
+  :global(.dark) .shelf-scenes {
+    background: transparent;
+  }
+  .shelf-scene {
+    min-width: 0;
+    grid-area: 1 / 1;
+    display: grid;
+    gap: 1.5rem;
+    width: min(100%, var(--capture-width, 475px));
+    margin-inline: auto;
+    opacity: 0;
+    visibility: hidden;
+    filter: blur(6px);
+    transform: translateY(6px);
+    transition:
+      opacity 0.5s,
+      filter 0.5s,
+      transform 0.5s,
+      visibility 0.5s;
+  }
+  .shelf-scene[data-active='true'] {
+    opacity: 1;
+    visibility: visible;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+  .shelf-type-pause {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--aw-color-text-muted);
+    margin: 1rem 0.85rem 0;
+    min-height: 32px;
+  }
+  .shelf-type-pause svg {
+    width: 14px;
+    height: 14px;
+  }
+  .play-symbol {
+    display: none;
+  }
+  [aria-pressed='true'] .pause-symbol {
+    display: none;
+  }
+  [aria-pressed='true'] .play-symbol {
+    display: block;
+  }
+  button:focus-visible {
+    outline: 2px solid var(--aw-color-primary);
+    outline-offset: 3px;
+  }
+  @media (max-width: 700px) {
+    shelf-type-selector {
+      grid-template-columns: minmax(0, 1fr);
+      border-radius: 1.25rem;
+    }
+    .shelf-type-list {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .shelf-type-list button {
+      flex-shrink: 0;
+      gap: 0.25rem;
+      white-space: nowrap;
+    }
+    .shelf-type-list svg {
+      display: none;
+    }
+    .shelf-type-pause {
+      margin-top: 0.5rem;
+    }
+    .shelf-scenes {
+      padding: 2rem 1.25rem;
+    }
+    .shelf-scene {
+      gap: 1.25rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shelf-scene {
+      transition: none;
+      transform: none;
+      filter: none;
+    }
+  }
+</style>
+<script>
+  import { ShelfTypeSelector } from '~/utils/shelf-types';
+  if (!customElements.get('shelf-type-selector')) customElements.define('shelf-type-selector', ShelfTypeSelector);
+</script>
 
 <style>
-  .shelf-showcase { margin: 2.5rem auto 3rem; max-width: 72rem; scroll-margin-top: 7rem; }
-  shelf-screenshot-strip { display: block; }
-  .shelf-frame { position: relative; padding-inline: 3rem; }
-  .shelf-strip {
-    overflow: hidden;
-    scroll-margin-block: 7rem 2rem;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent);
-  }
-  .shelf-strip:focus-visible { outline: 2px solid #60a5fa; outline-offset: 4px; border-radius: .5rem; }
-  .shelf-track { position: relative; display: flex; width: max-content; }
-  .shelf-group { display: flex; flex-shrink: 0; gap: 1.5rem; padding-right: 1.5rem; }
-  .shelf-shot { flex: 0 0 auto; width: min(clamp(15rem, 32vw, 24rem), var(--shelf-native-max, 24rem)); margin: 0; }
-  .shelf-shot img { display: block; width: 100%; height: auto; aspect-ratio: 950 / 176; border-radius: .75rem; }
-  .shelf-chevron {
-    position: absolute; top: 50%; transform: translateY(-50%);
-    display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
-    border: 1px solid #cbd5e1; border-radius: 50%; color: #475569;
-    background: #f8fafce6; cursor: pointer;
-  }
-  .shelf-previous { left: 0; }
-  .shelf-next { right: 0; }
-  .shelf-chevron:hover { border-color: #60a5fa; color: #2563eb; background: #eff6ff; }
-  .shelf-chevron:focus-visible, .shelf-sources button:focus-visible { outline: 2px solid #60a5fa; outline-offset: 3px; }
-  .shelf-sources { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1.5rem auto 0; padding: 0; max-width: 65rem; list-style: none; }
-  .shelf-sources button { padding: .4rem .75rem; border: 1px solid #cbd5e1; border-radius: 999px; font-size: .875rem; color: #475569; background: transparent; cursor: pointer; }
-  .shelf-sources button:hover { border-color: #60a5fa; color: #2563eb; }
-  .shelf-sources button[aria-pressed='true'] { color: #1d4ed8; border-color: #60a5fa; background: #dbeafe; }
-  :global(.dark) .shelf-sources button { border-color: #334155; color: #cbd5e1; }
-  :global(.dark) .shelf-sources button:hover { border-color: #60a5fa; color: #93c5fd; }
-  :global(.dark) .shelf-sources button[aria-pressed='true'] { border-color: #60a5fa; background: #1e3a5f; color: #bfdbfe; }
-  :global(.dark) .shelf-chevron { color: #cbd5e1; border-color: #334155; background: #111a30e6; }
-  :global(.dark) .shelf-chevron:hover { border-color: #60a5fa; color: #bfdbfe; }
-  @media (max-width: 640px) {
-    .shelf-showcase { margin-top: 2rem; }
-    .shelf-frame { padding-inline: 2.5rem; }
-    .shelf-group { gap: 1rem; padding-right: 1rem; }
-    .shelf-shot { width: min(calc(100vw - 8rem), 24rem, var(--shelf-native-max, 24rem)); }
+  .shelf-type-list::-webkit-scrollbar {
+    display: none;
   }
 </style>
 
-<script>
-  import { ShelfScreenshotStrip } from '~/utils/shelf-strip';
-  if (!customElements.get('shelf-screenshot-strip')) customElements.define('shelf-screenshot-strip', ShelfScreenshotStrip);
-</script>
+<style>
+  shelf-type-selector {
+    position: relative;
+    isolation: isolate;
+  }
+  .shelf-ambience {
+    position: absolute;
+    inset: -20%;
+    z-index: -1;
+    pointer-events: none;
+    filter: blur(44px);
+    opacity: 0.32;
+    animation: shelf-colour-drift 24s ease-in-out infinite alternate;
+  }
+  :global(.dark) .shelf-ambience {
+    opacity: 0.23;
+  }
+  .shelf-ambience span {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background:
+      radial-gradient(ellipse at 78% 24%, var(--glow-a), transparent 65%),
+      radial-gradient(ellipse at 16% 62%, var(--glow-b), transparent 62%),
+      radial-gradient(ellipse at 68% 90%, var(--glow-c), transparent 65%);
+    transition: opacity 1200ms ease;
+  }
+  [data-active-shelf='0'] [data-shelf-ambience='0'],
+  [data-active-shelf='1'] [data-shelf-ambience='1'],
+  [data-active-shelf='2'] [data-shelf-ambience='2'],
+  [data-active-shelf='3'] [data-shelf-ambience='3'],
+  [data-active-shelf='4'] [data-shelf-ambience='4'],
+  [data-active-shelf='5'] [data-shelf-ambience='5'],
+  [data-active-shelf='6'] [data-shelf-ambience='6'],
+  [data-active-shelf='7'] [data-shelf-ambience='7'],
+  [data-active-shelf='8'] [data-shelf-ambience='8'] {
+    opacity: 1;
+  }
+  @keyframes shelf-colour-drift {
+    from {
+      transform: translate3d(-2%, -1%, 0) scale(1);
+    }
+    to {
+      transform: translate3d(3%, 2%, 0) scale(1.06);
+    }
+  }
+  .shelf-scenes {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+  }
+  :global(.dark) .shelf-scenes {
+    background: transparent;
+  }
+  .shelf-type-list .shelf-type-icon {
+    width: 18px;
+    height: 18px;
+    opacity: 0.75;
+    flex-shrink: 0;
+  }
+  .shelf-type-list button > span {
+    flex: 1;
+  }
+  .shelf-type-list button {
+    gap: 0.75rem;
+  }
+  .shelf-type-list button:hover {
+    color: var(--site-link);
+  }
+  .shelf-countdown {
+    display: block;
+    width: 3rem;
+    height: 3px;
+    background: var(--site-line);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .shelf-countdown > span {
+    display: block;
+    height: 100%;
+    background: var(--aw-color-primary);
+    transform-origin: left;
+    opacity: 0.4;
+  }
+  [data-cycle='0'] [aria-pressed='true'] .shelf-countdown > span {
+    animation: shelf-countdown-a 6500ms linear forwards;
+    opacity: 1;
+  }
+  [data-cycle='1'] [aria-pressed='true'] .shelf-countdown > span {
+    animation: shelf-countdown-b 6500ms linear forwards;
+    opacity: 1;
+  }
+  @keyframes shelf-countdown-a {
+    to {
+      transform: scaleX(0);
+    }
+  }
+  [data-running='false'][data-cycle] [aria-pressed='true'] .shelf-countdown > span {
+    animation-play-state: paused;
+  }
+  @keyframes shelf-countdown-b {
+    to {
+      transform: scaleX(0);
+    }
+  }
+  @media (max-width: 700px) {
+    .shelf-type-list .shelf-type-icon {
+      display: block;
+    }
+    .shelf-type-list .shelf-type-chevron {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shelf-ambience {
+      animation: none;
+    }
+    .shelf-ambience span {
+      transition: none;
+    }
+    .shelf-countdown > span {
+      animation: none !important;
+    }
+  }
+</style>
+
+<style>
+  .shelf-type-list button {
+    position: relative;
+    overflow: hidden;
+  }
+  .shelf-type-list button > .shelf-countdown {
+    position: absolute;
+    bottom: 0;
+    inset-inline: 0;
+    width: auto;
+    height: 2px;
+    display: none;
+    margin: 0;
+    border-radius: 0;
+    background: rgb(1 97 239 / 8%);
+  }
+  .shelf-type-list button[aria-pressed='true'] > .shelf-countdown {
+    display: block;
+  }
+  .shelf-countdown > span {
+    background: linear-gradient(90deg, #0161ef, #6d28d9);
+  }
+  .shelf-type-pause {
+    position: absolute;
+    z-index: 5;
+    cursor: pointer;
+    right: 1rem;
+    bottom: 1rem;
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    justify-content: center;
+    border-radius: 50%;
+    margin: 0;
+  }
+  .shelf-type-pause:hover {
+    background: rgb(1 97 239 / 12%);
+    color: var(--site-link);
+  }
+  .shelf-type-pause[aria-pressed='true'] {
+    background: rgb(1 97 239 / 12%);
+    color: var(--site-link);
+  }
+  @media (max-width: 700px) {
+    .shelf-scenes {
+      padding-bottom: 4rem;
+    }
+  }
+</style>

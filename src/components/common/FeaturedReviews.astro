@@ -1,0 +1,17 @@
+<section class="featured-review-grid" aria-label="Featured reviews">
+  <slot />
+</section>
+<style>
+  .featured-review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+  }
+  @media (max-width: 700px) {
+    .featured-review-grid {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+  }
+</style>

@@ -1,16 +1,12 @@
 ---
 import Headline from '~/components/ui/Headline.astro';
-import ItemGrid from '~/components/ui/ItemGrid.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import type { Faqs as Props } from '~/types';
-
 const {
   title = '',
   subtitle = '',
   tagline = '',
   items = [],
-  columns = 2,
-
   id,
   isDark = false,
   classes = {},
@@ -19,15 +15,40 @@ const {
 ---
 
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-7xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
-  <Headline title={title} subtitle={subtitle} tagline={tagline} />
-  <ItemGrid
-    items={items}
-    columns={columns}
-    defaultIcon="tabler:chevron-right"
-    classes={{
-      container: `${columns === 1 ? 'max-w-4xl' : ''} gap-y-8 md:gap-y-12`,
-      panel: 'max-w-none',
-      icon: 'flex-shrink-0 mt-1 w-6 h-6 text-primary',
-    }}
-  />
+  <div class="faq-layout">
+    <div class="faq-introduction">
+      <Headline title={title} subtitle={subtitle} tagline={tagline} /><a class="faq-contact" href="/contact"
+        >Ask us anything</a
+      >
+    </div>
+    <div class="faq-list">
+      {
+        items.map(({ title: question, description }) => (
+          <details class="faq-item">
+            <summary>
+              <>
+                <span set:html={question} />
+                <span class="faq-symbol" aria-hidden="true">
+                  +
+                </span>
+              </>
+            </summary>
+            <div class="faq-answer text-muted" set:html={description} />
+          </details>
+        ))
+      }
+    </div>
+  </div>
 </WidgetWrapper>
+
+<style>
+  .faq-contact {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: var(--site-link);
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+</style>

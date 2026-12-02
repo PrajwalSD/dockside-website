@@ -8,7 +8,7 @@ import ts from 'typescript';
 const source = readFileSync(new URL('../src/components/common/FeatureRecording.astro', import.meta.url), 'utf8');
 const script = source.match(/<script>([\s\S]*?)<\/script>/)[1];
 const javascript = ts.transpileModule(script, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
-const flush = () => new Promise(resolve => setImmediate(resolve));
+const flush = () => new Promise((resolve) => setImmediate(resolve));
 
 function fixture({ reduced = false } = {}) {
   const button = new EventTarget();
@@ -32,34 +32,62 @@ function fixture({ reduced = false } = {}) {
   document.hidden = false;
   const motion = new EventTarget();
   motion.matches = reduced;
-  let observer;
+  const observers = [];
   class HTMLElement extends EventTarget {
     isConnected = true;
     dataset = { label: 'Actual shelf recording' };
-    querySelector(selector) { return selector === 'video' ? video : button; }
+    querySelector(selector) {
+      return selector === 'video' ? video : button;
+    }
   }
   class IntersectionObserver {
-    constructor(callback) { this.callback = callback; this.disconnected = false; observer = this; }
+    constructor(callback) {
+      this.callback = callback;
+      this.disconnected = false;
+      observers.push(this);
+    }
     observe() {}
-    disconnect() { this.disconnected = true; }
-    show(ratio) { this.callback([{ isIntersecting: ratio > 0, intersectionRatio: ratio }]); }
+    disconnect() {
+      this.disconnected = true;
+    }
+    show(ratio) {
+      this.callback([{ isIntersecting: ratio > 0, intersectionRatio: ratio }]);
+    }
   }
   const definitions = new Map();
   const context = vm.createContext({
-    HTMLElement, IntersectionObserver, document, AbortController, DOMException,
+    HTMLElement,
+    IntersectionObserver,
+    document,
+    AbortController,
+    DOMException,
     window: { matchMedia: () => motion },
-    customElements: { get: key => definitions.get(key), define: (key, value) => definitions.set(key, value) },
+    customElements: { get: (key) => definitions.get(key), define: (key, value) => definitions.set(key, value) },
   });
   vm.runInContext(javascript, context);
   const component = new (definitions.get('feature-recording'))();
   component.connectedCallback();
   return {
-    component, video, button, document, motion,
-    show: ratio => observer.show(ratio),
+    component,
+    video,
+    button,
+    document,
+    motion,
+    show: (ratio) => observers.at(-1).show(ratio),
     click: () => button.dispatchEvent(new Event('click')),
-    hidePage(hidden) { document.hidden = hidden; document.dispatchEvent(new Event('visibilitychange')); },
-    reduce(value) { motion.matches = value; motion.dispatchEvent(new Event('change')); },
-    disconnect() { component.isConnected = false; component.disconnectedCallback(); return observer.disconnected; },
+    hidePage(hidden) {
+      document.hidden = hidden;
+      document.dispatchEvent(new Event('visibilitychange'));
+    },
+    reduce(value) {
+      motion.matches = value;
+      motion.dispatchEvent(new Event('change'));
+    },
+    disconnect() {
+      component.isConnected = false;
+      component.disconnectedCallback();
+      return observers.at(-1).disconnected;
+    },
   };
 }
 
@@ -128,7 +156,9 @@ test('hidden tabs pause; visible tabs resume only videos still in view', async (
 test('a delayed play result cannot restart a recording after scrolling away', async () => {
   const f = fixture();
   let finish;
-  f.video.pendingPlay = new Promise(resolve => { finish = resolve; });
+  f.video.pendingPlay = new Promise((resolve) => {
+    finish = resolve;
+  });
   f.show(1);
   f.show(0);
   f.video.paused = false; // Simulate a browser completing an already-requested play operation.
@@ -175,5 +205,5 @@ test('recordings use inline muted loops with no native control bar', () => {
     assert.match(videoTag, new RegExp(`\\b${attribute}\\b`, 'i'));
   }
   assert.match(videoTag, /preload="none"/);
-  assert.match(source, /<button type="button"/);
+  assert.match(source, /<button\s+type="button"/);
 });

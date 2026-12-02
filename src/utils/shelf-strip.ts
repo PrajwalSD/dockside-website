@@ -30,6 +30,7 @@ export class ShelfScreenshotStrip extends HTMLElement {
   private manualUntil = 0;
   private renderScale = 1;
   private pixelLimit = 0;
+  private userPaused = false;
 
   connectedCallback() {
     this.viewport = this.querySelector<HTMLElement>('.shelf-strip') ?? undefined;
@@ -46,52 +47,111 @@ export class ShelfScreenshotStrip extends HTMLElement {
     this.hovered = this.viewport.matches(':hover');
     this.focused = this.hasKeyboardFocus();
 
-    this.addEventListener('click', (event) => {
-      if (!(event.target instanceof Element)) return;
-      const button = event.target.closest<HTMLButtonElement>('button');
-      if (!button || !this.contains(button)) return;
-      if (button.dataset.shelfDirection) {
-        this.move(Number(button.dataset.shelfDirection));
-      } else if (button.dataset.shelfIndex !== undefined) {
-        this.show(Number(button.dataset.shelfIndex));
-        this.viewport?.scrollIntoView({ behavior: this.reducedMotion?.matches ? 'instant' : 'smooth', block: 'nearest' });
-      }
-    }, { signal });
+    this.addEventListener(
+      'click',
+      (event) => {
+        if (!(event.target instanceof Element)) return;
+        const button = event.target.closest<HTMLButtonElement>('button');
+        if (!button || !this.contains(button)) return;
+        if (button.dataset.shelfDirection) {
+          this.move(Number(button.dataset.shelfDirection));
+        } else if (button.dataset.shelfIndex !== undefined) {
+          this.show(Number(button.dataset.shelfIndex));
+          this.viewport?.scrollIntoView({
+            behavior: this.reducedMotion?.matches ? 'instant' : 'smooth',
+            block: 'nearest',
+          });
+        } else if (button.hasAttribute('data-shelf-pause')) {
+          this.userPaused = !this.userPaused;
+          button.setAttribute('aria-pressed', String(this.userPaused));
+          button.setAttribute('aria-label', this.userPaused ? 'Resume feature scrolling' : 'Pause feature scrolling');
+          this.wake();
+        }
+      },
+      { signal }
+    );
 
-    this.viewport.addEventListener('keydown', (event) => {
-      if (event.target !== this.viewport) return;
-      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-        event.preventDefault();
-        this.move(event.key === 'ArrowRight' ? 1 : -1);
-      } else if (event.key === 'Home' || event.key === 'End') {
-        event.preventDefault();
-        this.show(event.key === 'Home' ? 0 : this.cards.length - 1);
-      }
-    }, { signal });
+    this.viewport.addEventListener(
+      'keydown',
+      (event) => {
+        if (event.target !== this.viewport) return;
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          this.move(event.key === 'ArrowRight' ? 1 : -1);
+        } else if (event.key === 'Home' || event.key === 'End') {
+          event.preventDefault();
+          this.show(event.key === 'Home' ? 0 : this.cards.length - 1);
+        }
+      },
+      { signal }
+    );
 
-    this.viewport.addEventListener('pointerenter', (event) => {
-      if (event.pointerType === 'mouse') { this.hovered = true; this.wake(); }
-    }, { signal });
-    this.viewport.addEventListener('pointerleave', () => { this.hovered = false; this.wake(); }, { signal });
-    this.addEventListener('pointerdown', () => { this.focused = false; this.wake(); }, { signal });
-    this.addEventListener('keydown', () => { this.focused = true; this.wake(); }, { signal });
-    this.addEventListener('focusin', () => { this.focused = this.hasKeyboardFocus(); this.wake(); }, { signal });
-    this.addEventListener('focusout', () => {
-      queueMicrotask(() => {
-        if (!this.isConnected) return;
+    this.viewport.addEventListener(
+      'pointerenter',
+      (event) => {
+        if (event.pointerType === 'mouse') {
+          this.hovered = true;
+          this.wake();
+        }
+      },
+      { signal }
+    );
+    this.viewport.addEventListener(
+      'pointerleave',
+      () => {
+        this.hovered = false;
+        this.wake();
+      },
+      { signal }
+    );
+    this.addEventListener(
+      'pointerdown',
+      () => {
+        this.focused = false;
+        this.wake();
+      },
+      { signal }
+    );
+    this.addEventListener(
+      'keydown',
+      () => {
+        this.focused = true;
+        this.wake();
+      },
+      { signal }
+    );
+    this.addEventListener(
+      'focusin',
+      () => {
         this.focused = this.hasKeyboardFocus();
         this.wake();
-      });
-    }, { signal });
+      },
+      { signal }
+    );
+    this.addEventListener(
+      'focusout',
+      () => {
+        queueMicrotask(() => {
+          if (!this.isConnected) return;
+          this.focused = this.hasKeyboardFocus();
+          this.wake();
+        });
+      },
+      { signal }
+    );
     document.addEventListener('visibilitychange', () => this.wake(), { signal });
-    this.reducedMotion.addEventListener('change', () => {
-      if (this.reducedMotion?.matches && this.motion) {
-        this.offset = this.motion.to;
-        this.finishMotion();
-        this.render();
-      }
-      this.wake();
-    }, { signal });
+    this.reducedMotion.addEventListener(
+      'change',
+      () => {
+        if (this.reducedMotion?.matches && this.motion) {
+          this.offset = this.motion.to;
+          this.finishMotion();
+          this.render();
+        }
+        this.wake();
+      },
+      { signal }
+    );
 
     this.measure();
     this.resizeObserver = new ResizeObserver(() => this.measure());
@@ -130,8 +190,11 @@ export class ShelfScreenshotStrip extends HTMLElement {
     const nextStep = cardWidth + gap;
     if (!Number.isFinite(nextStep) || nextStep <= 0 || !Number.isFinite(viewportWidth)) return;
     const nextPadding = (viewportWidth - cardWidth) / 2;
-    this.groupWidth = cardWidth * this.cards.length + gap * (this.cards.length - 1)
-      + (Number.parseFloat(groupStyle.paddingLeft) || 0) + (Number.parseFloat(groupStyle.paddingRight) || 0);
+    this.groupWidth =
+      cardWidth * this.cards.length +
+      gap * (this.cards.length - 1) +
+      (Number.parseFloat(groupStyle.paddingLeft) || 0) +
+      (Number.parseFloat(groupStyle.paddingRight) || 0);
     if (nextStep !== this.step || nextPadding !== this.centrePadding) {
       this.offset = (this.motion ? this.activeIndex : position) * nextStep - nextPadding;
       this.step = nextStep;
@@ -153,11 +216,15 @@ export class ShelfScreenshotStrip extends HTMLElement {
       this.style.setProperty('--shelf-native-max', `${limit}px`);
     }
     // Browser zoom and moving between displays can change the physical pixel budget.
-    window.matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`).addEventListener('change', () => {
-      if (!this.isConnected) return;
-      this.watchPixelRatio();
-      this.measure();
-    }, { once: true, signal: this.events.signal });
+    window.matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`).addEventListener(
+      'change',
+      () => {
+        if (!this.isConnected) return;
+        this.watchPixelRatio();
+        this.measure();
+      },
+      { once: true, signal: this.events.signal }
+    );
   }
 
   private move(direction: number) {
@@ -181,7 +248,10 @@ export class ShelfScreenshotStrip extends HTMLElement {
     this.updateButtons(index);
     this.manualUntil = now + 6000;
     if (this.resumeTimer !== undefined) window.clearTimeout(this.resumeTimer);
-    this.resumeTimer = window.setTimeout(() => { this.resumeTimer = undefined; this.wake(); }, 6000);
+    this.resumeTimer = window.setTimeout(() => {
+      this.resumeTimer = undefined;
+      this.wake();
+    }, 6000);
 
     if (this.reducedMotion?.matches || Math.abs(destination - this.offset) < 0.5) {
       this.offset = destination;
@@ -201,13 +271,22 @@ export class ShelfScreenshotStrip extends HTMLElement {
       const id = this.cards[this.activeIndex].dataset.shelfId ?? '';
       if (this.viewport) this.viewport.dataset.activeShelf = id;
       const status = this.querySelector<HTMLElement>('[data-shelf-status]');
-      if (status) status.textContent = `Showing ${this.sourceButtons[this.activeIndex]?.textContent?.trim() ?? ''}.`;
+      const button = this.sourceButtons[this.activeIndex];
+      const label = button?.textContent?.trim() || button?.getAttribute('aria-label')?.replace(/^Show /, '') || '';
+      if (status) status.textContent = `Showing ${label}.`;
     }
   }
 
   private canDrift(now: number) {
-    return this.visible && !document.hidden && !this.hovered && !this.focused
-      && !this.reducedMotion?.matches && now >= this.manualUntil;
+    return (
+      this.visible &&
+      !document.hidden &&
+      !this.hovered &&
+      !this.focused &&
+      !this.userPaused &&
+      !this.reducedMotion?.matches &&
+      now >= this.manualUntil
+    );
   }
 
   private hasKeyboardFocus() {
@@ -225,7 +304,10 @@ export class ShelfScreenshotStrip extends HTMLElement {
 
   private tick = (now: number) => {
     this.frame = undefined;
-    if (!this.visible || document.hidden) { this.lastFrame = undefined; return; }
+    if (!this.visible || document.hidden) {
+      this.lastFrame = undefined;
+      return;
+    }
     if (this.motion) {
       const progress = Math.min(1, (now - this.motion.startedAt) / this.motion.duration);
       const eased = 1 - (1 - progress) ** 3;
@@ -247,14 +329,27 @@ export class ShelfScreenshotStrip extends HTMLElement {
 
   private render() {
     if (!this.track || !this.groupWidth) return;
-    const offset = this.groupWidth + this.wrap(this.offset, this.groupWidth);
+    const offset = this.groupWidth + this.wrap(this.offset + this.centrePadding, this.groupWidth) - this.centrePadding;
     const aligned = Math.round(-offset * this.renderScale) / this.renderScale;
     this.track.style.transform = `translate3d(${aligned}px, 0, 0)`;
   }
 
   private updateButtons(index: number) {
     this.sourceButtons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+    const button = this.sourceButtons[index];
+    const rail = button?.closest<HTMLElement>('.shelf-sources');
+    if (!rail || rail.scrollWidth <= rail.clientWidth) return;
+    const bounds = rail.getBoundingClientRect();
+    const selected = button.getBoundingClientRect();
+    if (selected.left < bounds.left || selected.right > bounds.right) {
+      rail.scrollTo({
+        left: rail.scrollLeft + selected.left - bounds.left - (rail.clientWidth - selected.width) / 2,
+        behavior: this.reducedMotion?.matches ? 'instant' : 'smooth',
+      });
+    }
   }
 
-  private wrap(value: number, length: number) { return ((value % length) + length) % length; }
+  private wrap(value: number, length: number) {
+    return ((value % length) + length) % length;
+  }
 }

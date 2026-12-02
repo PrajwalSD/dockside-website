@@ -1,11 +1,13 @@
 ---
+import { Icon } from 'astro-icon/components';
+import VideoExpandButton from './VideoExpandButton.astro';
 /** A desktop Mac-style frame; its 16:9 display preserves the complete recording. */
 ---
 
 <div class="imac" role="group" aria-label="Dockside playing on an iMac-style display">
   <div class="imac-body">
-    <div class="imac-bezel"><div class="imac-screen"><slot /></div></div>
-    <div class="imac-chin" aria-hidden="true"></div>
+    <div class="imac-bezel"><div class="imac-screen" data-media-frame><slot /><VideoExpandButton /></div></div>
+    <div class="imac-chin" aria-hidden="true"><Icon name="tabler:brand-apple-filled" class="device-mark" /></div>
     <span class="imac-camera" aria-hidden="true"></span>
   </div>
   <div class="imac-stand" aria-hidden="true"></div>
@@ -74,5 +76,19 @@
     background: linear-gradient(#626d7a, #404b59);
     box-shadow: 0 6px 9px #0000001f;
     z-index: 3;
+  }
+</style>
+
+<style>
+  .imac-chin {
+    display: grid;
+    place-items: center;
+  }
+  .device-mark {
+    width: clamp(10px, 1.5vw, 20px);
+    height: clamp(10px, 1.5vw, 20px);
+    color: #111923;
+    opacity: 0.36;
+    pointer-events: none;
   }
 </style>

@@ -1,10 +1,8 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import HeroText from '~/components/widgets/HeroText.astro';
-import ContactUs from '~/components/widgets/Contact.astro';
 import Features2 from '~/components/widgets/Features2.astro';
-import AppList from './components/AppList.astro';
-import AppList2 from './components/AppList2.astro';
+import AppList from '~/components/common/AppList.astro';
+import AppList2 from '~/components/common/AppList2.astro';
 const metadata = {
   title: 'Dockside integrations — send files to your Mac shelf from other apps',
   ignoreTitleTemplate: true,
@@ -21,105 +19,113 @@ const metadata = {
 <Layout metadata={metadata}>
   <!-- HeroText Widget ******************* -->
 
-  <HeroText tagline="Welcome," title="Let’s Build Something Amazing Together!" />
+  <header class="integrations-intro">
+    <h1>Connect your apps to Dockside.</h1><p>
+      Send files, folders and text to your shelf using URL actions, commands and macOS Services.
+    </p>
+  </header>
 
   <!-- About Section ****************** -->
 
-  <section class="py-16 text-center" data-reveal="section">
-	<p style="max-width: 1000px; margin: 0 auto 20px; font-size: 1.15rem; line-height: 1.5;" data-reveal="blur">
-	  You can interact with Dockside to add files, folders or plain text to shelf using the below.
-	  Search works the other way: Dockside can search the shelf on its own, and if <a href="https://lowtechguys.com/cling/" target="_blank" rel="noopener noreferrer" style="color: #007bff; text-decoration: none;">Cling</a> is already installed—free forever for Home and Applications search—Dockside uses Cling’s fuzzy index automatically, with no extra setup, so a partial filename still finds the file.
-	</p>
-	<div style="padding: 0 16px;"> <!-- Added padding for mobile view -->
-	  <table style="max-width: 1000px; margin: 0 auto; border-collapse: collapse; width: 100%; font-size: 0.9rem; text-align: left; border: 1px solid #ccc;">
-		<thead>
-		  <tr style="background-color: #f4f4f4; color: #333;">
-			<th style="padding: 10px; border: 1px solid #ccc;">Method</th>
-			<th style="padding: 10px; border: 1px solid #ccc;">Description</th>
-		  </tr>
-		</thead>
-		<tbody>
-		  <tr>
-			<td style="padding: 10px; border: 1px solid #ccc;"><strong>via Custom URL</strong></td>
-			<td style="padding: 10px; border: 1px solid #ccc;">
-			  <div style="display: inline-block; border: 1px solid #ccc; padding: 3px 6px; border-radius: 5px; background-color: #f9f9f9; font-family: monospace; font-size: 0.85rem;">dockside://action/add?file=path/to/file</div> to send a file or folder to Dockside.
-			  <br>
-			  <div style="display: inline-block; border: 1px solid #ccc; padding: 3px 6px; border-radius: 5px; background-color: #f9f9f9; font-family: monospace; font-size: 0.85rem;">dockside://action/clear-files-shelf</div> to clear all items from the Files shelf.
-			</td>
-		  </tr>
-		  <tr style="background-color: #f9f9f9;">
-			<td style="padding: 10px; border: 1px solid #ccc;"><strong>via Command<br>(ideal for scripting and automation)</strong></td>
-			<td style="padding: 10px; border: 1px solid #ccc;">
-			  <div style="display: inline-block; border: 1px solid #ccc; padding: 3px 6px; border-radius: 5px; background-color: #ffffff; font-family: monospace; font-size: 0.85rem;">open -a Dockside.app "/path/to/file"</div> to send a file or folder to Dockside.
-			  <br><br> or use Custom URL:<br>
-			  <div style="display: inline-block; border: 1px solid #ccc; padding: 3px 6px; border-radius: 5px; background-color: #ffffff; font-family: monospace; font-size: 0.85rem;">open "dockside://action/add?file=path/to/file"</div> to send a file or folder to Dockside.
-			  <br>
-			  <div style="display: inline-block; border: 1px solid #ccc; padding: 3px 6px; border-radius: 5px; background-color: #ffffff; font-family: monospace; font-size: 0.85rem;">open "dockside://action/clear-files-shelf"</div> to clear all items from the Files shelf.
-			  <br><br>
-			  <b><a href="https://lowtechguys.com/clop/#integration" target="_blank" style="color: #007bff; text-decoration: none;">Clop integrates with Dockside using this method.</a></b>
-			</td>
-		  </tr>
-		  <tr>
-			<td style="padding: 10px; border: 1px solid #ccc;"><strong>via Service</strong></td>
-			<td style="padding: 10px; border: 1px solid #ccc;">
-			  Call the registered macOS Service "Add to Dockside" to integrate seamlessly with your app. Simply send the intended URLs or even plain text as 
-			  <code style="border: 1px solid #ccc; padding: 3px 6px; border-radius: 5px; background-color: #f9f9f9; font-family: monospace; font-size: 0.85rem;">NSPasteboard</code> object. Dockside will do the rest.
-			  <br><br>
-			  <b><a href="https://www.popclip.app/extensions/x/p8rrp7" target="_blank" style="color: #007bff; text-decoration: none;">Popclip integrates with Dockside to send the selected plain text to shelf using this method.</a></b>
-			</td>
-		  </tr>
-		</tbody>
-	  </table>
-	</div>
+  <section class="integration-methods" data-reveal="section">
+    <p style="max-width: 1000px; margin: 0 auto 20px; font-size: 1.15rem; line-height: 1.5;" data-reveal="blur">
+      You can interact with Dockside to add files, folders or plain text to shelf using the below. Search works the
+      other way: Dockside can search the shelf on its own, and if <a
+        href="https://lowtechguys.com/cling/"
+        target="_blank"
+        rel="noopener noreferrer"
+        style="color: #007bff; text-decoration: none;">Cling</a
+      > is already installed—free forever for Home and Applications search—Dockside uses Cling’s fuzzy index automatically,
+      with no extra setup, so a partial filename still finds the file.
+    </p>
+    <div style="padding: 0 16px;">
+      <!-- Added padding for mobile view -->
+      <table
+        style="max-width: 1000px; margin: 0 auto; border-collapse: collapse; width: 100%; font-size: 0.9rem; text-align: left; border: 1px solid #ccc;"
+      >
+        <thead>
+          <tr style="background-color: #f4f4f4; color: #333;">
+            <th style="padding: 10px; border: 1px solid #ccc;">Method</th>
+            <th style="padding: 10px; border: 1px solid #ccc;">Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 10px; border: 1px solid #ccc;"><strong>via Custom URL</strong></td>
+            <td style="padding: 10px; border: 1px solid #ccc;">
+              <div
+                style="display: inline-block; border: 1px solid #ccc; padding: 3px 6px; border-radius: 5px; background-color: #f9f9f9; font-family: monospace; font-size: 0.85rem;"
+              >
+                dockside://action/add?file=path/to/file
+              </div> to send a file or folder to Dockside.
+              <br />
+              <div
+                style="display: inline-block; border: 1px solid #ccc; padding: 3px 6px; border-radius: 5px; background-color: #f9f9f9; font-family: monospace; font-size: 0.85rem;"
+              >
+                dockside://action/clear-files-shelf
+              </div> to clear all items from the Files shelf.
+            </td>
+          </tr>
+          <tr style="background-color: #f9f9f9;">
+            <td style="padding: 10px; border: 1px solid #ccc;"
+              ><strong>via Command<br />(ideal for scripting and automation)</strong></td
+            >
+            <td style="padding: 10px; border: 1px solid #ccc;">
+              <div
+                style="display: inline-block; border: 1px solid #ccc; padding: 3px 6px; border-radius: 5px; background-color: #ffffff; font-family: monospace; font-size: 0.85rem;"
+              >
+                open -a Dockside.app "/path/to/file"
+              </div> to send a file or folder to Dockside.
+              <br /><br /> or use Custom URL:<br />
+              <div
+                style="display: inline-block; border: 1px solid #ccc; padding: 3px 6px; border-radius: 5px; background-color: #ffffff; font-family: monospace; font-size: 0.85rem;"
+              >
+                open "dockside://action/add?file=path/to/file"
+              </div> to send a file or folder to Dockside.
+              <br />
+              <div
+                style="display: inline-block; border: 1px solid #ccc; padding: 3px 6px; border-radius: 5px; background-color: #ffffff; font-family: monospace; font-size: 0.85rem;"
+              >
+                open "dockside://action/clear-files-shelf"
+              </div> to clear all items from the Files shelf.
+              <br /><br />
+              <b
+                ><a
+                  href="https://lowtechguys.com/clop/#integration"
+                  target="_blank"
+                  style="color: #007bff; text-decoration: none;">Clop integrates with Dockside using this method.</a
+                ></b
+              >
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 10px; border: 1px solid #ccc;"><strong>via Service</strong></td>
+            <td style="padding: 10px; border: 1px solid #ccc;">
+              Call the registered macOS Service "Add to Dockside" to integrate seamlessly with your app. Simply send the
+              intended URLs or even plain text as
+              <code
+                style="border: 1px solid #ccc; padding: 3px 6px; border-radius: 5px; background-color: #f9f9f9; font-family: monospace; font-size: 0.85rem;"
+                >NSPasteboard</code
+              > object. Dockside will do the rest.
+              <br /><br />
+              <b
+                ><a
+                  href="https://www.popclip.app/extensions/x/p8rrp7"
+                  target="_blank"
+                  style="color: #007bff; text-decoration: none;"
+                  >Popclip integrates with Dockside to send the selected plain text to shelf using this method.</a
+                ></b
+              >
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </section>
-  
-  
-  <style>
-	body {
-	  --background-light: #ffffff;
-	  --background-dark: #1e1e1e;
-	  --text-light: #333333;
-	  --text-dark: #f0f0f0;
-	}
-  
-	body.light-theme {
-	  --background: var(--background-light);
-	  --text-color: var(--text-light);
-	}
-  
-	body.dark-theme {
-	  --background: var(--background-dark);
-	  --text-color: var(--text-dark);
-	}
-  
-	body {
-	  background-color: var(--background, #ffffff);
-	  color: var(--text-color, #333333);
-	}
-  
-	table {
-	  border-color: #ccc;
-	  background-color: var(--background, #ffffff);
-	  color: var(--text-color, #333333);
-	}
-  
-	tr:nth-child(even) {
-	  background-color: #f9f9f9;
-	}
-  
-	tr:nth-child(odd) {
-	  background-color: var(--background, #ffffff);
-	}
-  </style>
-  
 
-  <layout>
-	<AppList />
-  </layout>
-  
-  <layout>
-	<AppList2 />
-  </layout>
+  <AppList />
+
+  <AppList2 />
 
   <!-- Features2 Widget ************** -->
 
@@ -128,19 +134,121 @@ const metadata = {
     items={[
       {
         title: 'FAQs',
-		description: 'See the <a href="/dockside-app#FAQs" style="text-decoration: underline;">FAQs section</a>',
-		icon: 'tabler:globe',
+        description: 'See the <a href="/dockside-app#FAQs" style="text-decoration: underline;">FAQs section</a>',
+        icon: 'tabler:globe',
       },
       {
         title: 'Discord',
-        description: '<a href="https://discord.gg/vpqMjQns46" style="text-decoration: underline;">Join Discord Community</a>',
+        description:
+          '<a href="https://discord.gg/vpqMjQns46" style="text-decoration: underline;">Join Discord Community</a>',
         icon: 'tabler:headset',
       },
       {
         title: 'Email',
-        description: '<a href="mailto:hachipoo.apps@gmail.com" style="text-decoration: underline;">hachipoo.apps@gmail.com</a>',
+        description:
+          '<a href="mailto:hachipoo.apps@gmail.com" style="text-decoration: underline;">hachipoo.apps@gmail.com</a>',
         icon: 'tabler:mail',
-      }
+      },
     ]}
   />
 </Layout>
+
+<style>
+  .integrations-intro {
+    max-width: 76rem;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 0;
+  }
+  .integrations-intro h1 {
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    max-width: none;
+  }
+  .integrations-intro p {
+    margin-top: 0.85rem;
+    color: var(--aw-color-text-muted);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .integration-methods {
+    max-width: 76rem;
+    margin: 0 auto;
+    padding: 1.5rem;
+  }
+  .integration-methods > p {
+    max-width: 60rem !important;
+    margin: 0 0 1.5rem !important;
+    font-size: 1rem !important;
+    line-height: 1.75 !important;
+    color: var(--aw-color-text-muted);
+  }
+  .integration-methods > div {
+    padding: 0 !important;
+    overflow: hidden;
+    border: 1px solid var(--site-line);
+    border-radius: 1rem;
+  }
+  .integration-methods table {
+    max-width: none !important;
+    border: 0 !important;
+  }
+  .integration-methods :is(th, td) {
+    padding: 1rem 1.25rem !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--site-line) !important;
+    font-size: 0.95rem;
+    line-height: 1.75;
+    vertical-align: top;
+  }
+  .integration-methods td:first-child {
+    width: 24%;
+    color: var(--aw-color-text-heading);
+  }
+  .integration-methods td {
+    color: var(--aw-color-text-muted);
+  }
+  .integration-methods tr {
+    background: var(--site-surface) !important;
+  }
+  .integration-methods thead tr {
+    background: rgb(100 116 139 / 5%) !important;
+    color: var(--aw-color-text-muted) !important;
+  }
+  .integration-methods td :is(div, code) {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    background: rgb(100 116 139 / 7%) !important;
+    border-color: var(--site-line) !important;
+    color: var(--aw-color-text-default);
+    font-size: 0.85rem !important;
+  }
+  .integration-methods a {
+    color: var(--site-link) !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 700px) {
+    .integrations-intro {
+      padding: 1.5rem 1.25rem 0;
+    }
+    .integration-methods {
+      padding: 1.25rem;
+    }
+    .integration-methods thead {
+      display: none;
+    }
+    .integration-methods :is(table, tbody, tr, td) {
+      display: block;
+      width: 100% !important;
+    }
+    .integration-methods td:first-child {
+      padding-bottom: 0.5rem !important;
+      border: 0 !important;
+    }
+    .integration-methods td:last-child {
+      padding-top: 0.5rem !important;
+    }
+  }
+</style>

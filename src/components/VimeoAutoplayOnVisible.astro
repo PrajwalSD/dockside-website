@@ -21,7 +21,10 @@
         script.src = 'https://player.vimeo.com/api/player.js';
         script.async = true;
         script.onload = resolve;
-        script.onerror = function () { loadPromise = null; reject(); };
+        script.onerror = function () {
+          loadPromise = null;
+          reject();
+        };
         document.head.appendChild(script);
       });
       return loadPromise;
@@ -30,33 +33,83 @@
     function wire(iframe) {
       if (states.has(iframe) || !iframe.isConnected) return;
       let player;
-      try { player = new window.Vimeo.Player(iframe); } catch (_) { return; }
-      const playlist = (iframe.dataset.vimeoPlaylist || '').split(',').filter(function (id) { return /^\d+$/.test(id); }).map(Number);
+      try {
+        player = new window.Vimeo.Player(iframe);
+      } catch {
+        return;
+      }
+      const playlist = (iframe.dataset.vimeoPlaylist || '')
+        .split(',')
+        .filter(function (id) {
+          return /^\d+$/.test(id);
+        })
+        .map(Number);
       let index = 0;
       let inView = false;
       let disposed = false;
       let loading = false;
       let advancePending = false;
       let playRequest = 0;
+      let qualityRequest = null;
+      let qualityGeneration = 0;
       if (playlist.length) iframe.dataset.vimeoActive = String(playlist[0]);
 
-      function active() { return !disposed && inView && !document.hidden && !motion.matches; }
+      function active() {
+        return !disposed && inView && !document.hidden && !motion.matches;
+      }
       function pause() {
         playRequest++;
         player.pause().catch(function () {});
       }
+      function requestSharpQuality() {
+        if (qualityRequest || typeof player.getQualities !== 'function' || typeof player.setQuality !== 'function')
+          return;
+        const generation = qualityGeneration;
+        qualityRequest = player
+          .getQualities()
+          .then(function (qualities) {
+            if (!active() || generation !== qualityGeneration) {
+              qualityRequest = null;
+              return;
+            }
+            const available = qualities.map(function (quality) {
+              return quality.id;
+            });
+            const preferred = window.innerWidth >= 768 ? ['2160p', '1440p', '1080p'] : ['1080p'];
+            const quality = preferred.find(function (id) {
+              return available.includes(id);
+            });
+            if (!quality) return;
+            return player.setQuality(quality).then(function () {
+              if (!disposed && generation === qualityGeneration) iframe.dataset.vimeoQuality = quality;
+            });
+          })
+          .catch(function () {});
+      }
       function sync() {
         if (disposed) return;
-        if (!active()) { pause(); return; }
+        if (!active()) {
+          pause();
+          return;
+        }
         if (loading) return;
-        if (advancePending && playlist.length > 1) { advance(); return; }
+        if (advancePending && playlist.length > 1) {
+          advance();
+          return;
+        }
+        requestSharpQuality();
         const request = ++playRequest;
-        player.setMuted(true)
-          .then(function () { return playlist.length > 1 ? player.setLoop(false) : null; })
+        player
+          .setMuted(true)
+          .then(function () {
+            return playlist.length > 1 ? player.setLoop(false) : null;
+          })
           .then(function () {
             if (active() && !loading && request === playRequest) return player.play();
           })
-          .then(function () { if (!active() && !disposed) pause(); })
+          .then(function () {
+            if (!active() && !disposed) pause();
+          })
           .catch(function () {});
       }
       function advance() {
@@ -65,8 +118,11 @@
         index = (index + 1) % playlist.length;
         advancePending = false;
         loading = true;
+        qualityGeneration++;
+        qualityRequest = null;
         playRequest++;
-        player.loadVideo(playlist[index])
+        player
+          .loadVideo(playlist[index])
           .then(function () {
             if (disposed) return;
             iframe.dataset.vimeoActive = String(playlist[index]);
@@ -76,7 +132,11 @@
             loading = false;
             if (!disposed) sync();
           })
-          .catch(function () { loading = false; index = previous; if (!disposed) pause(); });
+          .catch(function () {
+            loading = false;
+            index = previous;
+            if (!disposed) pause();
+          });
       }
       function ended() {
         if (disposed || loading || playlist.length < 2) return;
@@ -92,12 +152,15 @@
         player.on('timeupdate', timeupdate);
       }
 
-      const observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          inView = entry.isIntersecting && entry.intersectionRatio >= 0.32;
-          sync();
-        });
-      }, { threshold: [0, 0.32], rootMargin: '0px 0px -8% 0px' });
+      const observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            inView = entry.isIntersecting && entry.intersectionRatio >= 0.32;
+            sync();
+          });
+        },
+        { threshold: [0, 0.32], rootMargin: '0px 0px -8% 0px' }
+      );
       observer.observe(iframe.closest('.aspect-video') || iframe);
       states.set(iframe, {
         sync: sync,
@@ -119,17 +182,25 @@
       const requestGeneration = generation;
       const iframes = document.querySelectorAll('iframe[data-vimeo-autoplay-on-visible]');
       if (!iframes.length) return;
-      ensureApi().then(function () {
-        if (requestGeneration !== generation) return;
-        iframes.forEach(wire);
-      }).catch(function () {});
+      ensureApi()
+        .then(function () {
+          if (requestGeneration !== generation) return;
+          iframes.forEach(wire);
+        })
+        .catch(function () {});
     }
     function disposeAll() {
       generation++;
-      states.forEach(function (state) { state.dispose(); });
+      states.forEach(function (state) {
+        state.dispose();
+      });
       states.clear();
     }
-    function syncAll() { states.forEach(function (state) { state.sync(); }); }
+    function syncAll() {
+      states.forEach(function (state) {
+        state.sync();
+      });
+    }
 
     window.__docksideVimeoVisible = { setup: setup };
     document.addEventListener('DOMContentLoaded', setup);
@@ -138,8 +209,15 @@
     document.addEventListener('astro:before-swap', disposeAll);
     document.addEventListener('visibilitychange', syncAll);
     motion.addEventListener('change', syncAll);
-    window.addEventListener('pagehide', function () { states.forEach(function (state) { state.pause(); }); });
-    window.addEventListener('pageshow', function () { setup(); syncAll(); });
+    window.addEventListener('pagehide', function () {
+      states.forEach(function (state) {
+        state.pause();
+      });
+    });
+    window.addEventListener('pageshow', function () {
+      setup();
+      syncAll();
+    });
     setup();
   })();
 </script>

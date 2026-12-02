@@ -1,24 +1,23 @@
 # Current shelf showcase
 
-The gallery uses only the nine current native screenshots supplied by the user on 2 December 2026. All eleven source files, including two website references, are preserved unchanged in `src/assets/dockside-snaps/2026-12-02/originals`.
+The gallery uses the nine current native captures supplied on 2 December 2026. Originals remain unchanged in `src/assets/dockside-snaps/2026-12-02/originals`; their lossless WebP copies remain unchanged in `public/recordings/shelves/current/`.
 
-See [the screenshot catalogue](dockside-screenshot-catalogue.md) for every file's category, dimensions and analysis. `src/assets/dockside-snaps/2026-12-02/import-index.json` records original names, SHA-256 hashes and asset mappings; `src/data/shelf-showcase.ts` is the gallery data.
+## Background-free presentation
 
-## Images
+`src/components/common/ShelfCapture.astro` draws each source at its original 950 × 176 coordinate system, clips to the native glass contour with SVG, then crops the SVG viewBox to the shelf. This removes the exterior wallpaper strip without altering the app pixels or approximating the entire screenshot with CSS border-radius. Warm file/app captures and the darker widgets have slightly different bounds. Antialiased vector edges scale with the page. A soft shadow follows the actual alpha outline.
 
-The nine originals are all 950 × 176 pixels. WebP copies in `public/recordings/shelves/current/` are lossless and pixel-identical to the source PNGs, at the original dimensions. There is no crop, stretch, upscaling, invented wallpaper or painted UI. Display width is capped at 384 CSS pixels and at the original 950 pixels divided by the current display pixel ratio, whichever is smaller. The cap updates when browser zoom or display density changes, and scrolling aligns to physical pixels.
+The same component is used on the studio homepage, product panels and source selector. Shelf-only panels have no duplicated wallpaper backdrop. The wallpaper seen _through_ the glass is baked into the capture and remains; a native transparent-background export is required to change that.
 
-The current System Info capture shows Memory, GPU and CPU. The earlier four-tile system example and all six obsolete strip crops have been removed from this gallery. The pre-existing material comparison below the gallery remains separate.
+The Recents + Clock source is already cropped before its right edge. Its clipping path leaves that end open rather than inventing a rounded end over the clock. A new complete source capture is needed for a true right-edge cutout of that one example.
 
 ## Navigation and motion
 
-`src/utils/shelf-strip.ts` uses one numeric position for the slow drift, chevrons, source buttons and keyboard navigation. Three identical image groups allow seamless navigation in either direction; only the middle group's images are exposed to accessibility. Wraps show identical pixels at the seam.
+`src/utils/shelf-types.ts` selects complete three-shelf arrangements by category, using an opacity/blur crossfade rather than a scrolling strip. The selected category has an icon and countdown. Display width respects the native pixel budget; it updates on resize or density change.
 
-- Previous/Next and Left/Right move one example; repeated presses accumulate against the pending destination.
-- Source buttons centre their matching capture. Only the supplied examples are navigation targets.
-- Home/End select the first/last example. Source buttons announce the selected example after navigation. Repeated visual captions are omitted; the pills identify the examples.
-- The loop moves at 14 pixels per second. Hovering the screenshots, keyboard focus, hidden documents and offscreen placement pause automatic motion. Clicking an arrow or pill gives a six-second reading interval, then scrolling resumes; pointer focus alone does not keep it paused.
-- Reduced-motion preferences disable the drift and make explicit navigation immediate.
-- Resize preserves the selected example; disconnect cancels animation frames, the one-shot resume timeout, observers and event listeners.
+- Source buttons and arrow keys select a category. Home/End select the first/last.
+- The automatic preview advances every 6.5 seconds while visible.
+- Hover, keyboard focus, hidden documents, offscreen placement and reduced motion pause automatic changes.
+- Pause/Resume explicitly controls cycling. Manual selections announce their category.
+- Disconnect removes timers, observers and listeners.
 
-The Calendar capture contains a personal event title, as recorded in the catalogue. It is preserved unchanged in the local preview.
+The Calendar capture's original personal event title is preserved.

@@ -40,239 +40,431 @@ const metadata = {
     />
   </Fragment>
 
-  <section
-    id="feature-spec"
-    class="not-prose w-full scroll-mt-[72px] border-b border-slate-200/70 dark:border-slate-800/70"
-    data-reveal="section"
-    aria-labelledby="feature-spec-heading"
-  >
-    <div class="w-full px-3 py-6 sm:px-4 md:px-6 md:py-8 lg:px-8">
-      <div class="mx-auto mb-8 max-w-4xl">
-        <h1
-          id="feature-spec-heading"
-          class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl"
-        >
-          Dockside for Mac — full feature list
-        </h1>
-        <p class="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-          Keep files close, launch apps, check your calendar and world clocks, or turn a drop into a workflow.
-          Dockside’s native shelves can follow the Dock or keep an independent arrangement, with search, scrollable
-          previews, floating workspaces and detailed customisation. Browse the full list below, visit the <a
-            href="/dockside-app"
-            class="font-medium text-blue-600 underline decoration-slate-400/50 underline-offset-2 hover:decoration-current dark:text-blue-400"
-            >app overview</a
-          >{' '}or{' '}
-          <a
-            href="/dockside-usage-tips"
-            class="font-medium text-blue-600 underline decoration-slate-400/50 underline-offset-2 hover:decoration-current dark:text-blue-400"
-            >usage tips</a
-          >.
-        </p>
-      </div>
-      <div
-        class="rounded-xl border border-slate-200/90 bg-white shadow-sm dark:border-slate-700/80 dark:bg-slate-900/60 dark:shadow-none md:overflow-x-auto"
+  <feature-directory id="feature-directory">
+    <header class="directory-intro">
+      <h1>Everything Dockside can do.</h1>
+      <p>
+        Keep files close, launch apps, check your calendar and world clocks, or turn a drop into a workflow. Explore
+        every feature below, visit the <a href="/dockside-app">app overview</a>, or read the <a
+          href="/dockside-usage-tips">usage tips</a
+        >.
+      </p>
+    </header>
+    <div class="directory-tools">
+      <label class="directory-search"
+        ><Icon name="tabler:search" aria-hidden="true" /><input
+          type="search"
+          placeholder="Search all features"
+          aria-label="Search all features"
+        /></label
       >
-        <table
-          class="feature-spec-table w-full max-md:block max-md:w-full border-collapse text-left text-sm min-w-0 md:min-w-[76rem] md:table-fixed"
+      <div>
+        <button type="button" data-expand-all>Expand all</button><button type="button" data-collapse-all
+          >Collapse all</button
         >
-          <caption class="sr-only">
-            Dockside features by section; sections start collapsed; each header expands or collapses its rows
-          </caption>
-          <colgroup>
-            <col class="w-[3px] min-w-[3px] max-w-[3px]" />
-            <col class="w-[20%]" />
-            <col class="w-[34%]" />
-            <col class="w-[30%]" />
-          </colgroup>
-          <thead class="hidden md:table-header-group">
-            <tr class="border-b border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800/80">
-              <th
-                scope="col"
-                aria-hidden="true"
-                class="w-0 min-w-0 border-0 p-0"
-              >
-              </th>
-              <th
-                scope="col"
-                class="px-3 py-3.5 text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300 sm:px-4"
-              >
-                Feature
-              </th>
-              <th
-                scope="col"
-                class="px-3 py-3.5 text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300 sm:px-4"
-              >
-                What it does
-              </th>
-              <th
-                scope="col"
-                class="px-3 py-3.5 text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300 sm:px-4"
-              >
-                Good to know
-              </th>
-            </tr>
-          </thead>
-          {
-            docksideFeatureSections.map((section, sectionIndex) => (
-              <tbody
-                id={section.id}
-                class:list={[
-                  'max-md:block max-md:w-full scroll-mt-[80px]',
-                  sectionIndex > 0 && 'border-t-2 border-slate-200 dark:border-slate-600',
-                ]}
-              >
-                <tr
-                  class="feature-spec-section-head max-md:block max-md:w-full border-b border-slate-200 bg-slate-100/90 dark:border-slate-700 dark:bg-slate-800/95"
-                >
-                  <th scope="colgroup" colspan="4" class="max-md:block max-md:w-full p-0 font-normal">
-                    <button
-                      type="button"
-                      class="flex w-full items-start gap-3 px-3 py-3.5 text-left transition-colors hover:bg-slate-200/60 dark:hover:bg-slate-700/50 sm:gap-4 sm:px-4 sm:py-4"
-                      data-features-group-toggle="true"
-                      aria-expanded="false"
-                      aria-controls={section.id}
-                    >
-                      <span
-                        data-features-chevron="true"
-                        class="mt-0.5 inline-flex shrink-0 text-slate-500 transition-transform duration-200 dark:text-slate-400"
-                        style="transform: rotate(-90deg)"
-                        aria-hidden="true"
-                      >
-                        <Icon name="tabler:chevron-down" class="h-5 w-5" />
-                      </span>
-                      <Icon
-                        name={section.sectionIcon}
-                        class="mt-0.5 h-6 w-6 shrink-0 text-blue-600 dark:text-blue-400"
-                        aria-hidden="true"
-                      />
-                      <span class="min-w-0 flex-1">
-                        <span class="block text-sm font-bold leading-snug text-slate-900 dark:text-white">
-                          {section.title}
-                        </span>
-                        {section.intro && (
-                          <span class="mt-1.5 block text-xs font-normal leading-relaxed text-slate-600 dark:text-slate-400">
-                            {section.intro}
-                          </span>
-                        )}
-                        <span class="mt-2 block text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-slate-500">
-                          {section.items.length}{' '}
-                          {section.items.length === 1 ? 'feature' : 'features'} ·{' '}
-                          <span data-features-hint>click to expand</span>
-                        </span>
-                      </span>
-                    </button>
-                  </th>
+      </div>
+    </div>
+    <p class="directory-status sr-only" aria-live="polite"></p>
+    <nav class="directory-categories" aria-label="Feature categories">
+      {
+        docksideFeatureSections.map((section) => (
+          <a href={`#${section.id}`}>
+            <Icon name={section.sectionIcon} aria-hidden="true" />
+            {section.title}
+            <span>{section.items.length}</span>
+          </a>
+        ))
+      }
+    </nav>
+    <div class="directory-groups">
+      {
+        docksideFeatureSections.map((section, index) => (
+          <details class="directory-group" id={section.id} open={index === 0}>
+            <summary>
+              <>
+                <Icon name={section.sectionIcon} aria-hidden="true" />
+                <h2>{section.title}</h2>
+                <span>{section.items.length} features</span>
+                <Icon name="tabler:chevron-down" class="directory-chevron" aria-hidden="true" />
+              </>
+            </summary>
+            {section.intro && <p class="directory-group-intro">{section.intro}</p>}
+            <table>
+              <>
+                <caption class="sr-only">{section.title} features</caption>
+                <colgroup>
+                  <>
+                    <col style="width:28%" />
+                    <col style="width:44%" />
+                    <col style="width:28%" />
+                  </>
+                </colgroup>
+              </>
+              <thead>
+                <tr>
+                  <>
+                    <th scope="col">Feature</th>
+                    <th scope="col">What it does</th>
+                    <th scope="col">Good to know</th>
+                  </>
                 </tr>
-                {section.items.map((item, i) => (
-                  <tr
-                    data-features-group-item="true"
-                    class:list={[
-                      'feature-spec-item border-b border-slate-100 dark:border-slate-800/90 max-md:mx-0 max-md:mb-3 max-md:block max-md:w-full max-md:overflow-hidden max-md:rounded-xl max-md:border max-md:border-slate-200/90 max-md:bg-slate-50/90 max-md:shadow-sm dark:max-md:border-slate-700/80 dark:max-md:bg-slate-900/50',
-                      i % 2 === 0
-                        ? 'md:bg-slate-50/60 dark:md:bg-slate-900/35'
-                        : 'md:bg-white dark:md:bg-slate-900/20',
-                    ]}
-                    hidden
-                  >
-                    <td
-                      aria-hidden="true"
-                      class="feature-spec-bar border-l-[3px] border-blue-500/45 bg-blue-500/[0.04] p-0 dark:border-blue-400/40 dark:bg-blue-400/[0.06] max-md:hidden"
-                    >
-                    </td>
-                    <th
-                      scope="row"
-                      class="max-md:block max-md:w-full max-md:border-0 max-md:border-b max-md:border-slate-200/90 max-md:px-4 max-md:pb-3 max-md:pt-4 max-md:text-left px-3 py-3 font-semibold text-slate-900 dark:border-slate-700/70 dark:text-slate-100 sm:px-4 md:table-cell md:border-b-0"
-                    >
-                      <div class="flex items-start gap-2.5">
-                        <Icon
-                          name={item.icon}
-                          class="mt-0.5 h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400"
-                          aria-hidden="true"
-                        />
-                        <span class="min-w-0 break-words leading-snug">{item.name}</span>
-                      </div>
+              </thead>
+              <tbody>
+                {section.items.map((item) => (
+                  <tr data-feature-row>
+                    <th scope="row">
+                      <Icon name={item.icon} aria-hidden="true" />
+                      <span>{item.name}</span>
                     </th>
-                    <td
-                      class="max-md:block max-md:w-full max-md:border-0 max-md:border-t max-md:border-slate-200/90 max-md:px-4 max-md:py-3 break-words px-3 py-3 leading-relaxed text-slate-600 dark:border-slate-700/70 dark:text-slate-400 sm:px-4 md:table-cell"
-                    >
-                      <span
-                        class="mb-1.5 block text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-500 md:hidden"
-                        >What it does</span
-                      >
+                    <td>
+                      <span class="mobile-cell-label">What it does</span>
                       {item.description}
                     </td>
-                    <td
-                      class="max-md:block max-md:w-full max-md:border-0 max-md:border-t max-md:border-slate-200/90 max-md:px-4 max-md:pb-4 max-md:pt-3 break-words px-3 py-3 leading-relaxed text-slate-600 dark:border-slate-700/70 dark:text-slate-400 sm:px-4 md:table-cell"
-                    >
-                      <span
-                        class="mb-1.5 block text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-500 md:hidden"
-                        >Good to know</span
-                      >
-                      {item.highlight ? (
-                        <p class="relative m-0 leading-relaxed md:pl-4">
-                          <span
-                            class="absolute left-0 top-[0.55em] hidden h-1.5 w-1.5 rounded-full bg-blue-500/80 dark:bg-blue-400/85 md:block"
-                            aria-hidden="true"
-                          />
-                          {item.highlight}
-                        </p>
-                      ) : (
-                        <span class="text-slate-400 dark:text-slate-600">—</span>
-                      )}
+                    <td>
+                      <span class="mobile-cell-label">Good to know</span>
+                      {item.highlight || '—'}
                     </td>
                   </tr>
                 ))}
               </tbody>
-            ))
-          }
-        </table>
-      </div>
-      <p class="mt-3 text-center text-xs text-muted dark:text-slate-500">
-        Sections start collapsed—tap a header to expand or collapse. On small screens each feature stacks in one card; on larger
-        screens the table scrolls horizontally.
-      </p>
+            </table>
+          </details>
+        ))
+      }
     </div>
-  </section>
-
-  <script is:inline>
-    (function () {
-      function setExpanded(btn, expanded) {
-        btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-        var tbody = btn.closest('tbody');
-        if (!tbody) return;
-        tbody.querySelectorAll('tr[data-features-group-item]').forEach(function (tr) {
-          if (expanded) tr.removeAttribute('hidden');
-          else tr.setAttribute('hidden', '');
-        });
-        var chev = btn.querySelector('[data-features-chevron]');
-        if (chev) chev.style.transform = expanded ? '' : 'rotate(-90deg)';
-        var hint = btn.querySelector('[data-features-hint]');
-        if (hint) hint.textContent = expanded ? 'click to collapse' : 'click to expand';
+    <p class="directory-empty" hidden>No matching features. Try another word or clear the search.</p>
+  </feature-directory>
+  <script>
+    class FeatureDirectory extends HTMLElement {
+      private events?: AbortController;
+      connectedCallback() {
+        this.events?.abort();
+        this.events = new AbortController();
+        const { signal } = this.events;
+        const groups = [...this.querySelectorAll<HTMLDetailsElement>('.directory-group')];
+        this.addEventListener(
+          'click',
+          (event) => {
+            if (!(event.target instanceof Element)) return;
+            if (event.target.closest('[data-expand-all]')) groups.forEach((group) => (group.open = true));
+            if (event.target.closest('[data-collapse-all]')) groups.forEach((group) => (group.open = false));
+            const anchor = event.target.closest<HTMLAnchorElement>('.directory-categories a');
+            if (anchor) {
+              const group = groups.find((group) => `#${group.id}` === anchor.getAttribute('href'));
+              if (group) group.open = true;
+            }
+          },
+          { signal }
+        );
+        const search = this.querySelector<HTMLInputElement>('input[type="search"]');
+        let previousOpen: boolean[] | undefined;
+        search?.addEventListener(
+          'input',
+          () => {
+            const query = search.value.trim().toLocaleLowerCase();
+            let found = 0;
+            if (query && !previousOpen) previousOpen = groups.map((group) => group.open);
+            groups.forEach((group, index) => {
+              let matches = 0;
+              group.querySelectorAll<HTMLElement>('[data-feature-row]').forEach((row) => {
+                const match = !query || (row.textContent || '').toLocaleLowerCase().includes(query);
+                row.hidden = !match;
+                if (match) matches++;
+              });
+              group.hidden = matches === 0;
+              if (query) group.open = matches > 0;
+              else if (previousOpen) group.open = previousOpen[index];
+              found += matches;
+            });
+            if (!query) previousOpen = undefined;
+            this.querySelector('.directory-status')!.textContent = `${found} features found.`;
+            (this.querySelector('.directory-empty') as HTMLElement).hidden = found > 0;
+          },
+          { signal }
+        );
       }
-
-      function onDocClick(e) {
-        var btn = e.target.closest('[data-features-group-toggle]');
-        if (!btn) return;
-        var expanded = btn.getAttribute('aria-expanded') === 'true';
-        setExpanded(btn, !expanded);
+      disconnectedCallback() {
+        this.events?.abort();
       }
-
-      function syncFromDom() {
-        document.querySelectorAll('[data-features-group-toggle]').forEach(function (btn) {
-          setExpanded(btn, btn.getAttribute('aria-expanded') !== 'false');
-        });
-      }
-
-      document.addEventListener('click', onDocClick);
-      document.addEventListener('DOMContentLoaded', syncFromDom);
-      document.addEventListener('astro:page-load', syncFromDom);
-    })();
+    }
+    if (!customElements.get('feature-directory')) customElements.define('feature-directory', FeatureDirectory);
   </script>
 </Layout>
-
 <style>
-  /* Mobile card display utilities must still respect the collapsed section state. */
-  .feature-spec-item[hidden] {
+  #feature-directory {
+    display: block;
+    width: 100%;
+    max-width: 100rem;
+    margin-inline: auto;
+    padding: 2.25rem clamp(1.25rem, 3vw, 3rem) 3rem;
+  }
+  .directory-intro {
+    max-width: 60rem;
+    margin-bottom: 1.5rem;
+  }
+  #feature-directory h1 {
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    margin: 0;
+    max-width: none;
+  }
+  .directory-intro p {
+    margin-top: 0.85rem;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--aw-color-text-muted);
+  }
+  .directory-intro a {
+    color: var(--site-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .directory-tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .directory-search {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--site-line);
+    border-radius: 0.75rem;
+    background: var(--site-surface);
+    max-width: 28rem;
+    flex: 1;
+  }
+  .directory-search svg {
+    width: 19px;
+    height: 19px;
+    color: var(--aw-color-text-muted);
+  }
+  .directory-search input {
+    min-width: 0;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    outline: none;
+    color: inherit;
+    font-size: 0.95rem;
+  }
+  .directory-search:focus-within {
+    outline: 2px solid var(--site-link);
+    outline-offset: 2px;
+  }
+  .directory-tools > div {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .directory-tools button {
+    min-height: 44px;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.85rem;
+    color: var(--site-link);
+    border-radius: 0.5rem;
+  }
+  .directory-tools button:hover {
+    background: var(--site-surface);
+  }
+  .directory-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 1.5rem;
+  }
+  .directory-categories a {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1px solid var(--site-line);
+    border-radius: 0.6rem;
+    padding: 0.55rem 0.65rem;
+    font-size: 0.8rem;
+    background: var(--site-surface);
+  }
+  .directory-categories a:hover {
+    color: var(--site-link);
+  }
+  .directory-categories svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    color: var(--site-link);
+  }
+  .directory-categories span {
+    color: var(--aw-color-text-muted);
+    font-size: 0.7rem;
+  }
+  .directory-groups {
+    display: grid;
+    gap: 1rem;
+  }
+  .directory-group {
+    border: 1px solid var(--site-line);
+    border-radius: 1rem;
+    overflow: clip;
+    background: var(--site-surface);
+    scroll-margin-top: 7rem;
+  }
+  .directory-group summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 1.1rem 1.25rem;
+  }
+  .directory-group summary::-webkit-details-marker {
     display: none;
+  }
+  .directory-group summary > svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    color: var(--site-link);
+  }
+  .directory-group h2 {
+    flex: 1;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .directory-group summary > span {
+    font-size: 0.75rem;
+    color: var(--aw-color-text-muted);
+  }
+  .directory-group .directory-chevron {
+    width: 16px;
+    height: 16px;
+    transition: transform 180ms;
+  }
+  .directory-group[open] .directory-chevron {
+    transform: rotate(180deg);
+  }
+  .directory-group-intro {
+    padding: 0 1.25rem 1rem;
+    color: var(--aw-color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+  }
+  thead {
+    background: rgb(100 116 139 / 4%);
+  }
+  thead th {
+    font-size: 0.75rem;
+    font-weight: 550;
+    color: var(--aw-color-text-muted);
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 0.9rem 1.25rem;
+    vertical-align: top;
+    line-height: 1.7;
+    font-size: 0.94rem;
+    border-top: 1px solid var(--site-line);
+    overflow-wrap: anywhere;
+  }
+  tbody th {
+    font-weight: 550;
+  }
+  tbody th svg {
+    display: inline-block;
+    width: 17px;
+    height: 17px;
+    margin-right: 0.6rem;
+    vertical-align: middle;
+    color: var(--site-link);
+  }
+  td {
+    color: var(--aw-color-text-muted);
+  }
+  .mobile-cell-label {
+    display: none;
+  }
+  .directory-empty {
+    padding: 2rem 0;
+    color: var(--aw-color-text-muted);
+  }
+  [hidden] {
+    display: none !important;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--site-link);
+    outline-offset: 3px;
+  }
+  @media (max-width: 700px) {
+    .directory-tools {
+      align-items: stretch;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .directory-tools > div {
+      justify-content: flex-end;
+    }
+    .directory-categories {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 0.4rem;
+    }
+    .directory-categories a {
+      white-space: nowrap;
+    }
+    .directory-group summary {
+      padding: 1rem;
+      gap: 0.5rem;
+    }
+    .directory-group summary > span {
+      display: none;
+    }
+    table,
+    tbody,
+    tr,
+    th,
+    td {
+      display: block;
+      width: 100%;
+    }
+    thead {
+      display: none;
+    }
+    tbody tr {
+      padding: 1rem;
+      border-top: 1px solid var(--site-line);
+    }
+    tbody th,
+    tbody td {
+      border: 0;
+      padding: 0;
+    }
+    tbody td {
+      margin-top: 0.65rem;
+      font-size: 0.92rem;
+    }
+    .mobile-cell-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 550;
+      margin-bottom: 0.2rem;
+      color: var(--site-link);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .directory-chevron {
+      transition: none;
+    }
   }
 </style>

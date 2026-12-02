@@ -5,20 +5,16 @@ import { trimSlash, getHomePermalink } from '~/utils/permalinks';
 const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
 const homePath = getHomePermalink();
 const normalize = (p: string) => (p.endsWith('/') && p.length > 1 ? p.slice(0, -1) : p) || '/';
-const isHomePage = normalize(currentPath) === normalize(homePath);
+const isHomePage =
+  normalize(currentPath) === normalize(homePath) ||
+  ['/about', '/contact', '/privacy', '/terms'].includes(normalize(currentPath)) ||
+  normalize(currentPath).startsWith('/blog');
 ---
 
 {
   isHomePage ? (
     <span class="flex items-center gap-2 text-2xl font-bold text-gray-900 whitespace-nowrap dark:text-white md:text-xl">
-      <img
-        src="/logo.png"
-        alt=""
-        class="h-10 w-auto object-contain md:h-6"
-        width="40"
-        height="40"
-        aria-hidden="true"
-      />
+      <img src="/logo.png" alt="" class="h-10 w-auto object-contain md:h-6" width="40" height="40" aria-hidden="true" />
       <span class="ml-2 rtl:ml-0 rtl:mr-2">{SITE?.name}</span>
     </span>
   ) : (

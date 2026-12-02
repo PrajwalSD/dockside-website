@@ -1,63 +1,45 @@
 ---
-import Hero from '~/components/widgets/Hero.astro';
-import Features2 from '~/components/widgets/Features2.astro';
 import Layout from '~/layouts/PageLayout.astro';
+import Button from '~/components/ui/Button.astro';
 const metadata = {
   title: 'About Hachipoo Apps',
+  description:
+    'Meet Prajwal, the indie developer behind Hachipoo Apps and Dockside, and the family story behind the name.',
 };
 ---
 
 <Layout metadata={metadata}>
-  <!-- Hero Widget ******************* -->
-
-  <Hero
-    image={{
-      src: '/HachipooLogoVer2.png',
-      alt: 'Hachipoo Apps Hero Image',
-      style: { 
-        width: '20%',  // Ensures the image width fits its container
-        height: '20%',  // Ensures the image height fits its container
-        objectFit: 'stretch'  // Ensures the image is not distorted or cropped
-      }
-    }}
-  >
-    <Fragment slot="title">
-      Welcome to <span class="text-accent dark:text-white highlight">Hachipoo Apps</span>
-    </Fragment>
-
-    <Fragment slot="subtitle">
-      Hello, I’m Prajwal, the indie developer behind Hachipoo Apps! 😊 Building apps is a new found hobby of mine. I have always loved creating tools/utilities that help people simplify their workflow. Hachipoo Apps was born out of this passion, with a focus on crafting user-friendly apps like Dockside—my first macOS app!🎉—that emphasize simplicity and utility. Thank you for your interest and I really hope you like our first attempt at building something useful 🙏🏽
-    </Fragment>
-  </Hero>
-
-  <!-- About Section ****************** -->
-
-  <section class="py-16 text-center" data-reveal="section">
-    <p style="max-width: 1000px; margin: 0 auto 0; font-size: 1.25rem;" data-reveal="blur">
-        The name “Hachipoo” comes from a special family memory. As a child, a special someone who now loves cricket in our family would adorably call an elephant "Hachipoo" and the name has stuck ever since. If you have any questions or feedback, I’d love to hear from you! 💬 Thank you for supporting indie development 🙌🏼 — it truly means the world to me. 🙏 Feel free to reach out anytime at <a href="mailto:hachipoo.apps@gmail.com" class="text-accent">hachipoo.apps@gmail.com</a>.
-    </p>
-  </section>
-
-  <!-- Features2 Widget ************** -->
-
-  <Features2
-    title="We are here to help!"
-    items={[
-      {
-        title: 'FAQs',
-        description: '(coming soon...)',
-        icon: 'tabler:globe',
-      },
-      {
-        title: 'Discord',
-        description: 'Join our Discord server from the app',
-        icon: 'tabler:headset',
-      },
-      {
-        title: 'Email',
-        description: 'hachipoo.apps@gmail.com',
-        icon: 'tabler:mail',
-      }
-    ]}
-  />
+  <article class="studio-page studio-about">
+    <header class="studio-intro">
+      <p class="studio-kicker">About Hachipoo Apps</p><h1>Hello, I’m Prajwal.</h1>
+      <p class="studio-introduction">
+        I’m the indie developer behind Hachipoo Apps. I enjoy making small tools that simplify everyday work.
+      </p>
+    </header>
+    <div class="studio-reading">
+      <section>
+        <h2>It started as a hobby.</h2><p>
+          Building apps is something I came to through the enjoyment of creating useful things. Hachipoo Apps grew out
+          of that, with a focus on simplicity and utility.
+        </p><p>
+          Dockside is my first macOS app. It brings the files and tools you need a little closer, and gives you room to
+          make it work your way.
+        </p><Button variant="secondary" href="/dockside-app" text="Meet Dockside" />
+      </section>
+      <section class="studio-name-story">
+        <img src="/HachipooLogoVer2.png" alt="Hachipoo Apps elephant" width="160" height="160" loading="lazy" /><div>
+          <h2>Why “Hachipoo”?</h2><p>
+            The name comes from a family memory. As a child, someone in my family—who now loves cricket—used to call an
+            elephant “Hachipoo.” The name stuck.
+          </p><p>It felt right to give these apps a name with a little personal history behind it.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Thanks for being here.</h2><p>
+          I hope these tools make a useful difference to your day. Thank you for supporting indie development, trying
+          Dockside and sharing your thoughts.
+        </p><p>You can reach me at <a href="mailto:hachipoo.apps@gmail.com">hachipoo.apps@gmail.com</a>.</p>
+      </section>
+    </div>
+  </article>
 </Layout>

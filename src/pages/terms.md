@@ -2,6 +2,7 @@
 title: 'Terms and Conditions'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
+
 _Last updated_: January 13, 2025
 
 Please read these terms and conditions carefully before using Our Service.
@@ -44,11 +45,15 @@ Your access to and use of the Service is also conditioned on Your acceptance of 
 - Licenses can be purchased via **Gumroad**, and are valid for use on up to **three (3) machines** simultaneously.
 - To continue using the Service after the trial, You must activate the license by entering the key provided after purchase.
 
-## License Activation and Deactivation
+## Refunds
 
-- Each license can be activated on a maximum of **three (3) machines**. If You wish to use the license on a different machine, You must first **deactivate** the license on one of the currently activated devices.
-- The option to deactivate the license is available within the app and allows You to transfer the license between devices as needed.
-- **Important:** Ensure the license is deactivated before uninstalling the app. Uninstalling the app without deactivating the license will not free up the license for use on another machine, and no additional licenses can be requested. Any issues with deactivation, reach out to Us for support.
+For refunds, see our [14-day refund policy](/refund-policy). Purchases through Gumroad are also subject to [Gumroad’s terms](https://gumroad.com/terms).
+
+## License Activation and Device Changes
+
+- Each license supports up to **three (3) Macs**.
+- When You switch to a new Mac, Your license transfers automatically. You do not need to deregister the previous device first.
+- If You need help activating Your license, [contact Us](/contact).
 
 ## License Sharing Prohibited
 

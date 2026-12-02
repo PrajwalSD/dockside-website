@@ -1,72 +1,296 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import HeroText from '~/components/widgets/HeroText.astro';
-import ContactUs from '~/components/widgets/Contact.astro';
-import Features2 from '~/components/widgets/Features2.astro';
-import Prices from '~/components/widgets/Pricing.astro';
-import Headline from '~/components/ui/Headline.astro';
+import CommunityCard from '~/components/common/CommunityCard.astro';
+import { Icon } from 'astro-icon/components';
 const metadata = {
   title: 'Contact',
+  description:
+    'Get in touch with Prajwal, the developer behind Hachipoo Apps and Dockside. Support, feedback and the Mac app community.',
 };
+const groups = [
+  {
+    title: 'Help with Dockside',
+    links: [
+      {
+        title: 'Frequently asked questions',
+        detail: 'Quick answers about trials, licenses and the app.',
+        href: '/dockside-app#FAQs',
+        icon: 'tabler:help-circle',
+      },
+      {
+        title: 'Usage tips',
+        detail: 'Get more out of your shelves and workflows.',
+        href: '/dockside-usage-tips',
+        icon: 'tabler:book',
+      },
+    ],
+  },
+  {
+    title: 'Ideas and updates',
+    links: [
+      {
+        title: 'Share an idea or report a bug',
+        detail: 'Tell me what would make Dockside better.',
+        href: 'https://dockside.featurebase.app/',
+        icon: 'tabler:message-plus',
+      },
+      { title: 'Roadmap', detail: 'See what’s being worked on.', href: '/roadmap', icon: 'tabler:route' },
+      {
+        title: 'Latest releases',
+        detail: 'Read what’s new in Dockside.',
+        href: 'https://github.com/PrajwalSD/Dockside/releases',
+        icon: 'tabler:git-branch',
+      },
+    ],
+  },
+];
 ---
 
-<Layout metadata={metadata} breadcrumbs={[{ name: 'Home', path: '/dockside-app' }, { name: 'Support', path: '/contact' }]}>
-
-	 <!-- Features2 Widget ************** -->
-	 <Features2
-	 title="Join our community"
-	 subtitle='Reach out to us for anything'
-	 items={[
-	   {
-		 title: 'FAQs',
-		 description: 'See the <a href="/dockside-app#FAQs" class="text-blue-600 dark:text-blue-400 underline" style="text-decoration: underline;  text-decoration-style: dotted;">FAQs section</a>',
-		 icon: 'tabler:globe',
-	   },
-	   {
-		 title: 'Discord',
-		 description: '<a href="https://discord.gg/vpqMjQns46" class="text-blue-600 dark:text-blue-400 underline" style="text-decoration: underline;  text-decoration-style: dotted;">Join Discord Community</a>',
-		 icon: 'tabler:headset',
-	   },
-	   {
-		 title: 'Reddit',
-		 description: '<a href="https://www.reddit.com/r/DocksideApp/" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 underline" style="text-decoration: underline;  text-decoration-style: dotted;">Join Reddit Community</a>',
-		 icon: 'tabler:brand-reddit',
-	   },
-	   {
-		 title: 'Changelog',
-		 description: '<a href="https://github.com/PrajwalSD/Dockside/releases" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 underline" style="text-decoration: underline;  text-decoration-style: dotted;">Latest releases on GitHub</a>',
-		 icon: 'tabler:list-details',
-	   },
-	   {
-		 title: 'Email',
-		 description: '<a href="mailto:hachipoo.apps@gmail.com" class="text-blue-600 dark:text-blue-400 underline" style="text-decoration: underline;  text-decoration-style: dotted;">hachipoo.apps@gmail.com</a>',
-		 icon: 'tabler:mail',
-	   }
-	 ]}
-   />
-   
-   <div class="relative mx-auto max-w-7xl px-4 md:px-6 py-12 md:py-16 lg:py-20 text-default" data-reveal="section">
-	<Headline 
-		title="Feature Requests or Report Bugs?" 
-		subtitle='Submit it here: <a href="https://dockside.featurebase.app/" target="_blank" class="text-blue-600 dark:text-blue-400 underline" style="text-decoration: underline;  text-decoration-style: dotted;">dockside.featurebase.app</a>'
-	/>
-
-	<Headline 
-    	title="Roadmap" 
-		subtitle='What are we busy working on: <a href="https://dockside.featurebase.app/roadmap" target="_blank" class="text-blue-600 dark:text-blue-400 underline" style="text-decoration: underline;  text-decoration-style: dotted;">Check out our roadmap</a>'
-		tagline="" 
-	/>
-   </div>
-
-	<div class="iframe-container" style="margin-bottom: 2rem; max-width: 1200px; margin-left: auto; margin-right: auto; border: 1px solid #595959; border-radius: 12px; overflow: hidden;" data-reveal="up">
-		<iframe 
-		  src="https://dockside.featurebase.app/roadmap?theme=dark" 
-		  style="width: 100%; height: 1200px; border: none;" 
-		  title="Dockside Featurebase Embed">
-		</iframe>
-	  </div>
-	  
-
+<Layout metadata={metadata}>
+  <div class="contact-page">
+    <section class="contact-intro" aria-labelledby="contact-heading">
+      <div>
+        <h1 id="contact-heading">Let’s talk.</h1>
+        <p class="contact-lead">
+          I’m Prajwal, the developer behind Hachipoo Apps. Have a question about Dockside, need a hand with your
+          license, or want to share an idea? I’d love to hear from you.
+        </p>
+        <a class="btn btn-primary contact-email" href="mailto:hachipoo.apps@gmail.com"
+          ><Icon name="tabler:mail" aria-hidden="true" />Email me<Icon
+            name="tabler:arrow-up-right"
+            aria-hidden="true"
+          /></a
+        >
+        <a class="contact-address" href="mailto:hachipoo.apps@gmail.com">hachipoo.apps@gmail.com</a>
+        <p class="contact-response">I usually reply within 24–48 hours.</p>
+      </div>
+      <aside class="contact-reply-note">
+        <Icon name="tabler:messages" aria-hidden="true" />
+        <h2>A few details help.</h2>
+        <p>If something isn’t working as expected, include:</p>
+        <ul>
+          <li>Your Dockside and macOS versions</li><li>What happened, and what you expected</li><li>
+            A screenshot or short recording, if useful
+          </li>
+        </ul>
+        <p>
+          Dockside also has a <a href="/enabling-advanced-logging">Debugging mode</a>. Enable it, reproduce the issue,
+          then email me the logs.
+        </p>
+      </aside>
+    </section>
+    <div class="contact-community-wrap"><CommunityCard /></div>
+    <div class="contact-resources">
+      {
+        groups.map(({ title, links }) => (
+          <section>
+            <>
+              <h2>{title}</h2>
+              <ul>
+                {links.map(({ title, detail, href, icon }) => (
+                  <li>
+                    <a
+                      href={href}
+                      {...(href.startsWith('https:') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    >
+                      <Icon name={icon} aria-hidden="true" />
+                      <span>
+                        <strong>{title}</strong>
+                        <span>{detail}</span>
+                      </span>
+                      <Icon name="tabler:arrow-up-right" class="contact-link-arrow" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          </section>
+        ))
+      }
+    </div>
+  </div>
 </Layout>
+<style>
+  .contact-page {
+    max-width: 76rem;
+    padding: 2rem 1.5rem 3rem;
+    margin-inline: auto;
+  }
+  .contact-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+  h1 {
+    font-size: clamp(2.1rem, 3.2vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    font-weight: 650;
+  }
+  .contact-lead {
+    margin-top: 1.5rem;
+    max-width: 47ch;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--aw-color-text-muted);
+  }
+  .contact-email {
+    display: inline-flex;
+    gap: 0.65rem;
+    align-items: center;
+    margin-top: 1.75rem;
+    border-radius: 999px;
+  }
+  .contact-email svg {
+    width: 19px;
+    height: 19px;
+  }
+  .contact-address {
+    display: block;
+    width: fit-content;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    color: var(--site-link);
+    text-underline-offset: 4px;
+  }
+  .contact-address:hover {
+    text-decoration: underline;
+  }
+  .contact-response {
+    margin-top: 0.45rem;
+    color: var(--aw-color-text-muted);
+    font-size: 0.85rem;
+  }
+  .contact-reply-note {
+    padding: 2rem;
+    border: 1px solid var(--site-line);
+    border-radius: 1.25rem;
+    background: var(--site-surface);
+  }
+  .contact-reply-note > svg {
+    width: 28px;
+    height: 28px;
+    color: var(--site-link);
+    margin-bottom: 1.25rem;
+  }
+  .contact-reply-note h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+  .contact-reply-note p,
+  .contact-reply-note li {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--aw-color-text-muted);
+  }
+  .contact-reply-note p {
+    margin-top: 0.75rem;
+  }
+  .contact-reply-note ul {
+    list-style: disc;
+    padding-left: 1.1rem;
+    margin-top: 0.8rem;
+  }
+  .contact-reply-note li + li {
+    margin-top: 0.4rem;
+  }
+  .contact-resources {
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+  .contact-resources h2 {
+    font-size: 1.2rem;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  .contact-resources ul {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .contact-resources a {
+    display: flex;
+    align-items: start;
+    gap: 0.75rem;
+    padding: 0.75rem 0.5rem;
+    margin-inline: -0.5rem;
+    border-radius: 0.6rem;
+  }
+  .contact-resources a:hover {
+    background: var(--site-surface);
+  }
+  .contact-resources a > svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+    color: var(--site-link);
+  }
+  .contact-resources a > span {
+    flex: 1;
+    min-width: 0;
+  }
+  .contact-resources strong {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 550;
+  }
+  .contact-resources a > span > span {
+    display: block;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--aw-color-text-muted);
+    margin-top: 0.25rem;
+  }
+  .contact-resources a > .contact-link-arrow {
+    width: 15px;
+    height: 15px;
+    opacity: 0.6;
+  }
+  a:focus-visible {
+    outline: 2px solid var(--site-link);
+    outline-offset: 4px;
+  }
+  @media (max-width: 800px) {
+    .contact-intro {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .contact-resources {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .contact-page {
+      padding: 2rem 1.25rem 3rem;
+    }
+    .contact-reply-note {
+      padding: 1.5rem;
+    }
+  }
+</style>
 
-  
+<style>
+  .contact-community-wrap {
+    margin-top: 2rem;
+  }
+  .contact-resources > section {
+    padding: 1.5rem;
+    border: 1px solid var(--site-line);
+    border-radius: 1rem;
+    background: var(--site-surface);
+  }
+  .contact-reply-note a {
+    color: var(--site-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 800px) {
+    .contact-resources > section {
+      padding: 1.25rem;
+    }
+  }
+</style>

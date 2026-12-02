@@ -17,25 +17,34 @@ import { UI } from 'astrowind:config';
     }
   }
 
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
   const initTheme = function () {
-    if ((defaultTheme && defaultTheme.endsWith(':only')) || (!localStorage.theme && defaultTheme !== 'system')) {
-      applyTheme(defaultTheme.replace(':only', ''));
-    } else if (
-      localStorage.theme === 'dark' ||
-      (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)
-    ) {
-      applyTheme('dark');
-    } else {
-      applyTheme('light');
-    }
+    const theme = defaultTheme.endsWith(':only')
+      ? defaultTheme.replace(':only', '')
+      : window.__docksideThemeOverride || (systemTheme.matches ? 'dark' : 'light');
+    applyTheme(theme);
+    document.documentElement.style.colorScheme = theme;
   };
   initTheme();
+  systemTheme.addEventListener('change', () => {
+    window.__docksideThemeOverride = undefined;
+    initTheme();
+  });
+
+  let pageEvents;
+  function setMenuOpen(open) {
+    const header = document.getElementById('header');
+    const button = header?.querySelector('[data-aw-toggle-menu]');
+    header?.classList.toggle('expanded', open);
+    button?.classList.toggle('expanded', open);
+    button?.setAttribute('aria-expanded', String(open));
+  }
 
   function attachEvent(selector, event, fn) {
     const matches = typeof selector === 'string' ? document.querySelectorAll(selector) : selector;
     if (matches && matches.length) {
       matches.forEach((elem) => {
-        elem.addEventListener(event, (e) => fn(e, elem), false);
+        elem.addEventListener(event, (e) => fn(e, elem), { signal: pageEvents?.signal });
       });
     }
   }
@@ -68,28 +77,27 @@ import { UI } from 'astrowind:config';
   }
 
   const onLoad = function () {
+    pageEvents?.abort();
+    pageEvents = new AbortController();
     let lastKnownScrollPosition = window.scrollY;
     let ticking = true;
     initRevealAnimations();
 
-    attachEvent('#header nav', 'click', function () {
-      document.querySelector('[data-aw-toggle-menu]')?.classList.remove('expanded');
-      document.body.classList.remove('overflow-hidden');
-      document.getElementById('header')?.classList.remove('h-screen');
-      document.getElementById('header')?.classList.remove('expanded');
-      document.getElementById('header')?.classList.remove('bg-page');
-      document.querySelector('#header nav')?.classList.add('hidden');
-      document.querySelector('#header > div > div:last-child')?.classList.add('hidden');
+    attachEvent('#header nav', 'click', function (event) {
+      if (event.target.closest('a')) setMenuOpen(false);
     });
-
-    attachEvent('[data-aw-toggle-menu]', 'click', function (_, elem) {
-      elem.classList.toggle('expanded');
-      document.body.classList.toggle('overflow-hidden');
-      document.getElementById('header')?.classList.toggle('h-screen');
-      document.getElementById('header')?.classList.toggle('expanded');
-      document.getElementById('header')?.classList.toggle('bg-page');
-      document.querySelector('#header nav')?.classList.toggle('hidden');
-      document.querySelector('#header > div > div:last-child')?.classList.toggle('hidden');
+    attachEvent('[data-aw-toggle-menu]', 'click', function (event, elem) {
+      event.preventDefault();
+      setMenuOpen(elem.getAttribute('aria-expanded') !== 'true');
+    });
+    attachEvent([document], 'keydown', function (event) {
+      if (event.key === 'Escape' && document.getElementById('header')?.classList.contains('expanded')) {
+        setMenuOpen(false);
+        document.querySelector('[data-aw-toggle-menu]')?.focus();
+      }
+    });
+    attachEvent([document], 'click', function (event) {
+      if (!event.target.closest('#header')) setMenuOpen(false);
     });
 
     attachEvent('[data-aw-toggle-color-scheme]', 'click', function () {
@@ -99,8 +107,8 @@ import { UI } from 'astrowind:config';
 
       Observer.removeAnimationDelay();
 
-      document.documentElement.classList.toggle('dark');
-      localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+      window.__docksideThemeOverride = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      initTheme();
     });
 
     attachEvent('[data-aw-social-share]', 'click', function (_, elem) {
@@ -136,16 +144,8 @@ import { UI } from 'astrowind:config';
       newlink.click();
     });
 
-    const screenSize = window.matchMedia('(max-width: 767px)');
-    screenSize.addEventListener('change', function () {
-      document.querySelector('[data-aw-toggle-menu]')?.classList.remove('expanded');
-      document.body.classList.remove('overflow-hidden');
-      document.getElementById('header')?.classList.remove('h-screen');
-      document.getElementById('header')?.classList.remove('expanded');
-      document.getElementById('header')?.classList.remove('bg-page');
-      document.querySelector('#header nav')?.classList.add('hidden');
-      document.querySelector('#header > div > div:last-child')?.classList.add('hidden');
-    });
+    const screenSize = window.matchMedia('(max-width: 1023px)');
+    screenSize.addEventListener('change', () => setMenuOpen(false), { signal: pageEvents.signal });
 
     function applyHeaderStylesOnScroll() {
       const header = document.querySelector('#header[data-aw-sticky-header]');
@@ -172,14 +172,9 @@ import { UI } from 'astrowind:config';
   };
   const onPageShow = function () {
     document.documentElement.classList.add('motion-safe:scroll-smooth');
-    const elem = document.querySelector('[data-aw-toggle-menu]');
-    if (elem) {
-      elem.classList.remove('expanded');
-    }
+    setMenuOpen(false);
     document.body.classList.remove('overflow-hidden');
-    document.getElementById('header')?.classList.remove('h-screen');
-    document.getElementById('header')?.classList.remove('expanded');
-    document.querySelector('#header nav')?.classList.add('hidden');
+    document.getElementById('header')?.classList.remove('h-screen', 'bg-page');
   };
 
   window.onload = onLoad;

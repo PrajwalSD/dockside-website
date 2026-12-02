@@ -1,0 +1,45 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<button type="button" class="video-expand" data-media-expand aria-label="Play video in fullscreen">
+  <span><Icon name="tabler:maximize" aria-hidden="true" />Full screen</span>
+</button>
+<style>
+  .video-expand {
+    display: none;
+  }
+  @media (max-width: 959px) {
+    .video-expand {
+      display: flex;
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      align-items: end;
+      justify-content: end;
+      padding: 0.6rem;
+      background: transparent;
+      border-radius: inherit;
+      cursor: pointer;
+    }
+    .video-expand > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.55rem;
+      color: white;
+      background: rgb(3 6 32 / 75%);
+      backdrop-filter: blur(10px);
+      font-size: 0.7rem;
+    }
+    .video-expand svg {
+      width: 14px;
+      height: 14px;
+    }
+    .video-expand:focus-visible {
+      outline: 2px solid var(--site-link);
+      outline-offset: 4px;
+    }
+  }
+</style>

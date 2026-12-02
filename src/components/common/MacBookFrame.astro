@@ -1,10 +1,11 @@
 ---
+import VideoExpandButton from './VideoExpandButton.astro';
 /** Modern MacBook Pro-style hardware, with a screen matched to the actual recording. */
 ---
 
 <div class="macbook-pro" role="group" aria-label="Dockside playing on a MacBook Pro-style display">
   <div class="display-shell">
-    <div class="display-screen"><slot /></div>
+    <div class="display-screen" data-media-frame><slot /><VideoExpandButton /></div>
     <span class="camera-notch" aria-hidden="true"><span></span></span>
   </div>
   <div class="laptop-base" aria-hidden="true">

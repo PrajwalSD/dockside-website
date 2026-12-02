@@ -1,0 +1,644 @@
+{
+  "desktop": [
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/",
+      "title": "Hachipoo Apps — Independent Mac apps by Prajwal",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/about",
+      "title": "About Hachipoo Apps — Hachipoo Apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/best-mac-file-shelf-dockside",
+      "title": "How to choose a Mac shelf app in 2026 - and why Dockside feels different — Hachipoo Apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/blog",
+      "title": "Blog — Hachipoo Apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/category/productivity",
+      "title": "Category 'Productivity' — Hachipoo Apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/category/userguides",
+      "title": "Category 'Userguides' — Hachipoo Apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/components/AppList",
+      "title": "Dockside integrations — Hachipoo Apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/components/AppList2",
+      "title": "Dockside integrations — Hachipoo Apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/contact",
+      "title": "Contact — Hachipoo Apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/dockside-and-full-screen-apps",
+      "title": "How does Dockside manage full screen apps? — Hachipoo Apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/dockside-app",
+      "title": "Dockside for Mac — native file shelf & Dock companion (drag, drop, done)",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/dockside-usage-tips",
+      "title": "Usage Tips for Dockside App — Hachipoo Apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/enabling-advanced-logging",
+      "title": "Enable Advanced Logging in Dockside — Hachipoo Apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/features",
+      "title": "Dockside features — full list (Mac file shelf & Dock companion)",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/integrations",
+      "title": "Dockside integrations — send files to your Mac shelf from other apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/press",
+      "title": "Press kit — Hachipoo Apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/privacy",
+      "title": "Privacy Policy — Hachipoo Apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/resellers",
+      "title": "Official reseller in Greater China — Dockside — Hachipoo Apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/roadmap",
+      "title": "Roadmap — Hachipoo Apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/tag/dock",
+      "title": "Posts by tag 'Dock' — Hachipoo Apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/tag/dockside",
+      "title": "Posts by tag 'dockside' — Hachipoo Apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/tag/file-shelf",
+      "title": "Posts by tag 'file shelf' — Hachipoo Apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/tag/knowledgebasearticles",
+      "title": "Posts by tag 'knowledgeBaseArticles' — Hachipoo Apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/tag/macos",
+      "title": "Posts by tag 'macOS' — Hachipoo Apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/tag/productivity",
+      "title": "Posts by tag 'productivity' — Hachipoo Apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/tag/shelf-app",
+      "title": "Posts by tag 'shelf app' — Hachipoo Apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/tag/tips",
+      "title": "Posts by tag 'tips' — Hachipoo Apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/terms",
+      "title": "Terms and Conditions — Hachipoo Apps",
+      "width": 1269
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/404.html",
+      "title": "Error 404 — Hachipoo Apps",
+      "width": 1269
+    }
+  ],
+  "mobile": [
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/",
+      "title": "Hachipoo Apps — Independent Mac apps by Prajwal",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/about",
+      "title": "About Hachipoo Apps — Hachipoo Apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/best-mac-file-shelf-dockside",
+      "title": "How to choose a Mac shelf app in 2026 - and why Dockside feels different — Hachipoo Apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/blog",
+      "title": "Blog — Hachipoo Apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/category/productivity",
+      "title": "Category 'Productivity' — Hachipoo Apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/category/userguides",
+      "title": "Category 'Userguides' — Hachipoo Apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/components/AppList",
+      "title": "Dockside integrations — Hachipoo Apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/components/AppList2",
+      "title": "Dockside integrations — Hachipoo Apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/contact",
+      "title": "Contact — Hachipoo Apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/dockside-and-full-screen-apps",
+      "title": "How does Dockside manage full screen apps? — Hachipoo Apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/dockside-app",
+      "title": "Dockside for Mac — native file shelf & Dock companion (drag, drop, done)",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/dockside-usage-tips",
+      "title": "Usage Tips for Dockside App — Hachipoo Apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/enabling-advanced-logging",
+      "title": "Enable Advanced Logging in Dockside — Hachipoo Apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/features",
+      "title": "Dockside features — full list (Mac file shelf & Dock companion)",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/integrations",
+      "title": "Dockside integrations — send files to your Mac shelf from other apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/press",
+      "title": "Press kit — Hachipoo Apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/privacy",
+      "title": "Privacy Policy — Hachipoo Apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/resellers",
+      "title": "Official reseller in Greater China — Dockside — Hachipoo Apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/roadmap",
+      "title": "Roadmap — Hachipoo Apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/tag/dock",
+      "title": "Posts by tag 'Dock' — Hachipoo Apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/tag/dockside",
+      "title": "Posts by tag 'Dockside' — Hachipoo Apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/tag/file-shelf",
+      "title": "Posts by tag 'File shelf' — Hachipoo Apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/tag/knowledgebasearticles",
+      "title": "Posts by tag 'Knowledge Base Articles' — Hachipoo Apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/tag/macos",
+      "title": "Posts by tag 'Mac OS' — Hachipoo Apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/tag/productivity",
+      "title": "Posts by tag 'Productivity' — Hachipoo Apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/tag/shelf-app",
+      "title": "Posts by tag 'Shelf app' — Hachipoo Apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/tag/tips",
+      "title": "Posts by tag 'Tips' — Hachipoo Apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/terms",
+      "title": "Terms and Conditions — Hachipoo Apps",
+      "width": 379
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "gradient": true,
+      "h1": 1,
+      "main": 1,
+      "overflow": 0,
+      "path": "/404.html",
+      "title": "Error 404 — Hachipoo Apps",
+      "width": 379
+    }
+  ],
+  "lightChecks": [
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "h1": 1,
+      "light": true,
+      "overflow": 0,
+      "path": "/"
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "h1": 1,
+      "light": true,
+      "overflow": 0,
+      "path": "/about"
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "h1": 1,
+      "light": true,
+      "overflow": 0,
+      "path": "/features"
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "h1": 1,
+      "light": true,
+      "overflow": 0,
+      "path": "/integrations"
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "h1": 1,
+      "light": true,
+      "overflow": 0,
+      "path": "/contact"
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "h1": 1,
+      "light": true,
+      "overflow": 0,
+      "path": "/privacy"
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "h1": 1,
+      "light": true,
+      "overflow": 0,
+      "path": "/terms"
+    },
+    {
+      "font": "\"Geist Variable\", sans-serif",
+      "h1": 1,
+      "light": true,
+      "overflow": 0,
+      "path": "/blog"
+    }
+  ]
+}

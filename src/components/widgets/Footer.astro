@@ -1,20 +1,16 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { SITE } from 'astrowind:config';
 import { getHomePermalink } from '~/utils/permalinks';
-
 interface Link {
   text?: string;
   href?: string;
   ariaLabel?: string;
   icon?: string;
 }
-
 interface Links {
   title?: string;
   links: Array<Link>;
 }
-
 export interface Props {
   links?: Array<Links>;
   secondaryLinks: Array<Link>;
@@ -23,117 +19,376 @@ export interface Props {
   footNote?: string;
   theme?: string;
 }
-
 const { socialLinks = [], secondaryLinks = [], connectLinks = [], footNote = '', theme = 'light' } = Astro.props;
+const isStudioHome = Astro.url.pathname === '/';
+const productNames = new Set(['All Features', 'Integrations', 'Changelog', 'Roadmap', 'Resellers']);
+const legalNames = new Set(['Terms', 'Privacy', 'Refund policy']);
+const productLinks = secondaryLinks.filter(({ text }) => productNames.has(text || ''));
+const studioLinks = secondaryLinks.filter(({ text }) => !productNames.has(text || '') && !legalNames.has(text || ''));
+const legalLinks = secondaryLinks.filter(({ text }) => legalNames.has(text || ''));
 ---
 
-<footer class:list={[{ dark: theme === 'dark' }, 'relative border-t border-gray-200 dark:border-slate-700/80 not-prose bg-slate-50/50 dark:bg-slate-900/50']}>
-  <div class="dark:bg-dark absolute inset-0 pointer-events-none -z-[1]" aria-hidden="true"></div>
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-14">
-    <div
-      class="grid grid-cols-1 gap-8 overflow-x-hidden md:gap-10 lg:gap-12 md:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)] lg:grid-cols-[minmax(0,2fr)_minmax(0,0.85fr)]"
-    >
-      <!-- Brand + links: two columns on md+ (brand | link grid); stacked on small screens -->
-      <div class="min-w-0 grid grid-cols-1 gap-8 text-center md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:items-start md:gap-10 md:text-left lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] lg:gap-12">
-        <div class="mx-auto flex max-w-md flex-col items-center gap-4 md:mx-0 md:max-w-none md:items-start">
-          <a
-            href={getHomePermalink()}
-            class="inline-block transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
-            aria-label="Hachipoo Apps — home"
-          >
+<svg width="0" height="0" aria-hidden="true" class="badge-filter-definition">
+  <defs
+    ><filter id="footer-badge-ink" color-interpolation-filters="sRGB"
+      ><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.2126 -0.7152 -0.0722 1 0"
+      ></feColorMatrix></filter
+    ></defs
+  >
+</svg>
+<footer data-site-footer class:list={['site-footer', { dark: theme === 'dark' }]}>
+  <img
+    class="footer-emblem"
+    src="/logo.png"
+    alt=""
+    width="3841"
+    height="2817"
+    loading="lazy"
+    decoding="async"
+    aria-hidden="true"
+  />
+  <div class="footer-inner">
+    <div class="footer-main">
+      <div class="footer-brand">
+        {
+          isStudioHome ? (
+            <>
+              <a class="footer-home" href={getHomePermalink()} aria-label="Hachipoo Apps — home">
+                <>
+                  <img src="/logo.png" alt="" width="64" height="47" loading="lazy" decoding="async" />
+                  <span>Hachipoo Apps</span>
+                </>
+              </a>
+              <p>
+                Thoughtful Mac apps,
+                <br />
+                made with care.
+              </p>
+              <a class="footer-maker" href="/about">
+                Made by Prajwal.
+                <Icon name="tabler:arrow-up-right" aria-hidden="true" />
+              </a>
+            </>
+          ) : (
+            <>
+              <a class="footer-home" href="/dockside-app" aria-label="Dockside for Mac — app home">
+                <>
+                  <img src="/appIcon1024px.png" alt="" width="48" height="48" loading="lazy" decoding="async" />
+                  <span>Dockside</span>
+                </>
+              </a>
+              <p class="footer-tagline">By your Dock. By your side.</p>
+              <a class="footer-maker" href={getHomePermalink()}>
+                <img src="/logo.png" alt="" width="24" height="18" loading="lazy" />
+                Hachipoo Apps
+                <Icon name="tabler:arrow-up-right" aria-hidden="true" />
+              </a>
+            </>
+          )
+        }
+        <div class="footer-badges" aria-label="Featured app directories">
+          <a href="https://www.trymacapps.com" target="_blank" rel="noopener noreferrer">
             <img
-              src="/logo.png"
-              alt=""
+              src="https://www.trymacapps.com/badge.png"
+              alt="Featured on TryMacApps"
               width="200"
-              height="80"
+              height="67"
               loading="lazy"
               decoding="async"
-              class="h-16 w-auto object-contain object-left sm:h-[4.5rem] md:h-20"
-              aria-hidden="true"
             />
           </a>
-          <div class="text-center md:text-left">
-            <a
-              class="inline-block font-bold text-xl md:text-2xl text-gray-900 dark:text-white hover:text-primary dark:hover:text-primary transition-colors"
-              href={getHomePermalink()}>{SITE?.name}</a>
-            <p class="mt-2 text-sm text-muted dark:text-slate-400 md:mt-3">
-              Indie Mac apps that simplify your workflow.
-            </p>
-          </div>
-        </div>
-        <div class="mx-auto w-full max-w-sm text-center sm:max-w-md md:mx-0 md:max-w-none md:text-left">
-          <h3
-            id="footer-links-heading"
-            class="mb-3 text-base font-semibold text-gray-900 dark:text-white md:mb-4"
-          >
-            Links
-          </h3>
-          <nav
-            class="grid w-full grid-cols-2 gap-x-5 gap-y-2 text-sm justify-items-center sm:gap-x-8 md:justify-items-start"
-            aria-labelledby="footer-links-heading"
-          >
-            {
-              secondaryLinks.map(({ text, href }) => (
-                <a
-                  class="inline-flex min-h-9 items-center text-muted hover:text-gray-900 dark:text-gray-300 dark:hover:text-white hover:underline transition-colors"
-                  href={href}
-                  set:html={text}
-                />
-              ))
-            }
-          </nav>
+          <a href="https://findly.tools/dockside?utm_source=dockside" target="_blank" rel="noopener noreferrer">
+            <img
+              src="https://findly.tools/badges/findly-tools-badge-light.svg"
+              alt="Featured on Findly.tools"
+              width="175"
+              height="55"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
         </div>
       </div>
-
-      <!-- Connect & Follow: single column on small phones; two columns from md up -->
-      {(connectLinks?.length > 0 || socialLinks?.length > 0) && (
-        <div class="flex w-full min-w-0 max-w-full flex-col gap-8 text-center md:text-left lg:max-w-xs lg:justify-self-end xl:max-w-sm">
-          {connectLinks?.length > 0 && (
-            <div>
-              <h3 class="font-semibold text-gray-900 dark:text-white mb-3 md:mb-4 text-base">Connect & Support</h3>
-              <ul class="space-y-2 md:space-y-3">
-                {connectLinks.map(({ text, href, icon, ariaLabel }) => (
-                  <li class="flex min-h-10 items-center justify-center md:min-h-8 md:justify-start">
-                    <a
-                      class="inline-flex max-w-full items-center gap-2 text-sm text-muted hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors"
-                      href={href}
-                      aria-label={ariaLabel}
-                    >
-                      {icon && <Icon name={icon} class="h-5 w-5 shrink-0 text-primary" />}
-                      <span class="min-w-0 break-words [overflow-wrap:anywhere]">{text}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {socialLinks?.length > 0 && (
-            <div>
-              <h3 class="font-semibold text-gray-900 dark:text-white mb-3 md:mb-4 text-base">Follow</h3>
-              <ul class="space-y-2 md:space-y-3">
-                {socialLinks.map(({ ariaLabel, href, icon, text }) => (
-                  <li class="flex min-h-10 items-center justify-center md:min-h-8 md:justify-start">
-                    <a
-                      class="inline-flex min-h-10 max-w-full items-center gap-2 text-sm text-muted hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors md:min-h-0"
-                      aria-label={ariaLabel}
-                      href={href}
-                    >
-                      <Icon name={icon} class="h-5 w-5 shrink-0" />
-                      {text || ariaLabel}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+      <nav aria-labelledby="footer-product-heading">
+        <h3 id="footer-product-heading">Dockside</h3><ul>
+          {
+            productLinks.map(({ text, href }) => (
+              <li>
+                <a href={href}>{text}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-studio-heading">
+        <h3 id="footer-studio-heading">Studio</h3><ul>
+          {
+            studioLinks.map(({ text, href }) => (
+              <li>
+                <a href={href}>{text}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div class="footer-community">
+        <h3>Stay in touch</h3>
+        <ul class="footer-connect-links">
+          {
+            connectLinks.map(({ text, href, icon, ariaLabel }) => (
+              <li>
+                <a href={href} aria-label={ariaLabel}>
+                  {icon && <Icon name={icon} aria-hidden="true" />}
+                  <span>{text}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="footer-social-links">
+          {
+            socialLinks.map(({ text, href, icon, ariaLabel }) => (
+              <a href={href} aria-label={ariaLabel}>
+                {icon && <Icon name={icon} aria-hidden="true" />}
+                {text || ariaLabel}
+              </a>
+            ))
+          }
         </div>
-      )}
+      </div>
     </div>
-
-    <div class="mt-8 md:mt-12 pt-6 md:pt-8 border-t border-gray-200/80 dark:border-slate-700/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-center sm:text-left">
-      <div class="text-sm text-muted dark:text-slate-400 flex items-center justify-center sm:justify-start">
-        <Fragment set:html={footNote} />
-      </div>
+    <div class="footer-bottom">
+      <p><Fragment set:html={footNote} /></p>
+      <nav aria-label="Legal links">{legalLinks.map(({ text, href }) => <a href={href}>{text}</a>)}</nav>
     </div>
   </div>
 </footer>
+<style>
+  .site-footer {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--site-line);
+    background: linear-gradient(150deg, rgb(109 40 217 / 3%), rgb(1 97 239 / 3%));
+  }
+  .footer-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding: 3rem 1.5rem 5.5rem;
+  }
+  .footer-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 2.5rem;
+  }
+  .footer-home {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    width: fit-content;
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .footer-home img {
+    width: 45px;
+    height: auto;
+    flex-shrink: 0;
+  }
+  .footer-brand p {
+    margin-top: 1rem;
+    color: var(--aw-color-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  .footer-brand .footer-tagline {
+    margin-top: 0.45rem;
+    line-height: 1.5;
+  }
+  .footer-maker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.9rem;
+    color: var(--site-link);
+    font-size: 0.85rem;
+  }
+  .footer-maker img {
+    width: 24px;
+    height: auto;
+  }
+  .footer-maker svg {
+    width: 14px;
+    height: 14px;
+  }
+  h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.9rem;
+    letter-spacing: -0.015em;
+  }
+  nav ul {
+    display: grid;
+    gap: 0.15rem;
+  }
+  nav li a,
+  .footer-connect-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    color: var(--aw-color-text-muted);
+    font-size: 0.875rem;
+  }
+  a:hover {
+    color: var(--site-link);
+  }
+  a:focus-visible {
+    outline: 2px solid var(--site-link);
+    outline-offset: 4px;
+    border-radius: 3px;
+  }
+  .footer-connect-links {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .footer-connect-links a {
+    gap: 0.6rem;
+    max-width: 100%;
+  }
+  .footer-connect-links svg {
+    width: 19px;
+    height: 19px;
+    color: var(--site-link);
+    flex-shrink: 0;
+  }
+  .footer-connect-links span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .footer-social-links {
+    display: flex;
+    gap: 1.1rem;
+    margin-top: 1rem;
+  }
+  .footer-social-links a {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    min-height: 36px;
+    font-size: 0.85rem;
+    color: var(--aw-color-text-muted);
+  }
+  .footer-social-links svg {
+    width: 17px;
+    height: 17px;
+  }
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--site-line);
+  }
+  .footer-badges {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .footer-badges a {
+    display: inline-flex;
+    width: 145px;
+    max-width: 100%;
+    transition: transform 180ms ease-out;
+  }
+  .footer-badges a:hover {
+    transform: translateY(-2px);
+  }
+  .badge-filter-definition {
+    position: absolute;
+    pointer-events: none;
+  }
+  .footer-badges img {
+    display: block;
+    width: 100%;
+    filter: url(#footer-badge-ink);
+    max-width: 100%;
+    height: auto;
+  }
+  :global(.dark) .footer-badges img {
+    filter: url(#footer-badge-ink) invert(1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .footer-badges a {
+      transition: none;
+      transform: none;
+    }
+  }
+  .footer-bottom p,
+  .footer-bottom a {
+    font-size: 0.75rem;
+    color: var(--aw-color-text-muted);
+  }
+  .footer-bottom nav {
+    display: flex;
+    gap: 1.25rem;
+    flex-shrink: 0;
+  }
+  .footer-emblem {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+    width: clamp(18rem, 32vw, 29rem);
+    height: auto;
+    right: max(2rem, calc((100vw - 72rem) / 2));
+    bottom: -9rem;
+    opacity: 0.12;
+  }
+  :global(.dark) .footer-emblem {
+    opacity: 0.18;
+  }
+  @media (max-width: 1000px) {
+    .footer-main {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+    }
+    .footer-brand {
+      grid-column: 1/-1;
+    }
+  }
+  @media (max-width: 600px) {
+    .footer-inner {
+      padding: 2rem 1.25rem 6rem;
+    }
+    .footer-main {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem;
+    }
+    .footer-brand,
+    .footer-community {
+      grid-column: 1/-1;
+    }
+    nav li a,
+    .footer-connect-links a {
+      min-height: 40px;
+    }
+    .footer-bottom {
+      flex-direction: column;
+      align-items: start;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .footer-emblem {
+      width: 19rem;
+      right: -2rem;
+      bottom: -6.5rem;
+    }
+  }
+</style>

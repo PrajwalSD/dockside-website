@@ -1,0 +1,167 @@
+---
+import { Icon } from 'astro-icon/components';
+interface Props {
+  contrast?: boolean;
+  standalone?: boolean;
+}
+const { contrast = false, standalone = false } = Astro.props;
+---
+
+<div class:list={{ 'community-section': standalone }}>
+  <section class:list={['community-card', { 'community-card-contrast': contrast }]} aria-labelledby="community-heading">
+    <div>
+      <h2 id="community-heading">Join the community</h2><p>
+        Share your setup, ask questions, and help shape what comes next.
+      </p>
+    </div>
+    <div class="community-actions">
+      <a class="community-discord" href="https://discord.gg/vpqMjQns46" target="_blank" rel="noopener noreferrer"
+        ><Icon name="tabler:brand-discord" aria-hidden="true" />Discord<Icon
+          name="tabler:arrow-up-right"
+          class="community-arrow"
+          aria-hidden="true"
+        /></a
+      >
+      <a class="community-reddit" href="https://www.reddit.com/r/DocksideApp/" target="_blank" rel="noopener noreferrer"
+        ><Icon name="tabler:brand-reddit" aria-hidden="true" />Reddit<Icon
+          name="tabler:arrow-up-right"
+          class="community-arrow"
+          aria-hidden="true"
+        /></a
+      >
+    </div>
+  </section>
+</div>
+<style>
+  .community-section {
+    max-width: 76rem;
+    margin-inline: auto;
+    padding: 1rem 1.5rem 2rem;
+  }
+  .community-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.5rem 1.75rem;
+    border: 1px solid var(--site-line);
+    border-radius: 1rem;
+    background: linear-gradient(120deg, rgb(109 40 217 / 6%), rgb(1 97 239 / 5%));
+  }
+  h2 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+  p {
+    margin-top: 0.4rem;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--aw-color-text-muted);
+  }
+  .community-actions {
+    display: flex;
+    gap: 0.65rem;
+    flex-shrink: 0;
+  }
+  .community-actions a {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.7rem 1rem;
+    border-radius: 0.75rem;
+    font-weight: 550;
+    font-size: 0.95rem;
+    transition: transform 180ms ease-out;
+  }
+  .community-actions a:hover {
+    transform: translateY(-2px);
+  }
+  .community-actions a:focus-visible {
+    outline: 2px solid var(--site-link);
+    outline-offset: 4px;
+  }
+  .community-actions svg {
+    width: 24px;
+    height: 24px;
+  }
+  .community-actions .community-arrow {
+    width: 15px;
+    height: 15px;
+  }
+  .community-discord {
+    background: #5865f2;
+    color: white;
+  }
+  .community-reddit {
+    border: 1px solid var(--site-line);
+    background: var(--site-surface);
+  }
+  .community-reddit > svg:first-child {
+    color: #e84419;
+  }
+  .community-card-contrast {
+    --aw-color-text-heading: #f1f5ff;
+    --aw-color-text-default: #f1f5ff;
+    --aw-color-text-muted: #c2cbe0;
+    --site-link: #91baff;
+    --site-line: rgb(226 232 240 / 22%);
+    --site-surface: rgb(226 232 240 / 7%);
+    background: linear-gradient(130deg, #121a37, #211338);
+    color: #f1f5ff;
+    border: 0;
+  }
+  :global(.dark) .community-card-contrast {
+    --aw-color-text-heading: #141b30;
+    --aw-color-text-default: #141b30;
+    --aw-color-text-muted: #536077;
+    --site-link: #005bd8;
+    --site-line: rgb(20 27 48 / 16%);
+    --site-surface: rgb(20 27 48 / 4%);
+    background: #f0f3ff;
+    color: #141b30;
+  }
+  @media (max-width: 800px) {
+    .community-card {
+      flex-direction: column;
+      align-items: start;
+      padding: 1.5rem;
+    }
+    .community-actions {
+      width: 100%;
+    }
+    .community-actions a {
+      flex: 1;
+      justify-content: center;
+    }
+  }
+  @media (max-width: 600px) {
+    .community-section {
+      padding-inline: 1.25rem;
+    }
+  }
+  @media (max-width: 400px) {
+    .community-actions {
+      gap: 0.5rem;
+    }
+    .community-actions a {
+      min-width: 0;
+      padding: 0.65rem 0.5rem;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+    }
+    .community-actions svg {
+      width: 20px;
+      height: 20px;
+    }
+    .community-actions .community-arrow {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .community-actions a {
+      transition: none;
+    }
+  }
+</style>

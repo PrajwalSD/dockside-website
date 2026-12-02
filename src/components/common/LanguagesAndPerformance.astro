@@ -1,0 +1,235 @@
+---
+import { Icon } from 'astro-icon/components';
+interface Props {
+  section?: 'performance' | 'languages' | 'all';
+}
+const { section = 'all' } = Astro.props;
+// Matches the app's knownRegions and active .lproj resources, excluding archived locales.
+const languages = [
+  { code: 'en', name: 'English', greeting: 'Hello, Dockside.', flag: '🌐' },
+  { code: 'de', name: 'German', greeting: 'Hallo, Dockside.', flag: '🇩🇪' },
+  { code: 'es', name: 'Spanish', greeting: 'Hola, Dockside.', flag: '🇪🇸' },
+  { code: 'fr', name: 'French', greeting: 'Bonjour, Dockside.', flag: '🇫🇷' },
+  { code: 'ja', name: 'Japanese', greeting: 'こんにちは、Dockside。', flag: '🇯🇵' },
+  { code: 'ko', name: 'Korean', greeting: '안녕하세요, Dockside.', flag: '🇰🇷' },
+  { code: 'pl', name: 'Polish', greeting: 'Cześć, Dockside.', flag: '🇵🇱' },
+  { code: 'it', name: 'Italian', greeting: 'Ciao, Dockside.', flag: '🇮🇹' },
+  { code: 'zh-Hans', name: 'Chinese', greeting: '你好，Dockside。', flag: '🇨🇳' },
+];
+const metrics = [
+  { icon: 'tabler:package', value: '31 MB', label: 'App size' },
+  { icon: 'tabler:cpu', value: '< 70 MB', label: 'Memory at idle' },
+  { icon: 'tabler:activity', value: '≈ 0%', label: 'CPU while idle' },
+];
+---
+
+{
+  section !== 'languages' && (
+    <section class="native-performance marketing-section" aria-labelledby="performance-heading">
+      <>
+        <p class="native-eyebrow">Native macOS app</p>
+        <h2 id="performance-heading">
+          A small app.
+          <br />A quiet presence.
+        </h2>
+      </>
+      <p class="performance-intro">
+        A native macOS app. Blazing fast and responsive, with a light footprint that leaves room for your work.
+      </p>
+      <div class="performance-metrics">
+        {metrics.map(({ icon, value, label }) => (
+          <div>
+            <>
+              <Icon name={icon} />
+              <strong>{value}</strong>
+              <span>{label}</span>
+            </>
+          </div>
+        ))}
+      </div>
+      <p class="performance-note">Memory and CPU figures refer to an idle shelf.</p>
+    </section>
+  )
+}
+{
+  section !== 'performance' && (
+    <section id="languages" class="language-section marketing-section" aria-labelledby="languages-heading">
+      <div class="language-heading">
+        <>
+          <h2 id="languages-heading">Dockside speaks your language</h2>
+          <p>
+            Supporting Chinese, Spanish, German, Korean, Japanese, and French.
+            <br />
+            English, Italian and Polish, too. Nine languages, one familiar shelf.
+          </p>
+        </>
+      </div>
+      <div class="language-window" role="region" aria-label="Dockside’s nine supported languages" tabindex="0">
+        <div class="language-track">
+          {[0, 1, 2].map((copy) => (
+            <ul class="language-group" aria-hidden={copy ? 'true' : undefined}>
+              {languages.map(({ code, name, greeting, flag }) => (
+                <li>
+                  <span class="language-flag" aria-hidden="true">
+                    {flag}
+                  </span>
+                  <span lang={code}>{greeting}</span>
+                  <small>{name}</small>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .native-performance,
+  .language-section {
+    max-width: 76rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .native-eyebrow {
+    color: var(--aw-color-primary);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 1.25rem;
+  }
+  .performance-intro {
+    max-width: 65rem;
+    margin: 1.5rem auto 0;
+    color: var(--aw-color-text-muted);
+    font-size: 1.1rem;
+  }
+  .performance-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    max-width: 54rem;
+    margin: 3rem auto 0;
+  }
+  .performance-metrics > div {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem 1rem;
+  }
+  .performance-metrics > div + div {
+    border-left: 1px solid var(--site-line);
+  }
+  .performance-metrics svg {
+    width: 26px;
+    height: 26px;
+    color: var(--aw-color-primary);
+    stroke-width: 1.5;
+  }
+  .performance-metrics strong {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+  }
+  .performance-metrics span {
+    color: var(--aw-color-text-muted);
+    font-size: 0.9rem;
+  }
+  .performance-note {
+    margin-top: 1.5rem;
+    color: var(--aw-color-text-muted);
+    font-size: 0.75rem;
+  }
+  .language-heading {
+    max-width: 48rem;
+    margin-inline: auto;
+  }
+  .language-heading p {
+    color: var(--aw-color-text-muted);
+    margin-top: 1.5rem;
+    line-height: 1.8;
+  }
+  .language-window {
+    overflow: hidden;
+    margin-top: 3rem;
+    padding-block: 0.5rem 1rem;
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  }
+  .language-track {
+    display: flex;
+    width: max-content;
+    animation: language-loop 65s linear infinite;
+  }
+  .language-group {
+    display: flex;
+    gap: 1rem;
+    padding-right: 1rem;
+    flex-shrink: 0;
+    list-style: none;
+  }
+  .language-group li {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--site-line);
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 65%);
+    white-space: nowrap;
+  }
+  :global(.dark) .language-group li {
+    background: rgb(18 24 47 / 65%);
+  }
+  .language-flag {
+    font-size: 1.3rem;
+  }
+  .language-group small {
+    color: var(--aw-color-text-muted);
+    font-size: 0.75rem;
+    padding-left: 0.25rem;
+  }
+  .language-window:hover .language-track,
+  .language-window:focus-within .language-track {
+    animation-play-state: paused;
+  }
+  .language-window:focus-visible {
+    outline: 2px solid var(--aw-color-primary);
+    outline-offset: 3px;
+  }
+  @keyframes language-loop {
+    to {
+      transform: translateX(calc(-100% / 3));
+    }
+  }
+  @media (max-width: 600px) {
+    .performance-metrics {
+      gap: 0;
+    }
+    .performance-metrics > div {
+      padding-inline: 0.4rem;
+    }
+    .performance-metrics strong {
+      font-size: 1.55rem;
+    }
+    .performance-metrics span {
+      font-size: 0.75rem;
+    }
+    .language-group li {
+      padding: 0.8rem 1rem;
+      font-size: 0.9rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .language-track {
+      animation: none;
+    }
+    .language-window {
+      overflow-x: auto;
+      mask-image: none;
+    }
+    .language-group[aria-hidden='true'] {
+      display: none;
+    }
+  }
+</style>

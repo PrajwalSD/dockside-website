@@ -1,0 +1,57 @@
+---
+import FeatureRecording from './FeatureRecording.astro';
+---
+
+<div class="performance-demo" aria-label="Dockside responsiveness in action">
+  <div class="performance-demo-surface">
+    <FeatureRecording
+      src="/recordings/dockside-fast-workflow.mp4"
+      poster="/recordings/dockside-fast-workflow-poster.jpg"
+      label="Dockside moving files and opening a preview at original speed"
+      width={2388}
+      height={1200}
+    />
+  </div>
+</div>
+<style>
+  .performance-demo {
+    max-width: 48rem;
+    margin: 0 auto 2rem;
+    padding: 0 1.5rem;
+  }
+  .performance-demo-surface {
+    border: 0;
+    padding: 0;
+    background: #1b271a;
+    overflow: hidden;
+    border-radius: 1rem;
+    box-shadow:
+      0 32px 60px -12px rgb(15 23 42 / 45%),
+      0 12px 24px -8px rgb(15 23 42 / 26%);
+  }
+  .performance-demo-surface :global(feature-recording) {
+    border-radius: inherit;
+    overflow: hidden;
+    box-shadow: none;
+    border: 0;
+  }
+  .performance-demo-surface :global(video) {
+    /* Fill the clipped surface so no page-coloured rim can show inside the shadow. */
+    border: 0;
+    clip-path: none;
+    transform: scale(1.006);
+  }
+  :global(.dark) .performance-demo-surface {
+    box-shadow:
+      0 32px 64px -10px rgb(0 0 0 / 72%),
+      0 12px 28px -8px rgb(0 0 0 / 45%);
+  }
+  @media (max-width: 600px) {
+    .performance-demo {
+      padding-inline: 1.25rem;
+    }
+    .performance-demo-surface {
+      border-radius: 0.7rem;
+    }
+  }
+</style>

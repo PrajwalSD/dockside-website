@@ -1,4 +1,5 @@
 ---
+import VideoExpandButton from './VideoExpandButton.astro';
 /** Real app footage: a still poster until visible, then a muted loop without player chrome. */
 interface Props {
   src: string;
@@ -12,7 +13,13 @@ const { src, poster, label, width, height, class: className = '' } = Astro.props
 ---
 
 <feature-recording class={`block ${className}`} data-label={label}>
-  <button type="button" class="recording-surface" aria-label={`Play recording: ${label}`} aria-pressed="false">
+  <button
+    type="button"
+    class="recording-surface"
+    data-media-expand
+    aria-label={`Play recording: ${label}`}
+    aria-pressed="false"
+  >
     <video
       class="block h-auto w-full"
       width={width}
@@ -30,10 +37,14 @@ const { src, poster, label, width, height, class: className = '' } = Astro.props
       <source src={src} type="video/mp4" />
     </video>
   </button>
+  <VideoExpandButton />
   <noscript><a href={src}>Watch the {label} recording</a>.</noscript>
 </feature-recording>
 
 <style>
+  feature-recording {
+    position: relative;
+  }
   .recording-surface {
     display: block;
     width: 100%;
