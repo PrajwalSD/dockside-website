@@ -1,0 +1,296 @@
+---
+import { Icon } from 'astro-icon/components';
+interface Point {
+  title: string;
+  description: string;
+  icon: string;
+}
+interface Props {
+  id?: string;
+  title: string;
+  intro?: string;
+  items?: Point[];
+  reversed?: boolean;
+  class?: string;
+}
+const { id, title, intro, items = [], reversed = false, class: className = '' } = Astro.props;
+const media = await Astro.slots.render('default');
+const shelvesOnly = media.includes('shelf-capture') && !/<(?:img|video|feature-recording)\b/.test(media);
+const backdrop =
+  media.match(/(?:src|href|poster)="([^"]+\.(?:webp|png|jpg|gif))"/i)?.[1] ?? '/wallpapers/macos-27-light.png';
+---
+
+<section
+  style={{ '--panel-image': `url("${backdrop}")` }}
+  id={id}
+  class:list={[
+    'split-feature',
+    className,
+    { 'split-feature--reversed': reversed, 'split-feature--shelves': shelvesOnly },
+  ]}
+>
+  <div class="split-feature-copy">
+    <h2>{title}</h2>
+    {intro && <p class="split-feature-intro" set:html={intro} />}
+    <ul class="split-feature-points">
+      {
+        items.map(({ title, description, icon }) => (
+          <li>
+            <Icon name={icon} class="split-point-icon" aria-hidden="true" />
+            <div>
+              <>
+                <h3>{title}</h3>
+                <p set:html={description} />
+              </>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <slot name="after" />
+  </div>
+  <shelf-fan class="split-feature-media" data-enabled={shelvesOnly}><Fragment set:html={media} /></shelf-fan>
+</section>
+<script>
+  class ShelfFan extends HTMLElement {
+    private observer?: IntersectionObserver;
+    connectedCallback() {
+      if (this.dataset.enabled !== 'true' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const shelves = [...this.querySelectorAll<SVGElement>('.shelf-capture')];
+      if (shelves.length < 2) return;
+      const middle = shelves[Math.floor(shelves.length / 2)].getBoundingClientRect().top;
+      shelves.forEach((shelf) =>
+        shelf.style.setProperty('--shelf-fan-offset', `${middle - shelf.getBoundingClientRect().top}px`)
+      );
+      this.dataset.fanReady = 'true';
+      this.observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          this.dataset.fanOpen = 'true';
+          this.observer?.disconnect();
+        },
+        { threshold: 0.3 }
+      );
+      this.observer.observe(this);
+    }
+    disconnectedCallback() {
+      this.observer?.disconnect();
+    }
+  }
+  if (!customElements.get('shelf-fan')) customElements.define('shelf-fan', ShelfFan);
+</script>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    shelf-fan[data-fan-ready='true'] :global(.shelf-capture) {
+      position: relative;
+      transform: translateY(var(--shelf-fan-offset)) scale(0.97);
+      transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    shelf-fan[data-fan-ready='true'] :global(.shelf-capture:first-child) {
+      z-index: 3;
+    }
+    shelf-fan[data-fan-ready='true'] :global(.shelf-capture:nth-child(2)) {
+      z-index: 2;
+      transition-delay: 60ms;
+    }
+    shelf-fan[data-fan-ready='true'] :global(.shelf-capture:nth-child(3)) {
+      z-index: 1;
+      transition-delay: 120ms;
+    }
+    shelf-fan[data-fan-open='true'] :global(.shelf-capture) {
+      transform: none;
+    }
+  }
+  .split-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    max-width: 76rem;
+    margin: 0 auto;
+    border: 1px solid var(--site-line);
+    border-radius: 1.75rem;
+    overflow: clip;
+    background: rgb(255 255 255 / 65%);
+    scroll-margin-top: 0;
+    box-shadow: 0 20px 48px -38px rgb(15 23 42 / 25%);
+  }
+  :global(.dark) .split-feature {
+    background: rgb(15 20 43 / 56%);
+  }
+  .split-feature-copy {
+    min-width: 0;
+    padding: clamp(2rem, 3.5vw, 3.25rem);
+    align-self: center;
+  }
+  .split-feature h2 {
+    font-size: clamp(2rem, 3.3vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+  }
+  .split-feature-intro {
+    color: var(--aw-color-text-muted);
+    margin-top: 1.25rem;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+  .split-feature-points {
+    display: grid;
+    gap: 1.6rem;
+    margin-top: 2rem;
+    list-style: none;
+  }
+  .split-feature-points:empty {
+    display: none;
+  }
+  .split-feature-points li {
+    display: flex;
+    gap: 0.85rem;
+    align-items: start;
+  }
+  .split-point-icon {
+    width: 28px;
+    height: 28px;
+    padding: 5px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #16a34a;
+    color: white;
+    margin-top: 0.1rem;
+  }
+  .split-feature h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.025em;
+  }
+  .split-feature-points p {
+    color: var(--aw-color-text-muted);
+    font-size: 1rem;
+    line-height: 1.65;
+    margin-top: 0.35rem;
+  }
+  .split-feature-points :global(a),
+  .split-feature-copy :global(.panel-link) {
+    color: var(--site-link);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .split-feature-copy :global(.panel-link) {
+    display: inline-block;
+    margin-top: 1.75rem;
+  }
+  .split-feature-media {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 3vw, 3rem);
+    background: linear-gradient(145deg, rgb(109 40 217 / 5%), rgb(1 97 239 / 4%));
+  }
+  :global(.dark) .split-feature-media {
+    background: linear-gradient(145deg, rgb(109 40 217 / 12%), rgb(1 97 239 / 7%));
+  }
+  .split-feature-media :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.65rem;
+    box-shadow: 0 22px 34px -18px rgb(15 23 42 / 35%);
+  }
+  .split-feature-media :global(.panel-capture) {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 0.75rem;
+  }
+  .split-feature-media :global(.panel-capture img) {
+    height: auto;
+    object-fit: contain;
+  }
+  .split-feature-media :global(.panel-shelves) {
+    display: grid;
+    gap: 1.5rem;
+    width: min(100%, var(--capture-width, 475px));
+  }
+  .split-feature-media :global(feature-recording) {
+    width: 100%;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 22px 34px -18px rgb(15 23 42 / 35%);
+  }
+  .split-feature--reversed {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  }
+  .split-feature--reversed .split-feature-copy {
+    order: 2;
+  }
+  .split-feature--reversed .split-feature-media {
+    order: 1;
+  }
+  @media (max-width: 800px) {
+    .split-feature,
+    .split-feature--reversed {
+      grid-template-columns: 1fr;
+      border-radius: 1.25rem;
+    }
+    .split-feature--reversed .split-feature-copy,
+    .split-feature--reversed .split-feature-media {
+      order: unset;
+    }
+    .split-feature-copy {
+      padding: 1.75rem;
+    }
+    .split-feature-media {
+      padding: 1.5rem;
+    }
+    .split-feature-points {
+      gap: 1.35rem;
+      margin-top: 1.5rem;
+    }
+  }
+</style>
+
+<style>
+  .split-feature {
+    position: relative;
+    isolation: isolate;
+  }
+  .split-feature::before {
+    content: '';
+    position: absolute;
+    inset: -4rem;
+    z-index: -1;
+    background: var(--panel-image) center / cover;
+    filter: blur(48px);
+    opacity: 0.16;
+    mask-image: radial-gradient(ellipse 85% 90% at 80% 50%, #000 10%, rgb(0 0 0 / 65%) 42%, transparent 80%);
+  }
+  .split-feature--reversed::before {
+    mask-image: radial-gradient(ellipse 85% 90% at 20% 50%, #000 10%, rgb(0 0 0 / 65%) 42%, transparent 80%);
+  }
+  .split-feature-media {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+  }
+  :global(.dark) .split-feature-media {
+    background: transparent;
+  }
+  :global(.dark) .split-feature::before {
+    opacity: 0.2;
+  }
+  .split-feature--shelves::before,
+  .split-feature--shelves .split-feature-media::before {
+    display: none;
+  }
+  .split-feature--shelves .split-feature-media,
+  :global(.dark) .split-feature--shelves .split-feature-media {
+    background: transparent;
+  }
+  @media (max-width: 800px) {
+    .split-feature::before,
+    .split-feature--reversed::before {
+      mask-image: radial-gradient(ellipse 90% 65% at 50% 82%, #000 10%, transparent 85%);
+    }
+  }
+</style>

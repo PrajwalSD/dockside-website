@@ -1,0 +1,230 @@
+---
+import { Icon } from 'astro-icon/components';
+const frames = [
+  {
+    image: '/cling-dockside.png',
+    alt: 'Dockside search ready to use Cling, showing search syntax and indexed locations',
+    caption: 'Cling is already installed. Dockside uses it. Nothing to connect.',
+    label: 'Search your Mac',
+    icon: 'tabler:search',
+  },
+  {
+    image: '/cling-dockside-2.png',
+    alt: 'Fuzzy Dockside search results powered by Cling, with a preview and Open, Finder, Copy, Share and Email actions',
+    caption: 'Partial names, a live preview, then open, Finder, copy, share, or email.',
+    label: 'Preview and act',
+    icon: 'tabler:eye',
+  },
+];
+---
+
+<search-image-demo data-sequence-label="search demo" data-sequence-delay="3500" aria-label="Cling search demo">
+  <div class="search-demo-frames" id="search-demo-frames">
+    {
+      frames.map(({ image, alt, caption }, index) => (
+        <figure
+          class="shelf-scene search-demo-frame"
+          data-active={index === 0 ? 'true' : 'false'}
+          aria-hidden={index !== 0}
+          inert={index !== 0}
+        >
+          <div class="search-demo-image">
+            <img
+              src={image}
+              alt={alt}
+              width="2190"
+              height={index === 0 ? '1696' : '1670'}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption>{caption}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+  <div class="search-demo-controls">
+    <div class="search-demo-choices" role="group" aria-label="Choose a search example">
+      {
+        frames.map(({ label }, index) => (
+          <button
+            type="button"
+            data-shelf-type={index}
+            aria-label={label}
+            aria-pressed={index === 0}
+            aria-controls="search-demo-frames"
+          >
+            <span aria-hidden="true" />
+          </button>
+        ))
+      }
+    </div>
+    <button
+      class="search-demo-pause"
+      type="button"
+      data-shelf-type-pause
+      aria-label="Pause search demo"
+      aria-pressed="false"
+      ><Icon name="tabler:player-pause" class="pause-symbol" /><Icon
+        name="tabler:player-play"
+        class="play-symbol"
+      /></button
+    >
+  </div>
+  <p class="sr-only" data-shelf-type-status aria-live="polite"></p>
+</search-image-demo>
+
+<style>
+  search-image-demo {
+    display: block;
+    min-width: 0;
+    max-width: 44rem;
+    margin: 1.75rem auto 0;
+  }
+  .search-demo-frames {
+    display: grid;
+  }
+  .search-demo-frame {
+    min-width: 0;
+    margin: 0;
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    filter: blur(5px);
+    transform: scale(1.008);
+    transition:
+      opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 320ms,
+      transform 320ms,
+      visibility 320ms;
+  }
+  .search-demo-frame[data-active='true'] {
+    opacity: 1;
+    visibility: visible;
+    filter: none;
+    transform: none;
+  }
+  .search-demo-image {
+    aspect-ratio: 2190 / 1696;
+    display: grid;
+    align-items: center;
+  }
+  .search-demo-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 2.3% / 3%;
+  }
+  figcaption {
+    text-align: center;
+    color: var(--aw-color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    margin-top: 1rem;
+  }
+  .search-demo-controls,
+  .search-demo-choices {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+  .search-demo-controls {
+    margin-top: 1.25rem;
+  }
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.6rem 0.8rem;
+    border-radius: 0.65rem;
+    color: var(--aw-color-text-muted);
+    font-size: 0.85rem;
+  }
+  button[data-shelf-type][aria-pressed='true'] {
+    background: rgb(1 97 239 / 9%);
+    color: var(--site-link);
+  }
+  button:hover {
+    background: var(--site-surface);
+  }
+  button:focus-visible {
+    outline: 2px solid var(--site-link);
+    outline-offset: 3px;
+  }
+  button svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+  }
+  .search-demo-pause {
+    width: 44px;
+    padding: 0;
+  }
+  .play-symbol {
+    display: none;
+  }
+  [aria-pressed='true'] .pause-symbol {
+    display: none;
+  }
+  [aria-pressed='true'] .play-symbol {
+    display: block;
+  }
+  @media (max-width: 380px) {
+    button {
+      padding-inline: 0.55rem;
+      font-size: 0.78rem;
+    }
+    button svg {
+      width: 15px;
+      height: 15px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .search-demo-frame {
+      transition: none;
+      transform: none;
+      filter: none;
+    }
+  }
+</style>
+<script>
+  import { ShelfTypeSelector } from '~/utils/shelf-types';
+  // Share the visible-only timer, pause, keyboard and reduced-motion behaviour.
+  if (!customElements.get('search-image-demo'))
+    customElements.define('search-image-demo', class extends ShelfTypeSelector {});
+</script>
+
+<style>
+  .search-demo-choices button {
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .search-demo-choices button[data-shelf-type][aria-pressed='true'] {
+    background: transparent;
+  }
+  .search-demo-choices button > span {
+    width: 7px;
+    height: 7px;
+    border-radius: 4px;
+    background: currentColor;
+    opacity: 0.3;
+    transition:
+      width 0.3s,
+      opacity 0.3s;
+  }
+  .search-demo-choices button[aria-pressed='true'] > span {
+    width: 19px;
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .search-demo-choices button > span {
+      transition: none;
+    }
+  }
+</style>

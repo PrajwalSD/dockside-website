@@ -1,0 +1,71 @@
+---
+const examples = [
+  {
+    title: 'Device tiers',
+    period: 'different prices for different Macs',
+    items: ['1 Mac', '2 Macs', '3 Macs'],
+    verdict: 'No tiers to choose.',
+  },
+  {
+    title: 'Recurring plans',
+    period: 'every year',
+    items: ['Annual renewals', 'Upgrade fees', 'Another payment'],
+    verdict: 'No renewals to track.',
+  },
+];
+---
+
+{
+  examples.map(({ title, period, items, verdict }) => (
+    <article class="pricing-alternative" aria-label={`Example pricing model we skip: ${title}`}>
+      <div class="example-label">Example pricing we skip</div>
+      <h3>{title}</h3>
+      <p class="example-price"><s>$29.99</s></p>
+      <p class="example-period">{period}</p>
+      <ul>{items.map((item) => <li><span aria-hidden="true">×</span><s>{item}</s></li>)}</ul>
+      <p class="verdict">{verdict}</p>
+      <span class="card-slash" aria-hidden="true"></span>
+    </article>
+  ))
+}
+
+<style>
+  .pricing-alternative {
+    position: relative;
+    overflow: hidden;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(1rem, 2.5vw, 1.75rem);
+    border: 1px solid #cbd5e1;
+    border-radius: 1.5rem;
+    color: #64748b;
+    background: #f8fafc;
+  }
+  :global(.dark) .pricing-alternative {
+    color: #94a3b8;
+    border-color: #293247;
+    background: #0c1020;
+  }
+  .example-label {
+    font-size: .75rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+  h3 { font-size: clamp(1.05rem, 2vw, 1.3rem); font-weight: 600; }
+  .example-price { margin-top: 1.75rem; font-size: clamp(1.65rem, 3vw, 2.5rem); font-weight: 600; }
+  .example-price s { text-decoration-thickness: 2px; text-decoration-color: #e77575; }
+  .example-period { min-height: 2.75rem; font-size: .875rem; line-height: 1.5; }
+  ul { margin-top: 1.25rem; display: grid; gap: .75rem; font-size: .875rem; }
+  li { display: flex; gap: .5rem; align-items: baseline; }
+  li span { color: #d87979; font-size: 1.1rem; }
+  li s { text-decoration-color: #94a3b8; }
+  .verdict { margin-top: auto; padding-top: 1.75rem; font-size: .875rem; font-weight: 600; }
+  .card-slash {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(125deg, transparent calc(50% - .6px), #dd77771f 50%, transparent calc(50% + .6px));
+  }
+</style>

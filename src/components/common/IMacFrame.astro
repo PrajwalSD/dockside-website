@@ -1,0 +1,94 @@
+---
+import { Icon } from 'astro-icon/components';
+import VideoExpandButton from './VideoExpandButton.astro';
+/** A desktop Mac-style frame; its 16:9 display preserves the complete recording. */
+---
+
+<div class="imac" role="group" aria-label="Dockside playing on an iMac-style display">
+  <div class="imac-body">
+    <div class="imac-bezel"><div class="imac-screen" data-media-frame><slot /><VideoExpandButton /></div></div>
+    <div class="imac-chin" aria-hidden="true"><Icon name="tabler:brand-apple-filled" class="device-mark" /></div>
+    <span class="imac-camera" aria-hidden="true"></span>
+  </div>
+  <div class="imac-stand" aria-hidden="true"></div>
+  <div class="imac-foot" aria-hidden="true"></div>
+</div>
+<style>
+  .imac {
+    position: relative;
+    width: 100%;
+    isolation: isolate;
+  }
+  .imac-body {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #59616c;
+    border-radius: clamp(10px, 1.6vw, 20px);
+    background: #454b55;
+    box-shadow:
+      0 18px 40px -15px #00000035,
+      inset 0 1px 0 #ffffff24;
+    z-index: 2;
+  }
+  .imac-bezel {
+    padding: clamp(5px, 0.8vw, 10px);
+    background: linear-gradient(135deg, #565d67, #444b55);
+  }
+  .imac-screen {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: clamp(5px, 0.8vw, 11px);
+    background: #000;
+  }
+  .imac-chin {
+    height: clamp(17px, 3vw, 42px);
+    border-top: 1px solid #353d47;
+    background: linear-gradient(110deg, #505762, #5a616c 45%, #444c57);
+    box-shadow: inset 0 1px 0 #ffffff14;
+  }
+  .imac-camera {
+    position: absolute;
+    top: clamp(2px, 0.25vw, 4px);
+    left: calc(50% - 1px);
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: #252d38;
+  }
+  .imac-stand {
+    position: relative;
+    width: 14%;
+    height: clamp(28px, 7vw, 72px);
+    margin: -2px auto 0;
+    background: linear-gradient(90deg, #38414c, #59626e 48%, #454f5c);
+    clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
+    box-shadow: inset 0 10px 15px #11182755;
+    z-index: 1;
+  }
+  .imac-foot {
+    position: relative;
+    width: 30%;
+    height: clamp(4px, 0.7vw, 8px);
+    margin: -2px auto 0;
+    border: 1px solid #404b59;
+    border-radius: 50% 50% 5px 5px / 45% 45% 3px 3px;
+    background: linear-gradient(#626d7a, #404b59);
+    box-shadow: 0 6px 9px #0000001f;
+    z-index: 3;
+  }
+</style>
+
+<style>
+  .imac-chin {
+    display: grid;
+    place-items: center;
+  }
+  .device-mark {
+    width: clamp(10px, 1.5vw, 20px);
+    height: clamp(10px, 1.5vw, 20px);
+    color: #111923;
+    opacity: 0.36;
+    pointer-events: none;
+  }
+</style>

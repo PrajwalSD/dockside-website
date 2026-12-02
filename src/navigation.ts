@@ -3,21 +3,21 @@ import { getPermalink, getBlogPermalink, getAsset } from './utils/permalinks';
 export const headerData = {
   links: [
     {
-      text: 'Home',
-      href: '/dockside-app',
+      text: 'Our apps',
+      href: '/#apps',
     },
     {
       text: 'Contact',
-	  href: '/contact'
+      href: '/contact',
     },
     {
       text: 'Blog',
-	  href: getBlogPermalink()
+      href: getBlogPermalink(),
     },
     {
-      text: 'About Us',
-	  href: '/about'
-    }
+      text: 'About',
+      href: '/about',
+    },
   ],
   actions: [
     {
@@ -32,6 +32,7 @@ export const footerData = {
   secondaryLinks: [
     { text: 'Terms', href: getPermalink('/terms') },
     { text: 'Privacy', href: getPermalink('/privacy') },
+    { text: 'Refund policy', href: getPermalink('/refund-policy') },
     { text: 'Resellers', href: getPermalink('/resellers') },
     { text: 'Integrations', href: getPermalink('/integrations') },
     { text: 'All Features', href: getPermalink('/features') },
@@ -43,9 +44,24 @@ export const footerData = {
     { text: 'Changelog', href: 'https://github.com/PrajwalSD/Dockside/releases' },
   ],
   connectLinks: [
-    { text: 'Discord', href: 'https://discord.gg/vpqMjQns46', icon: 'tabler:brand-discord', ariaLabel: 'Join our Discord' },
-    { text: 'Reddit', href: 'https://www.reddit.com/r/DocksideApp/', icon: 'tabler:brand-reddit', ariaLabel: 'Join our Reddit community' },
-    { text: 'hachipoo.apps@gmail.com', href: 'mailto:hachipoo.apps@gmail.com', icon: 'tabler:mail', ariaLabel: 'Email support' },
+    {
+      text: 'Discord',
+      href: 'https://discord.gg/vpqMjQns46',
+      icon: 'tabler:brand-discord',
+      ariaLabel: 'Join our Discord',
+    },
+    {
+      text: 'Reddit',
+      href: 'https://www.reddit.com/r/DocksideApp/',
+      icon: 'tabler:brand-reddit',
+      ariaLabel: 'Join our Reddit community',
+    },
+    {
+      text: 'hachipoo.apps@gmail.com',
+      href: 'mailto:hachipoo.apps@gmail.com',
+      icon: 'tabler:mail',
+      ariaLabel: 'Email support',
+    },
   ],
   socialLinks: [
     { ariaLabel: 'X', icon: 'tabler:brand-x', href: 'https://x.com/HachipooApps' },

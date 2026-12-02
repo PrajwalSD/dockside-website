@@ -1,123 +1,119 @@
 ---
 import Image from '~/components/common/Image.astro';
 import Button from '~/components/ui/Button.astro';
-
+import MacBookFrame from '~/components/common/MacBookFrame.astro';
+import { vimeoDemoUrl } from '~/utils/vimeo';
 import type { Hero as Props } from '~/types';
 
 const {
   title = await Astro.slots.render('title'),
   subtitle = await Astro.slots.render('subtitle'),
   tagline,
-
   content = await Astro.slots.render('content'),
   actions = await Astro.slots.render('actions'),
   image = await Astro.slots.render('image'),
-
   id,
   bg = await Astro.slots.render('bg'),
-  video = await Astro.slots.render('video'), // New video prop or slot for videos
+  video = await Astro.slots.render('video'),
 } = Astro.props;
-
+const details = await Astro.slots.render('details');
+const trial = await Astro.slots.render('trial');
 const videoProp = video as string | { src?: string } | undefined;
-const videoUrl = typeof videoProp === 'string' ? videoProp : videoProp?.src ?? '';
-
-// Function to check if video URL is a Vimeo link
+const videoUrl = typeof videoProp === 'string' ? videoProp : (videoProp?.src ?? '');
 const isVimeo = (url: string) => url.includes('vimeo.com');
 ---
 
-<section class="relative md:-mt-[76px] not-prose" {...id ? { id } : {}}>
-  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-    <slot name="bg">
-      {bg ? <Fragment set:html={bg} /> : null}
-    </slot>
+<section class="product-hero relative not-prose" {...id ? { id } : {}}>
+  <div class="hero-atmosphere absolute inset-0 pointer-events-none" aria-hidden="true">
+    <slot name="bg">{bg ? <Fragment set:html={bg} /> : null}</slot>
   </div>
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
-    <div class="pt-0 md:pt-[76px] pointer-events-none"></div>
-    <div class="py-12 md:py-20 lg:py-0 lg:flex lg:items-center lg:h-screen lg:gap-8 lg:min-w-0">
-      <div class="flex w-full min-w-0 flex-col items-center pb-10 text-center md:pb-16 lg:flex-1 lg:items-start lg:text-left mx-auto">
-        {tagline && (
-          <p
-            class="text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase"
-            data-reveal="blur"
-            set:html={tagline}
-          />
-        )}
-        {title && (
-          <h1
-            class="hero-title-mobile-center text-5xl md:text-6xl font-bold leading-tighter tracking-tighter mb-4 font-heading dark:text-gray-200 w-full text-center lg:text-left"
-          >
-            <span data-reveal="blur" set:html={title} />
-          </h1>
-        )}
-        <div class="max-w-3xl mx-auto lg:max-w-none">
-          {subtitle && <p class="text-xl text-muted mb-6 dark:text-slate-300" data-reveal="blur" set:html={subtitle} />}
-          {actions && (
-            <div class="max-w-xs sm:max-w-md m-auto flex flex-nowrap flex-col sm:flex-row sm:justify-center gap-4 lg:justify-start lg:m-0 lg:max-w-7xl">
-              {Array.isArray(actions) ? (
-                actions.map((action) => (
-                  <div class="flex w-full sm:w-auto">
-                    <Button {...(action || {})} class="w-full sm:mb-0" />
-                  </div>
-                ))
-              ) : (
-                <Fragment set:html={actions} />
-              )}
-            </div>
-          )}
-        </div>
-        {content && <Fragment set:html={content} />}
-      </div>
-      <div class="w-full min-w-0 lg:flex-1">
-        {videoUrl ? (
-          <div class="relative m-auto max-w-full min-w-0 lg:max-w-5xl">
-            {isVimeo(videoUrl) ? (
-              <div class="relative w-full overflow-hidden rounded-md aspect-video">
-                <iframe
-                  class="absolute inset-0 h-full w-full max-w-full rounded-md"
-                  src={`${videoUrl.replace('vimeo.com', 'player.vimeo.com/video')}?autoplay=1&muted=1&loop=1`}
-                  frameborder="0"
-                  allow="autoplay; fullscreen; picture-in-picture"
-                  allowfullscreen
-                  title="Embedded Vimeo Video"
-                ></iframe>
-              </div>
+  <div class="hero-stage">
+    <div class="hero-copy relative mx-auto text-center">
+      {tagline && <p class="hero-eyebrow" set:html={tagline} />}
+      {title && <h1 class="hero-title-mobile-center font-heading" set:html={title} />}
+      {subtitle && <div class="hero-summary text-muted" set:html={subtitle} />}
+      {
+        details && (
+          <div class="hero-details hero-details-desktop">
+            <Fragment set:html={details} />
+          </div>
+        )
+      }
+      {
+        actions && (
+          <div class="hero-actions">
+            {Array.isArray(actions) ? (
+              actions.map((action) => <Button {...(action || {})} />)
             ) : (
-              // Standard video element for non-Vimeo links
+              <Fragment set:html={actions} />
+            )}
+          </div>
+        )
+      }
+      {trial && <div class="hero-trial text-muted" set:html={trial} />}
+      {
+        content && (
+          <div class="hero-assurances">
+            <Fragment set:html={content} />
+          </div>
+        )
+      }
+    </div>
+    <div class="hero-media relative mx-auto">
+      {
+        videoUrl ? (
+          <MacBookFrame>
+            {isVimeo(videoUrl) ? (
+              <iframe
+                class="absolute inset-0 h-full w-full border-0"
+                src={vimeoDemoUrl(videoUrl)}
+                allow="autoplay; fullscreen"
+                allowfullscreen
+                title="Dockside overview"
+                data-vimeo-autoplay-on-visible
+              />
+            ) : (
               <video
-                class="mx-auto rounded-md w-full"
+                class="absolute inset-0 h-full w-full object-contain"
                 src={videoUrl}
                 autoplay
                 muted
                 loop
-                controls
                 playsinline
-                width="100%"
-                height="auto"
               >
                 Your browser does not support the video tag.
               </video>
             )}
-          </div>
+          </MacBookFrame>
         ) : (
-          image && (
-            <div class="relative m-auto min-w-0 max-w-full lg:max-w-5xl [&_img]:max-w-full [&_img]:shadow-sm">
-              {typeof image === 'string' ? (
-                <Fragment set:html={image} />
-              ) : (
-                <Image
-                  class="mx-auto rounded-md w-full"
-                  widths={[400, 768, 1024, 2040]}
-                  sizes="(max-width: 767px) 400px, (max-width: 1023px) 768px, (max-width: 2039px) 1024px, 2040px"
-                  loading="eager"
-                  width={600}
-                  height={600}
-                  {...image}
-                />
-              )}
-            </div>
-          )
-        )}
-      </div>
+          image &&
+          (typeof image === 'string' ? (
+            <Fragment set:html={image} />
+          ) : (
+            <Image
+              class="mx-auto w-full rounded-md"
+              widths={[400, 768, 1024, 2040]}
+              sizes="(max-width: 768px) 100vw, 1040px"
+              loading="eager"
+              width={1024}
+              height={576}
+              {...image}
+            />
+          ))
+        )
+      }
     </div>
+    {
+      details && (
+        <details class="hero-mobile-details">
+          <>
+            <summary>More about Dockside</summary>
+            <div class="hero-details">
+              <Fragment set:html={details} />
+            </div>
+          </>
+        </details>
+      )
+    }
   </div>
 </section>

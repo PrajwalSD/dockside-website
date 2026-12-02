@@ -30,8 +30,7 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
       {
         icon: 'tabler:hand-rock',
         name: 'Drag-and-drop shelf beside the Dock',
-        description:
-          'Keep files, folders, notes, screenshots, downloads, and more within easy reach of the Dock.',
+        description: 'Keep files, folders, notes, screenshots, downloads, and more within easy reach of the Dock.',
         highlight: 'Stays handy without covering your main windows.',
       },
       {
@@ -59,7 +58,8 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
       {
         icon: 'tabler:arrow-right-bar',
         name: 'Optional move into the shelf',
-        description: 'Instead of copying, move the original file into the shelf flow when you want the shelf to “own” it.',
+        description:
+          'Instead of copying, move the original file into the shelf flow when you want the shelf to “own” it.',
       },
       {
         icon: 'tabler:drag-drop',
@@ -80,16 +80,24 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
       },
       {
         icon: 'tabler:chevrons-right',
-        name: 'Expand and page through items',
-        description: 'Show more than fits in the compact strip—expand and flip through pages of items.',
+        name: 'Grid pages and scrollable lists',
+        description:
+          'Expand the compact shelf into icon pages or a scrollable list with file cards, hover previews and actions.',
+        highlight: 'Uses more available screen space when the shelf is tight, including beside a vertical Dock.',
       },
       {
         icon: 'tabler:search',
         name: 'Search on the shelf',
         description:
-          'Search and filter what’s on the shelf—files, clipboard, notes, and more—right from the shelf UI. If Cling is already installed, the same search fuzzy-finds files on your Mac (partial names, operators like .pdf, in:Documents, !draft, dm:7d), including Home, Applications, Documents, and iCloud Drive, with no extra setup.',
-        highlight:
-          'Cling’s own index, results in under 100ms. Free forever for Home and Applications. Dockside uses it automatically when it’s on your Mac.',
+          'Search the shelf, clipboard and recent file activity in one panel, with filters, previews and file actions.',
+        highlight: 'Switch to On This Mac to use Cling when it is installed. See Search & file library below.',
+      },
+      {
+        icon: 'tabler:file-unknown',
+        name: 'Missing-file indicators',
+        description:
+          'Manually added files stay on the shelf with a grey icon and a red question mark if the original disappears. Remove the reference yourself or restore the file.',
+        highlight: 'Automatic folder sources and Recents remove missing entries instead.',
       },
     ],
   },
@@ -97,7 +105,8 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
     id: 'organize-workflows',
     sectionIcon: 'tabler:folders',
     title: 'Files, notes & workflows',
-    intro: 'Split file areas, folder watch, notes, App Drawer, and moving items between areas. Drop-zone automation is documented in its own section below.',
+    intro:
+      'Split file areas, folder watch, notes, App Drawer, and moving items between areas. Drop-zone automation is documented in its own section below.',
     items: [
       {
         icon: 'tabler:layout-columns',
@@ -161,8 +170,10 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
       },
       {
         icon: 'tabler:click',
-        name: 'Quick actions on hover',
-        description: 'Optional buttons on hover—e.g. copy path or reveal in Finder.',
+        name: 'Customisable hover actions',
+        description:
+          'Choose the bottom two hover actions, their symbols and button colours, with a live settings preview.',
+        highlight: 'Applies to both main shelves. Top controls and stack actions keep their usual roles.',
       },
       {
         icon: 'tabler:sparkles',
@@ -204,6 +215,95 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
         name: 'Drag between areas',
         description: 'With multiple areas, drag targets update so you can move items between them cleanly.',
       },
+      {
+        icon: 'tabler:switch-horizontal',
+        name: 'Cycle file areas',
+        description:
+          'Show one configured Files area at a time. Use the cycle button to move between them, or press and hold to choose an area or All.',
+      },
+      {
+        icon: 'tabler:lock',
+        name: 'Lock files or a shelf',
+        description:
+          'Lock individual files or an entire shelf to conceal their presentation and prevent accidental previews or opening.',
+        highlight: 'A presentation lock for screen sharing; it does not encrypt the files.',
+      },
+      {
+        icon: 'tabler:calendar-time',
+        name: 'Folder cleanup rules',
+        description:
+          'Set an age in hours or days for monitored-folder cleanup, and optionally limit it to selected extensions.',
+        highlight: 'For example, clean up old .dmg files while keeping other downloads.',
+      },
+    ],
+  },
+  {
+    id: 'search-library',
+    sectionIcon: 'tabler:search',
+    title: 'Search & file library',
+    intro:
+      'Find shelf items, revisit files you used, browse folders and act on a result without leaving the search panel.',
+    items: [
+      {
+        icon: 'tabler:layout-list',
+        name: 'Shelf and clipboard search',
+        description: 'Search across shelf sources or switch to Files and Clipboard for a narrower view.',
+      },
+      {
+        icon: 'tabler:history',
+        name: 'Dockside Recents',
+        description: 'Revisit files you interacted with through Dockside in a dedicated Recents tab.',
+        highlight: 'Missing files are omitted from Recents.',
+      },
+      {
+        icon: 'tabler:filter',
+        name: 'Category and time filters',
+        description:
+          'Filter by media, folders, documents, text, links or other files, then narrow by today, yesterday, or a recent time range.',
+      },
+      {
+        icon: 'tabler:sort-ascending',
+        name: 'Sortable results',
+        description:
+          'Sort by file details such as name, size, path and modification date, and choose which columns to show.',
+      },
+      {
+        icon: 'tabler:folder-heart',
+        name: 'Favourite folders',
+        description: 'Keep favourite folders in their own search tab for quick access.',
+      },
+      {
+        icon: 'tabler:folder-open',
+        name: 'Browse inside folder previews',
+        description:
+          'Double-click a folder in the preview to navigate into it without opening a separate Finder window.',
+      },
+      {
+        icon: 'tabler:eye',
+        name: 'Preview and act on results',
+        description: 'Preview a result, then open it with an app, reveal it in Finder, copy, share or email it.',
+        highlight: 'Select several files for supported bulk actions; copy filenames or pathnames from the action menu.',
+      },
+      {
+        icon: 'tabler:cloud-download',
+        name: 'Download cloud files',
+        description: 'Download an available cloud placeholder from search, with download status shown in the panel.',
+        highlight: 'Cloud availability indicators refresh after downloading.',
+      },
+      {
+        icon: 'tabler:trash',
+        name: 'Move to Bin from search',
+        description:
+          'Send selected files to the Bin after a confirmation. For a missing manual reference, remove it from the shelf instead.',
+      },
+      {
+        icon: 'tabler:search',
+        name: 'Search your Mac with Cling',
+        description:
+          'If Cling is installed, On This Mac uses its fuzzy index for partial filenames and search operators, with previews and actions in the same window.',
+        highlight:
+          'Cling is a separate app. Its free tier covers Home and Applications; available locations follow its index.',
+      },
     ],
   },
   {
@@ -216,8 +316,7 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
       {
         icon: 'tabler:box-multiple',
         name: 'Up to eight drop zones',
-        description:
-          'Define up to eight zones that appear as separate targets when you drag files toward the shelf.',
+        description: 'Define up to eight zones that appear as separate targets when you drag files toward the shelf.',
         highlight: 'Eight slots in the current app; unused slots can stay set to None.',
       },
       {
@@ -235,7 +334,8 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
       {
         icon: 'tabler:typography',
         name: 'Custom zone name',
-        description: 'Each row has its own label (e.g. “Copy To Downloads”, “Preview”, “Generate Link”) so you can read what will happen before you drop.',
+        description:
+          'Each row has its own label (e.g. “Copy To Downloads”, “Preview”, “Generate Link”) so you can read what will happen before you drop.',
       },
       {
         icon: 'tabler:photo',
@@ -256,7 +356,8 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
       {
         icon: 'tabler:brand-apple',
         name: 'Primary action: Shortcut',
-        description: 'Run a macOS Shortcut when a matching file lands on the zone; pick the Shortcut in the destination field (e.g. Quick Look Preview).',
+        description:
+          'Run a macOS Shortcut when a matching file lands on the zone; pick the Shortcut in the destination field (e.g. Quick Look Preview).',
       },
       {
         icon: 'tabler:mail',
@@ -266,12 +367,14 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
       {
         icon: 'tabler:copy',
         name: 'Primary action: Copy to…',
-        description: 'Copy the dropped item into a folder you choose; set the path in the destination column (browse / “…” picker).',
+        description:
+          'Copy the dropped item into a folder you choose; set the path in the destination column (browse / “…” picker).',
       },
       {
         icon: 'tabler:folder-share',
         name: 'Primary action: Move to…',
-        description: 'Move the dropped item into a chosen folder; destination uses the same path picker pattern as Copy to….',
+        description:
+          'Move the dropped item into a chosen folder; destination uses the same path picker pattern as Copy to….',
       },
       {
         icon: 'tabler:script',
@@ -303,7 +406,8 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
       {
         icon: 'tabler:minus',
         name: 'Post-drop: None',
-        description: 'After the primary action finishes, leave the file’s shelf state unchanged beyond what the action itself did.',
+        description:
+          'After the primary action finishes, leave the file’s shelf state unchanged beyond what the action itself did.',
       },
       {
         icon: 'tabler:inbox',
@@ -333,7 +437,8 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
       {
         icon: 'tabler:circle-check',
         name: 'Active toggle per zone',
-        description: 'Turn a zone on or off without losing its name, icon, type, action, destination, and post-drop settings.',
+        description:
+          'Turn a zone on or off without losing its name, icon, type, action, destination, and post-drop settings.',
       },
       {
         icon: 'tabler:circle-x',
@@ -365,6 +470,16 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
         description: 'Build a PDF from supported image types in a couple of steps, without leaving the shelf.',
       },
       {
+        icon: 'tabler:photo',
+        name: 'Convert images',
+        description: 'Convert supported images to JPEG, or turn WebP images into PNG files from shelf utilities.',
+      },
+      {
+        icon: 'tabler:scan',
+        name: 'Extract text from images',
+        description: 'Recognise text in images using on-device OCR, then review and copy the extracted text.',
+      },
+      {
         icon: 'tabler:shield-check',
         name: 'Strip photo metadata',
         description: 'Remove EXIF, location, and related metadata from images before sharing or archiving.',
@@ -377,7 +492,8 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
       {
         icon: 'tabler:folder-up',
         name: 'Move on disk',
-        description: 'Move the selected item to another folder or location on disk from the shelf (Finder-equivalent move).',
+        description:
+          'Move the selected item to another folder or location on disk from the shelf (Finder-equivalent move).',
       },
       {
         icon: 'tabler:copy',
@@ -445,9 +561,8 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
   {
     id: 'screenshots-clipboard',
     sectionIcon: 'tabler:photo-down',
-    title: 'Second Shelf: Screenshots and Downloads Shelf',
-    intro:
-      'A customisable second strip—screenshots, Downloads, Recents, clipboard history, music controls, or system readouts.',
+    title: 'Second shelf: sources & monitoring',
+    intro: 'Choose sources for each side of the second shelf, or give the whole shelf to apps, media or widgets.',
     items: [
       {
         icon: 'tabler:layout-distribute-horizontal',
@@ -458,12 +573,13 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
       {
         icon: 'tabler:layout',
         name: 'What the second shelf shows',
-        description: 'Classic two-pane files, compact media controls, or live system modules—switch per your setup.',
+        description: 'Choose file areas, an Apps shelf, media controls, System Info, Calendar or World Clock.',
       },
       {
         icon: 'tabler:switch-horizontal',
         name: 'What each pane can be',
-        description: 'Each side can be screenshots, images, a watched folder, clipboard history, Downloads, or Recents.',
+        description:
+          'Mix screenshots, images, monitored folders, Smart Folders, clipboard history, Downloads, Recents, Applications, Calendar, World Clock, media controls or System Info.',
       },
       {
         icon: 'tabler:separator-horizontal',
@@ -483,7 +599,10 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
       {
         icon: 'tabler:clock',
         name: 'Recents',
-        description: 'Show macOS Recents with limits and apps you want excluded.',
+        description:
+          'Combine macOS Recents with Dockside’s recent-file discovery, with independent file and folder exclusions.',
+        highlight:
+          'A Dockside fallback can bring newly created files in even when macOS Recents misses them; duplicate shelf entries are filtered.',
       },
       {
         icon: 'tabler:clipboard',
@@ -522,14 +641,58 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
         description: 'Drop older screenshots or downloads automatically after a set time.',
       },
       {
+        icon: 'tabler:switch-horizontal',
+        name: 'Cycle sources inside an area',
+        description:
+          'Configure several sources for an area and cycle through them while keeping the other area in place.',
+        highlight: 'Applications stays within its area; full-shelf Apps mode is a separate choice.',
+      },
+    ],
+  },
+  {
+    id: 'apps-widgets',
+    sectionIcon: 'tabler:apps',
+    title: 'Apps & widgets',
+    intro: 'Build a launcher, a clock, a calendar or a compact control panel from the same shelf.',
+    items: [
+      {
+        icon: 'tabler:apps',
+        name: 'Apps shelves',
+        description: 'Use either main shelf as an Apps shelf, add favourite apps and drop apps onto it directly.',
+        highlight: 'The Files shelf can also keep apps in its existing App Drawer.',
+      },
+      {
+        icon: 'tabler:layout-columns',
+        name: 'Mix apps with files',
+        description: 'Use Applications as one source in a split second shelf, alongside files or another widget.',
+      },
+      {
+        icon: 'tabler:world',
+        name: 'World Clock',
+        description:
+          'Show one to three time zones with city labels, local dates, UTC offsets and ISO week numbers. Choose 12-hour or 24-hour time.',
+        highlight: 'Secondary details disappear first in tight spaces so the time stays readable.',
+      },
+      {
+        icon: 'tabler:calendar',
+        name: 'Calendar',
+        description:
+          'Keep the date and upcoming calendar events on the shelf, with an indicator for additional events.',
+        highlight: 'Requires macOS Calendar permission.',
+      },
+      {
         icon: 'tabler:music',
-        name: 'Now playing',
-        description: 'Swap the shelf for compact Spotify or Apple Music controls.',
+        name: 'Media controls',
+        description:
+          'Control Spotify or Apple Music from the shelf and open a dedicated player panel for more controls.',
+        highlight:
+          'Optional Spotify library browsing uses your own Spotify developer app and may require Premium and developer access.',
       },
       {
         icon: 'tabler:activity',
-        name: 'System readouts',
-        description: 'CPU, memory, disk, network, battery, clock, uptime, thermal—compact widgets.',
+        name: 'System Info',
+        description: 'Choose live modules for CPU, GPU, memory, disk, network, battery and other system information.',
+        highlight: 'Open supported module previews for more detail, including process activity.',
       },
     ],
   },
@@ -561,13 +724,21 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
       },
       {
         icon: 'tabler:files',
-        name: 'Previews for more than “a file”',
-        description: 'PDFs, folders, stacks, long text, video, and web links.',
+        name: 'Scrollable document previews',
+        description:
+          'Scroll through supported PDFs and Office documents, read long text, and preview images, video and links.',
+        highlight: 'Hover a file card in an expanded list to preview it, as well as the compact shelf icon.',
       },
       {
         icon: 'tabler:link',
         name: 'Links as first-class items',
         description: 'Drop or paste URLs; Dockside can show a favicon or page title when available.',
+      },
+      {
+        icon: 'tabler:folder-open',
+        name: 'Folder and stack previews',
+        description:
+          'Browse folder contents or a stack of files from a hover preview, then open or drag an individual item.',
       },
     ],
   },
@@ -575,12 +746,20 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
     id: 'dock-customization',
     sectionIcon: 'tabler:layout-bottombar',
     title: 'Dock & appearance',
-    intro: 'Line up with the Dock, span displays, and tune how Dockside looks and hides.',
+    intro:
+      'Follow the Dock, keep an independent arrangement, choose your screen and edge, and customise the shelf materials.',
     items: [
       {
         icon: 'tabler:anchor',
         name: 'Dock-aware placement',
         description: 'Follow the Dock edge automatically, or pin Dockside to the left, right, or bottom.',
+      },
+      {
+        icon: 'tabler:layout-sidebar',
+        name: 'Run independently of the Dock',
+        description:
+          'Keep your shelf arrangement without following macOS Dock changes, including when using a Dock alternative.',
+        highlight: 'Dockside’s own hiding and full-screen settings still apply.',
       },
       {
         icon: 'tabler:devices',
@@ -591,7 +770,7 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
       {
         icon: 'tabler:arrows-move',
         name: 'Jump screen while dragging',
-        description: 'In supported modes, Dockside can move to the display where your drag began.',
+        description: 'In supported modes, move the shelf to the display under the pointer during a drag.',
       },
       {
         icon: 'tabler:dimensions',
@@ -610,8 +789,16 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
       },
       {
         icon: 'tabler:droplet',
-        name: 'Dock-style strength',
-        description: 'Tune how strong the “Dock-like” blur and tint feel—including heavier opaque variants.',
+        name: 'Liquid Glass and blur controls',
+        description:
+          'Use native Liquid Glass on supported macOS versions and adjust the Dock-style material’s blur strength.',
+        highlight: 'Main shelves and Drop/Grid shelves have separate blur preferences.',
+      },
+      {
+        icon: 'tabler:color-filter',
+        name: 'Normal and gradient glass tints',
+        description:
+          'Choose a colour and tint intensity, with a normal or gradient tint. Use a shared tint or override it for either main shelf.',
       },
       {
         icon: 'tabler:sun-moon',
@@ -667,6 +854,55 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
         icon: 'tabler:app-window',
         name: 'Full-screen apps',
         description: 'Detect full-screen apps and keep a list of apps to ignore.',
+      },
+    ],
+  },
+  {
+    id: 'drop-grid-shelves',
+    sectionIcon: 'tabler:drag-drop',
+    title: 'Drop Shelf & Grid Shelf',
+    intro: 'Temporary floating workspaces and reusable drop destinations, alongside the main shelves.',
+    items: [
+      {
+        icon: 'tabler:hand-move',
+        name: 'Shake to create a Drop Shelf',
+        description:
+          'Shake the pointer while dragging files to create a temporary shelf nearby, or use a configured modifier gesture.',
+      },
+      {
+        icon: 'tabler:layout-list',
+        name: 'Standard and compact styles',
+        description:
+          'Choose a standard floating shelf or a compact mini-dock layout, with an expanded list for browsing more files.',
+      },
+      {
+        icon: 'tabler:folder',
+        name: 'Monitoring Drop Shelves',
+        description:
+          'Monitor a folder, Downloads or screenshots and optionally show the shelf when new content arrives.',
+      },
+      {
+        icon: 'tabler:layout-sidebar',
+        name: 'Tuck to a screen edge',
+        description:
+          'Tuck a floating shelf away on an edge and bring it back when you need it, with optional automatic tucking after a drop.',
+      },
+      {
+        icon: 'tabler:layout-grid',
+        name: 'Grid Shelf destinations',
+        description: 'Create a grid of folder destinations and available drop-zone actions for repeated hand-offs.',
+      },
+      {
+        icon: 'tabler:history',
+        name: 'Saved and recent shelves',
+        description: 'Save, reopen and manage Drop Shelves and configured Grid Shelves from the Shelf Library.',
+      },
+      {
+        icon: 'tabler:file-unknown',
+        name: 'Missing manual items stay visible',
+        description:
+          'Manually added Drop Shelf items keep the same missing-file question mark as the Files shelf, so you decide when to remove them.',
+        highlight: 'Monitored-folder items follow the source instead.',
       },
     ],
   },
@@ -760,6 +996,45 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
     ],
   },
   {
+    id: 'settings-profiles',
+    sectionIcon: 'tabler:settings',
+    title: 'Profiles & settings backups',
+    intro: 'Save a setup, switch workflows and bring your preferences to another installation.',
+    items: [
+      {
+        icon: 'tabler:adjustments-horizontal',
+        name: 'Saved profiles',
+        description:
+          'Save and apply shelf settings as profiles, with automatic profile triggers for supported system changes such as connecting an external display.',
+      },
+      {
+        icon: 'tabler:device-floppy',
+        name: 'Export and import settings',
+        description:
+          'Export preferences, profiles, shortcuts and saved shelf configurations to an importable settings file.',
+        highlight:
+          'Files, passwords, license activation, macOS permissions and system-wide Dock/Finder settings are excluded.',
+      },
+      {
+        icon: 'tabler:history',
+        name: 'Automatic settings backup',
+        description: 'Keep a managed backup up to date after settings changes, alongside recent manual backups.',
+      },
+      {
+        icon: 'tabler:restore',
+        name: 'Restore with a recovery copy',
+        description:
+          'Validate an imported backup and save a recovery copy of the current settings before replacing them and restarting Dockside.',
+        highlight: 'Folder paths and external apps may need reconnecting on another Mac.',
+      },
+      {
+        icon: 'tabler:search',
+        name: 'Search settings',
+        description: 'Find a setting by name or keyword and jump to its settings section.',
+      },
+    ],
+  },
+  {
     id: 'power-support',
     sectionIcon: 'tabler:keyboard',
     title: 'Shortcuts, license & privacy',
@@ -778,8 +1053,16 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
       {
         icon: 'tabler:key',
         name: 'Modifier keys while dragging',
-        description: 'Hold keys when dragging in or out to remove, move instead of copy, force copy, skip reveal, or ignore the drag.',
+        description:
+          'Hold keys when dragging in or out to remove, move instead of copy, force copy, skip reveal, or ignore the drag.',
         highlight: 'Power-user controls once muscle memory kicks in.',
+      },
+      {
+        icon: 'tabler:text-size',
+        name: 'Drag text as text or a file',
+        description:
+          'Choose how plain-text items drag out, and use the configured modifier to switch between plain text and a file during a drag.',
+        highlight: 'Text clippings can be dragged out as their text content.',
       },
       {
         icon: 'tabler:login',
@@ -839,7 +1122,7 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
       {
         icon: 'tabler:language',
         name: 'Languages',
-        description: 'English, German, Spanish, Japanese, Korean, Polish, and Simplified Chinese.',
+        description: 'English, French, German, Spanish, Japanese, Korean, Polish and Simplified Chinese.',
       },
     ],
   },
@@ -865,13 +1148,18 @@ export const docksideFeatureAccuracyNotes: DocksideFeatureAccuracyNote[] = [
   },
   {
     topic: 'PopClip',
-    detail: 'Third-party PopClip extension; uses Add to Dockside Service per public integrations page—not first-party Dockside code.',
+    detail:
+      'Third-party PopClip extension; uses Add to Dockside Service per public integrations page—not first-party Dockside code.',
   },
   {
     topic: 'Cling search',
     detail:
       'When Cling is installed, shelf search can query Cling’s index (On This Mac) with no extra setup. Market the free tier as Home and Applications. In-app copy also lists Documents and iCloud Drive among indexed locations. Do not claim System, Root, or Everything-index coverage.',
   },
-  { topic: 'OCR / text extraction', detail: 'Not confirmed as a shipped feature in the current codebase.' },
+  {
+    topic: 'OCR / text extraction',
+    detail:
+      'Confirmed in the current committed build: ShelfFileUtilityRunner.extractText and Vision OCR, exposed in shelf menus and configurable hover actions.',
+  },
   { topic: 'Reddit support', detail: 'Not confirmed among current in-app support links.' },
 ];

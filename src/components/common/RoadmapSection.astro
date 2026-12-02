@@ -1,0 +1,104 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<section id="roadmap" class="roadmap-section" aria-labelledby="roadmap-heading">
+  <div class="roadmap-intro">
+    <div>
+      <h2 id="roadmap-heading">What’s next for Dockside.</h2><p>
+        Follow development, share your ideas, and see what’s being worked on.
+      </p>
+    </div>
+    <div class="roadmap-links">
+      <a href="https://dockside.featurebase.app/" target="_blank" rel="noopener noreferrer"
+        >Share an idea or report a bug<Icon name="tabler:message-plus" aria-hidden="true" /></a
+      >
+      <a href="https://dockside.featurebase.app/roadmap" target="_blank" rel="noopener noreferrer"
+        >Open the full roadmap<Icon name="tabler:arrow-up-right" aria-hidden="true" /></a
+      >
+    </div>
+  </div>
+  <iframe
+    src="https://dockside.featurebase.app/roadmap?theme=dark"
+    data-force-dark
+    title="Dockside development roadmap"
+    loading="lazy"
+    width="1200"
+    height="680"></iframe>
+</section>
+<style>
+  .roadmap-section {
+    max-width: 76rem;
+    margin-inline: auto;
+    padding: 2rem 1.5rem 3rem;
+  }
+  .roadmap-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .roadmap-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+  }
+  h2 {
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+  p {
+    margin-top: 0.85rem;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--aw-color-text-muted);
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-shrink: 0;
+    color: var(--site-link);
+    font-size: 0.9rem;
+    padding-block: 0.5rem;
+    text-underline-offset: 4px;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  a:focus-visible {
+    outline: 2px solid var(--site-link);
+    outline-offset: 4px;
+  }
+  a svg {
+    width: 16px;
+    height: 16px;
+  }
+  iframe {
+    width: 100%;
+    height: 680px;
+    border: 1px solid var(--site-line);
+    border-radius: 1rem;
+    background: var(--site-surface);
+  }
+  @media (max-width: 700px) {
+    .roadmap-intro {
+      align-items: start;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .roadmap-links {
+      align-items: flex-start;
+    }
+    .roadmap-section {
+      padding-inline: 1.25rem;
+    }
+    iframe {
+      height: 640px;
+    }
+  }
+</style>

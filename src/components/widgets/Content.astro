@@ -50,8 +50,10 @@ const defaultImageClass = 'mx-auto w-full rounded-lg shadow-lg object-cover';
     }}
   />
   <div class="mx-auto max-w-7xl p-4 md:px-8">
-    <div class={`md:flex ${isReversed ? 'md:flex-row-reverse' : ''} md:gap-12 lg:gap-16 ${splitRowClass}`}>
-      <div class={textColClass}>
+    <div
+      class={`content-split md:flex ${isReversed ? 'md:flex-row-reverse' : ''} md:gap-12 lg:gap-16 ${splitRowClass}`}
+    >
+      <div class:list={['content-text', textColClass]}>
         {
           content && (
             <div
@@ -84,7 +86,7 @@ const defaultImageClass = 'mx-auto w-full rounded-lg shadow-lg object-cover';
           }}
         />
       </div>
-      <div aria-hidden="true" class:list={['mt-10 md:mt-0', imageColClass]} data-reveal="up">
+      <div aria-hidden="true" class:list={['content-media mt-10 md:mt-0', imageColClass]} data-reveal="up">
         {
           image && (
             <div class="relative m-auto w-full max-w-4xl lg:max-w-none">

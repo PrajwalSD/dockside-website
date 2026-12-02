@@ -1,0 +1,60 @@
+---
+import ShelfCapture from '~/components/common/ShelfCapture.astro';
+import SplitFeaturePanel from './SplitFeaturePanel.astro';
+import { featureHighlights as features } from '~/data/feature-highlights';
+---
+
+<div class="feature-stories">
+  <SplitFeaturePanel id="features" title="Shelf features" items={[features[0], features[1], features[3]]}>
+    <div class="panel-capture">
+      <img
+        src="/rightclick-dockside.png"
+        alt="Create a new note, add files, or paste clipboard content from the shelf menu"
+        width="1040"
+        height="794"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="panel-shelves">
+      <ShelfCapture
+        src="/recordings/shelves/current/applications-and-files.webp"
+        alt="Applications and files together in the current Dockside shelf"
+      />
+    </div>
+    <a slot="after" class="panel-link" href="/features">Explore all features</a>
+  </SplitFeaturePanel>
+  <SplitFeaturePanel title="A quicker way through your files" reversed items={[features[2], features[6], features[7]]}>
+    <div class="panel-capture">
+      <img
+        src="/nested-folders.gif"
+        alt="Drag files into folders and nested subfolders from the shelf"
+        width="1034"
+        height="746"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <ShelfCapture src="/recordings/shelves/current/file-areas.webp" alt="Two separate file areas in Dockside" />
+  </SplitFeaturePanel>
+  <SplitFeaturePanel title="Your day, within reach" items={[features[4], features[5], features[8]]}>
+    <div class="panel-shelves">
+      <ShelfCapture src="/recordings/shelves/current/files.webp" alt="Your latest files on the shelf" />
+      <ShelfCapture src="/recordings/shelves/current/media-controls.webp" alt="Music playback controls in Dockside" />
+      <ShelfCapture
+        src="/recordings/shelves/current/system-info.webp"
+        alt="Current memory, GPU and CPU readings in Dockside"
+      />
+    </div>
+  </SplitFeaturePanel>
+</div>
+<style>
+  .feature-stories {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    max-width: 79rem;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 2rem;
+    scroll-margin-top: 7rem;
+  }
+</style>

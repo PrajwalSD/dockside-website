@@ -1,0 +1,198 @@
+---
+import { Icon } from 'astro-icon/components';
+const labels = [
+  'General',
+  'Left Shelf',
+  'Drop Zones & Automation',
+  'Right Shelf',
+  'Drop Shelf',
+  'Shelf Library',
+  'Customisation',
+  'Dock Behaviours',
+  'Advanced',
+  'Shortcuts',
+  'Help & Support',
+];
+---
+
+<settings-image-demo
+  data-sequence-label="settings preview"
+  data-sequence-delay="2400"
+  aria-label="Dockside settings preview"
+>
+  <div class="settings-frames">
+    {
+      labels.map((label, index) => (
+        <div class="shelf-scene settings-frame" data-active={index === 0} aria-hidden={index !== 0} inert={index !== 0}>
+          <img
+            src={`/recordings/settings/settings-${String(index + 1).padStart(2, '0')}.webp`}
+            alt={`Dockside ${label} settings`}
+            width="2200"
+            height="1356"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      ))
+    }
+  </div>
+  <div class="settings-controls">
+    <button type="button" data-settings-previous aria-label="Previous settings screenshot"
+      ><Icon name="tabler:chevron-left" /></button
+    >
+    <div class="settings-choices" role="group" aria-label="Choose settings screenshot">
+      {
+        labels.map((label, index) => (
+          <button type="button" data-shelf-type={index} aria-label={label} aria-pressed={index === 0}>
+            <span />
+          </button>
+        ))
+      }
+    </div>
+    <button type="button" data-settings-next aria-label="Next settings screenshot"
+      ><Icon name="tabler:chevron-right" /></button
+    >
+    <button type="button" data-shelf-type-pause aria-label="Pause settings preview" aria-pressed="false"
+      ><Icon name="tabler:player-pause" class="pause-symbol" /><Icon
+        name="tabler:player-play"
+        class="play-symbol"
+      /></button
+    >
+  </div>
+  <p class="sr-only" data-shelf-type-status aria-live="polite"></p>
+</settings-image-demo>
+<style>
+  settings-image-demo {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .settings-frames {
+    display: grid;
+  }
+  .settings-frame {
+    grid-area: 1/1;
+    min-width: 0;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 220ms ease-out,
+      visibility 220ms;
+  }
+  .settings-frame[data-active='true'] {
+    visibility: visible;
+    opacity: 1;
+  }
+  .settings-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+    box-shadow: 0 14px 28px -12px rgb(15 23 42 / 28%);
+  }
+  .settings-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.2rem;
+    margin-top: 0.65rem;
+  }
+  .settings-controls button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    min-width: 24px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 0.5rem;
+    color: var(--aw-color-text-muted);
+  }
+  .settings-controls button:hover {
+    color: var(--site-link);
+    background: rgb(1 97 239 / 7%);
+  }
+  .settings-controls button:focus-visible {
+    outline: 2px solid var(--site-link);
+    outline-offset: 1px;
+  }
+  .settings-controls svg {
+    width: 16px;
+    height: 16px;
+  }
+  .settings-choices {
+    display: flex;
+    flex: 1;
+    max-width: 17rem;
+    min-width: 0;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .settings-choices button {
+    width: 24px;
+  }
+  .settings-choices span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.35;
+  }
+  .settings-choices [aria-pressed='true'] span {
+    width: 11px;
+    border-radius: 3px;
+    background: var(--site-link);
+    opacity: 1;
+  }
+  .play-symbol {
+    display: none;
+  }
+  [aria-pressed='true'] .play-symbol {
+    display: block;
+  }
+  [aria-pressed='true'] .pause-symbol {
+    display: none;
+  }
+  @media (max-width: 500px) {
+    .settings-choices button {
+      width: 19px;
+      min-width: 19px;
+    }
+    .settings-controls {
+      gap: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .settings-frame {
+      transition: none;
+    }
+  }
+</style>
+<script>
+  import { ShelfTypeSelector } from '~/utils/shelf-types';
+  class SettingsImageDemo extends ShelfTypeSelector {
+    private controls?: AbortController;
+    connectedCallback() {
+      super.connectedCallback();
+      this.controls?.abort();
+      this.controls = new AbortController();
+      this.addEventListener(
+        'click',
+        (event) => {
+          if (!(event.target instanceof Element)) return;
+          const previous = event.target.closest('[data-settings-previous]');
+          if (!previous && !event.target.closest('[data-settings-next]')) return;
+          const buttons = [...this.querySelectorAll<HTMLButtonElement>('[data-shelf-type]')];
+          const active = buttons.findIndex((button) => button.getAttribute('aria-pressed') === 'true');
+          buttons[(active + (previous ? -1 : 1) + buttons.length) % buttons.length]?.click();
+        },
+        { signal: this.controls.signal }
+      );
+    }
+    disconnectedCallback() {
+      this.controls?.abort();
+      super.disconnectedCallback();
+    }
+  }
+  if (!customElements.get('settings-image-demo')) customElements.define('settings-image-demo', SettingsImageDemo);
+</script>

@@ -1,17 +1,29 @@
----
-/* Crisp loads only in the browser via the script below. */
----
-
+<div id="dockside-crisp-host" transition:persist="dockside-crisp"></div>
 <script>
-  const CRISP_ID = '535090dc-a6a2-46a9-a9d2-8ad08c18482f';
+  import type { TransitionBeforeSwapEvent } from 'astro:transitions/client';
+  import { mountCrispWidget, preserveCrispStyles } from '~/utils/crisp-navigation';
 
+  const sdk = import('crisp-sdk-web').then(({ Crisp }) => {
+    Crisp.configure('535090dc-a6a2-46a9-a9d2-8ad08c18482f');
+    Crisp.setZIndex(30);
+    return Crisp;
+  });
+  // Crisp creates its own body child asynchronously. Move that live node into Astro's
+  // persistent host so the chat and its event handlers survive a body swap.
+  const observer = new MutationObserver(() => mountCrispWidget());
   function initCrisp() {
-    if (typeof window === 'undefined') return;
-    import('crisp-sdk-web').then(({ Crisp }) => {
-      Crisp.configure(CRISP_ID);
+    observer.disconnect();
+    observer.observe(document.body, { childList: true });
+    mountCrispWidget();
+    void sdk.then((Crisp) => {
+      mountCrispWidget();
+      Crisp.chat.show();
     });
   }
-
+  document.addEventListener('astro:before-swap', (event) => {
+    mountCrispWidget();
+    preserveCrispStyles((event as TransitionBeforeSwapEvent).newDocument);
+  });
   initCrisp();
   document.addEventListener('astro:page-load', initCrisp);
 </script>

@@ -1,0 +1,190 @@
+---
+import VideoExpandButton from './VideoExpandButton.astro';
+/** Real app footage: a still poster until visible, then a muted loop without player chrome. */
+interface Props {
+  src: string;
+  poster: string;
+  label: string;
+  width: number;
+  height: number;
+  class?: string;
+}
+const { src, poster, label, width, height, class: className = '' } = Astro.props;
+---
+
+<feature-recording class={`block ${className}`} data-label={label}>
+  <button
+    type="button"
+    class="recording-surface"
+    data-media-expand
+    aria-label={`Play recording: ${label}`}
+    aria-pressed="false"
+  >
+    <video
+      class="block h-auto w-full"
+      width={width}
+      height={height}
+      poster={poster}
+      preload="none"
+      muted
+      loop
+      playsinline
+      disablepictureinpicture
+      disableRemotePlayback
+      aria-hidden="true"
+      tabindex="-1"
+    >
+      <source src={src} type="video/mp4" />
+    </video>
+  </button>
+  <VideoExpandButton />
+  <noscript><a href={src}>Watch the {label} recording</a>.</noscript>
+</feature-recording>
+
+<style>
+  feature-recording {
+    position: relative;
+  }
+  .recording-surface {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .recording-surface:focus-visible {
+    outline: 3px solid #3b82f6;
+    outline-offset: 4px;
+  }
+  video {
+    border-radius: inherit;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  class FeatureRecording extends HTMLElement {
+    private video?: HTMLVideoElement;
+    private button?: HTMLButtonElement;
+    private observer?: IntersectionObserver;
+    private events?: AbortController;
+    private motion?: MediaQueryList;
+    private visible = false;
+    private userPaused = false;
+    private userStarted = false;
+    private autoplayBlocked = false;
+
+    connectedCallback() {
+      this.video = this.querySelector('video') ?? undefined;
+      this.button = this.querySelector('button') ?? undefined;
+      if (!this.video || !this.button) return;
+
+      // A custom element can reconnect after an Astro navigation or DOM move.
+      this.events?.abort();
+      this.observer?.disconnect();
+      this.visible = false;
+      this.events = new AbortController();
+      this.motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const { signal } = this.events;
+      this.video.muted = true;
+      this.video.defaultMuted = true;
+
+      this.button.addEventListener(
+        'click',
+        () => {
+          if (!this.video) return;
+          if (!this.video.paused) {
+            this.userPaused = true;
+            this.userStarted = false;
+          } else {
+            // Clicking or using Enter/Space explicitly opts in, even with reduced motion.
+            this.userPaused = false;
+            this.userStarted = true;
+            this.autoplayBlocked = false;
+            this.visible = true;
+          }
+          this.syncPlayback();
+        },
+        { signal }
+      );
+
+      this.video.addEventListener('play', () => this.updateButton(), { signal });
+      this.video.addEventListener('pause', () => this.updateButton(), { signal });
+      document.addEventListener('visibilitychange', () => this.syncPlayback(), { signal });
+      this.motion.addEventListener(
+        'change',
+        () => {
+          this.userStarted = false;
+          this.syncPlayback();
+        },
+        { signal }
+      );
+
+      this.observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          this.visible = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+          this.syncPlayback();
+        },
+        { threshold: 0.25 }
+      );
+      this.observer.observe(this);
+      this.syncPlayback();
+    }
+
+    private shouldPlay() {
+      return (
+        this.isConnected &&
+        this.visible &&
+        !document.hidden &&
+        !this.userPaused &&
+        !this.autoplayBlocked &&
+        (!this.motion?.matches || this.userStarted)
+      );
+    }
+
+    private syncPlayback() {
+      const video = this.video;
+      if (!video) return;
+      if (!this.shouldPlay()) {
+        video.pause();
+        this.updateButton();
+        return;
+      }
+      video
+        .play()
+        .then(() => {
+          // Loading can finish after scrolling away, changing preferences, or leaving the page.
+          if (!this.shouldPlay()) video.pause();
+          this.updateButton();
+        })
+        .catch((error: unknown) => {
+          if (error instanceof DOMException && error.name === 'NotAllowedError') {
+            this.autoplayBlocked = true;
+          }
+          // Keep the poster when autoplay is unavailable; a click can still start playback.
+          this.updateButton();
+        });
+    }
+
+    private updateButton() {
+      if (!this.button || !this.video) return;
+      const playing = !this.video.paused;
+      this.button.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} recording: ${this.dataset.label}`);
+      this.button.setAttribute('aria-pressed', String(playing));
+    }
+
+    disconnectedCallback() {
+      this.visible = false;
+      this.events?.abort();
+      this.observer?.disconnect();
+      this.video?.pause();
+    }
+  }
+
+  if (!customElements.get('feature-recording')) customElements.define('feature-recording', FeatureRecording);
+</script>

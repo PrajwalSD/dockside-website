@@ -1,38 +1,38 @@
 ---
+import ShelfCapture from '~/components/common/ShelfCapture.astro';
+import SearchDemo from '~/components/common/SearchDemo.astro';
+import RoadmapSection from '~/components/common/RoadmapSection.astro';
+import CommunityCard from '~/components/common/CommunityCard.astro';
+import PerformanceDemo from '~/components/common/PerformanceDemo.astro';
+import VideoExpandButton from '~/components/common/VideoExpandButton.astro';
 import Layout from '~/layouts/PageLayout.astro';
 
 import Header from '~/components/widgets/Header.astro';
 import { Icon } from 'astro-icon/components';
-import HeroText from '~/components/widgets/HeroText.astro';
 
-import Prices from '~/components/widgets/Pricing.astro';
+import DocksidePricing from '~/components/common/DocksidePricing.astro';
+import FeatureHighlights from '~/components/common/FeatureHighlights.astro';
+import SplitFeaturePanel from '~/components/common/SplitFeaturePanel.astro';
+import LanguagesAndPerformance from '~/components/common/LanguagesAndPerformance.astro';
+import ShelfShowcase from '~/components/common/ShelfShowcase.astro';
+import FeaturedReviews from '~/components/common/FeaturedReviews.astro';
 
 import Hero2 from '~/components/widgets/Hero2.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
 import Features3 from '~/components/widgets/Features3.astro';
-import Content from '~/components/widgets/Content.astro';
+import ProductCapabilities from '~/components/common/ProductCapabilities.astro';
 import Testimonials from '~/components/widgets/Testimonials.astro';
 // import RedditFeed from '~/components/widgets/RedditFeed.astro';
 import IntegrationsMarquee from '~/components/widgets/IntegrationsMarquee.astro';
 import FeaturedInStrip from '~/components/widgets/FeaturedInStrip.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
-import Stats from '~/components/widgets/Stats.astro';
-import BlogLatestPosts from '~/components/widgets/BlogLatestPosts.astro';
 
-import Button from '~/components/ui/Button.astro';
-import Image from '~/components/common/Image.astro';
-import AutoSlidingSectionImages from '~/components/common/AutoSlidingSectionImages.astro';
-import SectionImage from '~/components/common/SectionImage.astro';
+import FeatureRecording from '~/components/common/FeatureRecording.astro';
+import IMacFrame from '~/components/common/IMacFrame.astro';
 import VimeoAutoplayOnVisible from '~/components/VimeoAutoplayOnVisible.astro';
 import DocksideJsonLd from '~/components/seo/DocksideJsonLd.astro';
+import { vimeoDemoUrl } from '~/utils/vimeo';
 
 import { docksideFaqItems } from '~/data/docksideFaqItems';
-
-const appStoreImg = '~/assets/images/app-store.png';
-const appStoreDownloadLink = 'https://github.com/onwidget/astrowind';
-
-const googlePlayImg = '~/assets/images/google-play.png';
-const googlePlayDownloadLink = 'https://github.com/onwidget/astrowind';
 
 const docksideMetaDescription =
   'Dockside for Mac: native file shelf and Dock companion beside your Dock—staging for files, folders, links, apps, and text; recent screenshots & downloads; folder watch and drop zones. Apple Notarized, offline, macOS 13+. 14-day trial; $5.99 lifetime.';
@@ -55,15 +55,12 @@ const featuredReviewHerman = 'The ghost of Steve Jobs approves of this.';
 
 const featuredReviewAndrew = 'This is the best file shelf app for macOS. Period.';
 
-const featuredReviewMacVince =
-  "This might just be the single most customizable Mac app I've ever seen.";
+const featuredReviewMacVince = "This might just be the single most customizable Mac app I've ever seen.";
 
 const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
-
 ---
 
 <Layout metadata={metadata}>
-
   <Fragment slot="header">
     <Header
       position="right"
@@ -112,10 +109,10 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
         target: '_blank',
       },
     ]}
-    video="https://vimeo.com/1057500088?autoplay=1&background=0&controls=1&title=0&byline=0&portrait=0&pip=0"
-	>
+    video="https://vimeo.com/1057500088"
+  >
     <Fragment slot="title">
-      <span class="text-accent dark:text-blue-600 font-semibold">Dockside for Mac:</span>
+      <span class="text-accent dark:text-blue-600 font-semibold">Dockside for Mac</span>
       <br />
       <span class="hero-tagline-words" data-reveal-stagger>
         <span class="hero-tagline-word">Drag,</span>
@@ -125,62 +122,74 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
     </Fragment>
 
     <Fragment slot="subtitle">
-      <span class="sm:inline">
-		Dockside is the most powerful & customisable file shelf ever built for Mac, designed to keep your essentials close in a way that feels simple, flexible, and out of the way. It can live beside your Dock or independently of your Dock on any edge of your screen, making the most of unused space with remarkable customizability. With flexible drag zones, workflow automations, quick access to recent screenshots and downloads, and folder monitoring, Dockside creates a shelf that beautifully adapts to how you work. <a href="/best-mac-file-shelf-dockside" style="text-decoration: underline; text-decoration-style: dotted;">How is Dockside different from other shelf apps?</a>
-        <br /><br />
-        Explore the full app
-        with a <a style="text-decoration: underline; text-decoration-style: dotted;">free 14-day trial</a>, or purchase
-        a <a style="text-decoration: underline; text-decoration-style: dotted;">lifetime license for $5.99</a>, no
-        subscriptions.
-        <br />
-      </span>
+      Dockside is the most powerful &amp; customisable file shelf ever built for Mac, designed to keep your essentials
+      close in a way that feels simple, flexible, and out of the way.
+    </Fragment>
+
+    <Fragment slot="details">
+      <p>
+        It can live beside your Dock or independently of your Dock on any edge of your screen, making the most of unused
+        space with remarkable customizability.
+      </p>
+      <p>
+        With flexible drag zones, workflow automations, quick access to recent screenshots and downloads, and folder
+        monitoring, Dockside creates a shelf that beautifully adapts to how you work. <a
+          href="/best-mac-file-shelf-dockside">How is Dockside different from other shelf apps?</a
+        >
+      </p>
+    </Fragment>
+
+    <Fragment slot="trial">
+      Explore the full app with a <a>free 14-day trial</a>, or purchase a <a>lifetime license for $5.99</a>, no
+      subscriptions.
     </Fragment>
 
     <Fragment slot="content">
-      <div
-        class="not-prose mx-auto mt-4 max-w-3xl lg:mx-0"
-        role="region"
-        aria-label="Download assurances and releases"
-      >
+      <div class="not-prose mx-auto mt-4 max-w-3xl lg:mx-0" role="region" aria-label="Download assurances and releases">
         <p
           class="m-0 flex flex-wrap items-center justify-center gap-y-1.5 text-center text-xs font-normal leading-relaxed text-muted sm:flex-nowrap sm:overflow-x-auto sm:whitespace-nowrap sm:text-left lg:justify-start"
         >
           <span class="inline-flex items-center gap-1.5 whitespace-nowrap [&_svg]:opacity-80">
-            <Icon
-              name="tabler:circle-check"
-              class="h-[0.95rem] w-[0.95rem] shrink-0"
-              aria-hidden="true"
-            />
-            <span>Apple-notarised</span>
+            <Icon name="tabler:circle-check" class="h-[0.95rem] w-[0.95rem] shrink-0" aria-hidden="true" />
+            <span>Notarised</span>
           </span>
           <span
             class="hidden select-none px-2 text-[11px] text-slate-400/30 dark:text-slate-500/35 sm:inline"
-            aria-hidden="true"
-            >•</span>
+            aria-hidden="true">•</span
+          >
           <span class="inline-flex items-center gap-1.5 whitespace-nowrap [&_svg]:opacity-80">
             <Icon name="tabler:brand-apple" class="h-[0.95rem] w-[0.95rem] shrink-0" aria-hidden="true" />
             <span>macOS 13+</span>
           </span>
           <span
             class="hidden select-none px-2 text-[11px] text-slate-400/30 dark:text-slate-500/35 sm:inline"
-            aria-hidden="true"
-            >•</span>
+            aria-hidden="true">•</span
+          >
           <span class="inline-flex items-center gap-1.5 whitespace-nowrap [&_svg]:opacity-80">
             <Icon name="tabler:clock" class="h-[0.95rem] w-[0.95rem] shrink-0" aria-hidden="true" />
             <span>14-day trial</span>
           </span>
           <span
             class="hidden select-none px-2 text-[11px] text-slate-400/30 dark:text-slate-500/35 sm:inline"
-            aria-hidden="true"
-            >•</span>
+            aria-hidden="true">•</span
+          >
           <span class="inline-flex items-center gap-1.5 whitespace-nowrap [&_svg]:opacity-80">
             <Icon name="tabler:brand-swift" class="h-[0.95rem] w-[0.95rem] shrink-0" aria-hidden="true" />
-            <span>Native App</span>
+            <span>Native</span>
           </span>
           <span
             class="hidden select-none px-2 text-[11px] text-slate-400/30 dark:text-slate-500/35 sm:inline"
-            aria-hidden="true"
-            >•</span>
+            aria-hidden="true">•</span
+          >
+          <span class="inline-flex items-center gap-1.5 whitespace-nowrap [&_svg]:opacity-80"
+            ><Icon name="tabler:history" class="h-[0.95rem] w-[0.95rem] shrink-0" aria-hidden="true" /><span
+              >2+ years active</span
+            ></span
+          >
+          <span
+            class="hidden select-none px-2 text-[11px] text-slate-400/30 dark:text-slate-500/35 sm:inline"
+            aria-hidden="true">•</span
+          >
           <span class="inline-flex min-w-0 max-w-full items-center">
             <a
               href="https://github.com/PrajwalSD/Dockside/releases"
@@ -210,12 +219,7 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
     aria-modal="true"
     aria-labelledby="dockside-homebrew-modal-title"
   >
-    <div
-      class="absolute inset-0 bg-black/55 backdrop-blur-[2px]"
-      data-homebrew-modal-close
-      aria-hidden="true"
-    >
-    </div>
+    <div class="absolute inset-0 bg-black/55 backdrop-blur-[2px]" data-homebrew-modal-close aria-hidden="true"></div>
     <div
       class="relative z-10 w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-black/5 dark:bg-slate-900 dark:ring-white/10 sm:p-8"
     >
@@ -226,9 +230,7 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
         Install Dockside via Homebrew
       </h2>
       <div class="mt-6 overflow-hidden rounded-xl border border-slate-700/90 bg-[#1a1b1e] shadow-lg">
-        <div
-          class="relative flex h-9 shrink-0 items-center justify-center border-b border-slate-600/60 bg-[#323232]"
-        >
+        <div class="relative flex h-9 shrink-0 items-center justify-center border-b border-slate-600/60 bg-[#323232]">
           <div class="absolute left-3 flex gap-1.5" aria-hidden="true">
             <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f57] ring-1 ring-black/20"></span>
             <span class="h-2.5 w-2.5 rounded-full bg-[#febc2e] ring-1 ring-black/20"></span>
@@ -241,7 +243,8 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
           <span
             id="dockside-brew-command-text"
             class="min-w-0 flex-1 break-all font-mono text-sm leading-relaxed text-white"
-          >brew install --cask dockside</span>
+            >brew install --cask dockside</span
+          >
           <button
             type="button"
             id="dockside-brew-copy"
@@ -249,7 +252,9 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
             aria-label="Copy command"
           >
             <span class="dockside-brew-copy-icon"><Icon name="tabler:copy" class="h-4 w-4" /></span>
-            <span class="dockside-brew-copied-icon hidden"><Icon name="tabler:check" class="h-4 w-4 text-emerald-400" /></span>
+            <span class="dockside-brew-copied-icon hidden"
+              ><Icon name="tabler:check" class="h-4 w-4 text-emerald-400" /></span
+            >
           </button>
         </div>
       </div>
@@ -264,182 +269,251 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
   </div>
 
   <script>
-	function loadGitHubStats() {
-	  const el = document.getElementById('github-stats');
-	  if (!el) return;
-	  fetch('https://api.github.com/repos/PrajwalSD/Dockside/releases?per_page=100', {
-		headers: { Accept: 'application/vnd.github.v3+json' }
-	  })
-		.then((r) => r.json())
-		.then((releases) => {
-		  if (!Array.isArray(releases) || releases.length === 0) {
-			el.innerHTML = '<span class="text-muted opacity-80">View releases</span>';
-			return;
-		  }
-		  const latest = releases[0];
-		  const tag = latest.tag_name || '';
-		  const pub = latest.published_at ? new Date(latest.published_at) : null;
-		  const dateStr = pub ? pub.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
-		  const count = releases.length;
-		  const countStr = count >= 100 ? '100+' : count;
-		  const dot =
-			'<span class="mx-1.5 text-slate-400/35 dark:text-slate-500/40 select-none" aria-hidden="true">•</span>';
-		  el.innerHTML = `<span class="font-medium text-page opacity-90 dark:opacity-95">${tag}</span>${dot}<span>${dateStr}</span>${dot}<span>${countStr} releases</span>`;
-		})
-		.catch(() => {
-		  el.innerHTML = '<span class="text-muted opacity-80">View releases →</span>';
-		});
-	}
-	loadGitHubStats();
-	document.addEventListener('astro:page-load', loadGitHubStats);
+    function loadGitHubStats() {
+      const el = document.getElementById('github-stats');
+      if (!el) return;
+      fetch('https://api.github.com/repos/PrajwalSD/Dockside/releases?per_page=100', {
+        headers: { Accept: 'application/vnd.github.v3+json' },
+      })
+        .then((r) => r.json())
+        .then((releases) => {
+          if (!Array.isArray(releases) || releases.length === 0) {
+            el.innerHTML = '<span class="text-muted opacity-80">View releases</span>';
+            return;
+          }
+          const latest = releases[0];
+          const tag = latest.tag_name || '';
+          const pub = latest.published_at ? new Date(latest.published_at) : null;
+          const dateStr = pub
+            ? pub.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+            : '';
+          const count = releases.length;
+          const countStr = count >= 100 ? '100+' : count;
+          el.textContent = tag || 'View releases';
+          const link = el.closest('a');
+          const details = `${tag} · ${dateStr} · ${countStr} releases`;
+          link?.setAttribute('title', details);
+          link?.setAttribute('aria-label', `Latest Dockside release: ${details}`);
+        })
+        .catch(() => {
+          el.innerHTML = '<span class="text-muted opacity-80">View releases →</span>';
+        });
+    }
+    loadGitHubStats();
+    document.addEventListener('astro:page-load', loadGitHubStats);
 
-	function closeDocksideHomebrewModal() {
-	  const modal = document.getElementById('dockside-homebrew-modal');
-	  if (!modal) return;
-	  modal.classList.add('hidden');
-	  modal.classList.remove('flex');
-	  document.body.classList.remove('overflow-hidden');
-	}
+    function closeDocksideHomebrewModal() {
+      const modal = document.getElementById('dockside-homebrew-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
 
-	function initDocksideHomebrewModal() {
-	  const modal = document.getElementById('dockside-homebrew-modal');
-	  const openBtn = document.getElementById('dockside-open-homebrew-modal');
-	  const cmdEl = document.getElementById('dockside-brew-command-text');
-	  const copyBtn = document.getElementById('dockside-brew-copy');
-	  if (!modal || !openBtn) return;
+    function initDocksideHomebrewModal() {
+      const modal = document.getElementById('dockside-homebrew-modal');
+      const openBtn = document.getElementById('dockside-open-homebrew-modal');
+      const cmdEl = document.getElementById('dockside-brew-command-text');
+      const copyBtn = document.getElementById('dockside-brew-copy');
+      if (!modal || !openBtn) return;
 
-	  const open = () => {
-		modal.classList.remove('hidden');
-		modal.classList.add('flex');
-		document.body.classList.add('overflow-hidden');
-	  };
+      const open = () => {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+      };
 
-	  openBtn.onclick = (e) => {
-		e.preventDefault();
-		open();
-	  };
-	  modal.querySelectorAll('[data-homebrew-modal-close]').forEach((el) => {
-		el.onclick = () => closeDocksideHomebrewModal();
-	  });
+      openBtn.onclick = (e) => {
+        e.preventDefault();
+        open();
+      };
+      modal.querySelectorAll<HTMLElement>('[data-homebrew-modal-close]').forEach((el) => {
+        el.onclick = () => closeDocksideHomebrewModal();
+      });
 
-	  if (copyBtn && cmdEl) {
-		copyBtn.onclick = async () => {
-		  const text = (cmdEl.textContent || '').trim() || 'brew install --cask dockside';
-		  try {
-			await navigator.clipboard.writeText(text);
-		  } catch {
-			return;
-		  }
-		  const ic = copyBtn.querySelector('.dockside-brew-copy-icon');
-		  const ok = copyBtn.querySelector('.dockside-brew-copied-icon');
-		  ic?.classList.add('hidden');
-		  ok?.classList.remove('hidden');
-		  setTimeout(() => {
-			ic?.classList.remove('hidden');
-			ok?.classList.add('hidden');
-		  }, 1600);
-		};
-	  }
-	}
+      if (copyBtn && cmdEl) {
+        copyBtn.onclick = async () => {
+          const text = (cmdEl.textContent || '').trim() || 'brew install --cask dockside';
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch {
+            return;
+          }
+          const ic = copyBtn.querySelector('.dockside-brew-copy-icon');
+          const ok = copyBtn.querySelector('.dockside-brew-copied-icon');
+          ic?.classList.add('hidden');
+          ok?.classList.remove('hidden');
+          setTimeout(() => {
+            ic?.classList.remove('hidden');
+            ok?.classList.add('hidden');
+          }, 1600);
+        };
+      }
+    }
 
-	if (!document.documentElement.dataset.docksideBrewEsc) {
-	  document.documentElement.dataset.docksideBrewEsc = '1';
-	  document.addEventListener('keydown', (e) => {
-		if (e.key !== 'Escape') return;
-		const modal = document.getElementById('dockside-homebrew-modal');
-		if (modal && modal.classList.contains('flex')) closeDocksideHomebrewModal();
-	  });
-	}
+    if (!document.documentElement.dataset.docksideBrewEsc) {
+      document.documentElement.dataset.docksideBrewEsc = '1';
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const modal = document.getElementById('dockside-homebrew-modal');
+        if (modal && modal.classList.contains('flex')) closeDocksideHomebrewModal();
+      });
+    }
 
-	initDocksideHomebrewModal();
-	document.addEventListener('astro:page-load', initDocksideHomebrewModal);
+    initDocksideHomebrewModal();
+    document.addEventListener('astro:page-load', initDocksideHomebrewModal);
   </script>
 
+  <LanguagesAndPerformance section="performance" />
+  <PerformanceDemo />
+
   <Testimonials
-	id="reviews"
-	title="Loved & Trusted by 1000+ Dockside Users"
-	subtitle="5.0 ★★★★★"
-	tagline="Reviews"
-	layout="infinite"
-	callToAction={{
-		href: 'https://hachipoo.gumroad.com/l/dockside',
-		target: '_blank',
-		text: 'Read all reviews',
-		rel: 'noopener'
-	}}
-	testimonials={[
-		{
-		title: 'Very helpful app',
-		testimonial: 'Very helpfull app. you should try it first!',
-		name: 'Wawan Kuncoro',
-		rating: 5,
-		},
-		{
-		title: 'Great app + great dev',
-		testimonial: 'Great app and developer already fixed a bug I found and implemented a simple feature suggestion all before my trial even expired.',
-		name: 'Robert',
-		rating: 5,
-		},
-		{
-		title: 'Productivity booster',
-		testimonial: 'A nice productivity-enhancing tool indeed. I found it very useful.',
-		name: 'Ervins',
-		rating: 5,
-		},
-		{
-		title: 'Immediate buy',
-		testimonial: `This is gonna be great. I didn't know that this thing makes some workflow thingies sooo much better for me. Well designed, no subscription. Immediate buy. Thank you!`,
-		name: 'Carsten Pohlink',
-		rating: 5,
-		},
-		{
-		title: 'My setup',
-		testimonial: '- Left DockSids : using files - Right Dockside : recent files',
-		name: 'TOMOHIKO KANEKO',
-		rating: 5,
-		},
-	]}
-	>
+    id="reviews"
+    title="Loved & Trusted by 3,000+ Dockside Users"
+    subtitle="5.0 ★★★★★"
+    tagline="Reviews"
+    layout="infinite"
+    callToAction={{
+      href: 'https://hachipoo.gumroad.com/l/dockside',
+      target: '_blank',
+      text: 'Read all reviews',
+      rel: 'noopener',
+    }}
+    testimonials={[
+      {
+        title: 'Very helpful app',
+        testimonial: 'Very helpfull app. you should try it first!',
+        name: 'Wawan Kuncoro',
+        rating: 5,
+      },
+      {
+        title: 'Great app + great dev',
+        testimonial:
+          'Great app and developer already fixed a bug I found and implemented a simple feature suggestion all before my trial even expired.',
+        name: 'Robert',
+        rating: 5,
+      },
+      {
+        title: 'Productivity booster',
+        testimonial: 'A nice productivity-enhancing tool indeed. I found it very useful.',
+        name: 'Ervins',
+        rating: 5,
+      },
+      {
+        title: 'Immediate buy',
+        testimonial: `This is gonna be great. I didn't know that this thing makes some workflow thingies sooo much better for me. Well designed, no subscription. Immediate buy. Thank you!`,
+        name: 'Carsten Pohlink',
+        rating: 5,
+      },
+      {
+        title: 'My setup',
+        testimonial: '- Left DockSids : using files - Right Dockside : recent files',
+        name: 'TOMOHIKO KANEKO',
+        rating: 5,
+      },
+    ]}
+  >
     <Fragment slot="featured">
-      <div class="space-y-6 md:space-y-8">
-        <div class="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-br from-slate-50 via-white to-violet-50/35 p-8 shadow-[0_24px_80px_-24px_rgba(15,23,42,0.2)] dark:border-slate-600/50 dark:from-slate-900 dark:via-slate-900/95 dark:to-violet-950/25 dark:shadow-[0_28px_90px_-28px_rgba(0,0,0,0.55)] md:p-10 md:pl-12">
-          <Icon name="tabler:quote" class="pointer-events-none absolute -right-1 -top-1 h-16 w-16 text-violet-200/80 dark:text-violet-500/20 md:h-24 md:w-24" aria-hidden="true" />
+      <div class="featured-video-review">
+        <figure class="featured-video-copy">
+          <Icon name="tabler:quote-filled" class="featured-video-quote-mark" aria-hidden="true" />
+          <blockquote cite={featuredMacVinceUrl}><p>{featuredReviewMacVince}</p></blockquote>
+          <figcaption>
+            <a href={featuredMacVinceUrl} target="_blank" rel="noopener noreferrer">
+              <cite>MacVince’s review</cite><Icon name="tabler:arrow-up-right" aria-hidden="true" />
+            </a>
+          </figcaption>
+        </figure>
+        <div class="featured-video-player" data-media-frame>
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/06Zn0NVoG2g"
+            title="MacVince reviews Dockside for Mac"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+          <VideoExpandButton />
+        </div>
+      </div>
+      <FeaturedReviews>
+        <div
+          class="featured-review relative overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-br from-slate-50 via-white to-violet-50/35 p-8 shadow-[0_24px_80px_-24px_rgba(15,23,42,0.2)] dark:border-slate-600/50 dark:from-slate-900 dark:via-slate-900/95 dark:to-violet-950/25 dark:shadow-[0_28px_90px_-28px_rgba(0,0,0,0.55)] md:p-10 md:pl-12"
+        >
+          <Icon
+            name="tabler:quote-filled"
+            class="pointer-events-none absolute -right-1 -top-1 h-16 w-16 text-violet-200/80 dark:text-violet-500/20 md:h-24 md:w-24"
+            aria-hidden="true"
+          />
           <div class="mb-5 flex gap-0.5" aria-label="5 out of 5 stars">
-            {[...Array(5)].map((_, i) => (
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5 shrink-0 text-amber-400" aria-hidden="true">
-                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.966a1 1 0 00.95.69h4.174c.969 0 1.371 1.24.588 1.81l-3.378 2.455a1 1 0 00-.364 1.118l1.287 3.966c.299.921-.755 1.688-1.54 1.118l-3.378-2.455a1 1 0 00-1.176 0l-3.378 2.455c-.784.57-1.838-.197-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.05 9.393c-.783-.57-.38-1.81.588-1.81h4.174a1 1 0 00.95-.69l1.287-3.966z" />
-              </svg>
-            ))}
+            {
+              [...Array(5)].map(() => (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  class="h-5 w-5 shrink-0 text-amber-400"
+                  aria-hidden="true"
+                >
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.966a1 1 0 00.95.69h4.174c.969 0 1.371 1.24.588 1.81l-3.378 2.455a1 1 0 00-.364 1.118l1.287 3.966c.299.921-.755 1.688-1.54 1.118l-3.378-2.455a1 1 0 00-1.176 0l-3.378 2.455c-.784.57-1.838-.197-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.05 9.393c-.783-.57-.38-1.81.588-1.81h4.174a1 1 0 00.95-.69l1.287-3.966z" />
+                </svg>
+              ))
+            }
           </div>
           <blockquote class="-ml-0.5 border-l-4 border-violet-500/80 pl-5 dark:border-violet-400/70 md:pl-6">
-            <p class="text-pretty text-xl font-semibold leading-snug text-slate-800 dark:text-slate-100 md:text-2xl">{featuredReviewHerman}</p>
+            <p class="text-pretty text-xl font-semibold leading-snug text-slate-800 dark:text-slate-100 md:text-2xl">
+              {featuredReviewHerman}
+            </p>
           </blockquote>
           <footer class="mt-6">
             <span class="text-sm font-semibold text-slate-900 dark:text-slate-100">Herman White</span>
           </footer>
         </div>
 
-        <div class="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-br from-slate-50 via-white to-emerald-50/35 p-8 shadow-[0_24px_80px_-24px_rgba(15,23,42,0.2)] dark:border-slate-600/50 dark:from-slate-900 dark:via-slate-900/95 dark:to-emerald-950/25 dark:shadow-[0_28px_90px_-28px_rgba(0,0,0,0.55)] md:p-10 md:pl-12">
-          <Icon name="tabler:quote" class="pointer-events-none absolute -right-1 -top-1 h-16 w-16 text-emerald-200/80 dark:text-emerald-500/20 md:h-24 md:w-24" aria-hidden="true" />
+        <div
+          class="featured-review relative overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-br from-slate-50 via-white to-emerald-50/35 p-8 shadow-[0_24px_80px_-24px_rgba(15,23,42,0.2)] dark:border-slate-600/50 dark:from-slate-900 dark:via-slate-900/95 dark:to-emerald-950/25 dark:shadow-[0_28px_90px_-28px_rgba(0,0,0,0.55)] md:p-10 md:pl-12"
+        >
+          <Icon
+            name="tabler:quote-filled"
+            class="pointer-events-none absolute -right-1 -top-1 h-16 w-16 text-emerald-200/80 dark:text-emerald-500/20 md:h-24 md:w-24"
+            aria-hidden="true"
+          />
           <div class="mb-5 flex gap-0.5" aria-label="5 out of 5 stars">
-            {[...Array(5)].map((_, i) => (
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5 shrink-0 text-amber-400" aria-hidden="true">
-                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.966a1 1 0 00.95.69h4.174c.969 0 1.371 1.24.588 1.81l-3.378 2.455a1 1 0 00-.364 1.118l1.287 3.966c.299.921-.755 1.688-1.54 1.118l-3.378-2.455a1 1 0 00-1.176 0l-3.378 2.455c-.784.57-1.838-.197-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.05 9.393c-.783-.57-.38-1.81.588-1.81h4.174a1 1 0 00.95-.69l1.287-3.966z" />
-              </svg>
-            ))}
+            {
+              [...Array(5)].map(() => (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  class="h-5 w-5 shrink-0 text-amber-400"
+                  aria-hidden="true"
+                >
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.966a1 1 0 00.95.69h4.174c.969 0 1.371 1.24.588 1.81l-3.378 2.455a1 1 0 00-.364 1.118l1.287 3.966c.299.921-.755 1.688-1.54 1.118l-3.378-2.455a1 1 0 00-1.176 0l-3.378 2.455c-.784.57-1.838-.197-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.05 9.393c-.783-.57-.38-1.81.588-1.81h4.174a1 1 0 00.95-.69l1.287-3.966z" />
+                </svg>
+              ))
+            }
           </div>
           <blockquote class="-ml-0.5 border-l-4 border-emerald-600/75 pl-5 dark:border-emerald-400/70 md:pl-6">
-            <p class="text-pretty text-xl font-semibold leading-snug text-slate-800 dark:text-slate-100 md:text-2xl">{featuredReviewAndrew}</p>
+            <p class="text-pretty text-xl font-semibold leading-snug text-slate-800 dark:text-slate-100 md:text-2xl">
+              {featuredReviewAndrew}
+            </p>
           </blockquote>
           <footer class="mt-6">
             <span class="text-sm font-semibold text-slate-900 dark:text-slate-100">Andrew</span>
           </footer>
         </div>
 
-        <div class="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-br from-slate-50 via-white to-blue-50/40 p-8 shadow-[0_24px_80px_-24px_rgba(15,23,42,0.2)] dark:border-slate-600/50 dark:from-slate-900 dark:via-slate-900/95 dark:to-blue-950/30 dark:shadow-[0_28px_90px_-28px_rgba(0,0,0,0.55)] md:p-10 md:pl-12">
-          <Icon name="tabler:quote" class="pointer-events-none absolute -right-1 -top-1 h-20 w-20 text-blue-200/80 dark:text-blue-500/20 md:h-28 md:w-28" aria-hidden="true" />
+        <div
+          class="featured-review relative overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-br from-slate-50 via-white to-blue-50/40 p-8 shadow-[0_24px_80px_-24px_rgba(15,23,42,0.2)] dark:border-slate-600/50 dark:from-slate-900 dark:via-slate-900/95 dark:to-blue-950/30 dark:shadow-[0_28px_90px_-28px_rgba(0,0,0,0.55)] md:p-10 md:pl-12"
+        >
+          <Icon
+            name="tabler:quote-filled"
+            class="pointer-events-none absolute -right-1 -top-1 h-20 w-20 text-blue-200/80 dark:text-blue-500/20 md:h-28 md:w-28"
+            aria-hidden="true"
+          />
           <blockquote class="-ml-0.5 border-l-4 border-blue-500/80 pl-5 dark:border-blue-400/80 md:pl-6">
-            <p class="text-pretty text-lg font-medium leading-relaxed text-slate-800 dark:text-slate-100 md:text-xl">{featuredReviewAppAddict}</p>
+            <p class="text-pretty text-lg font-medium leading-relaxed text-slate-800 dark:text-slate-100 md:text-xl">
+              {featuredReviewAppAddict}
+            </p>
           </blockquote>
           <footer class="mt-8 flex flex-wrap items-center gap-2">
             <a
@@ -454,26 +528,8 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
             <span class="text-sm text-slate-500 dark:text-slate-400">Review</span>
           </footer>
         </div>
-
-        <div class="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-br from-slate-50 via-white to-rose-50/40 p-8 shadow-[0_24px_80px_-24px_rgba(15,23,42,0.2)] dark:border-slate-600/50 dark:from-slate-900 dark:via-slate-900/95 dark:to-rose-950/30 dark:shadow-[0_28px_90px_-28px_rgba(0,0,0,0.55)] md:p-10 md:pl-12">
-          <Icon name="tabler:quote" class="pointer-events-none absolute -right-1 -top-1 h-20 w-20 text-rose-200/80 dark:text-rose-500/20 md:h-28 md:w-28" aria-hidden="true" />
-          <blockquote class="-ml-0.5 border-l-4 border-rose-500/80 pl-5 dark:border-rose-400/80 md:pl-6">
-            <p class="text-pretty text-lg font-medium leading-relaxed text-slate-800 dark:text-slate-100 md:text-xl">{featuredReviewMacVince}</p>
-          </blockquote>
-          <footer class="mt-8 flex flex-wrap items-center gap-2">
-            <a
-              href={featuredMacVinceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-sm font-semibold text-slate-900 underline decoration-dotted underline-offset-2 hover:text-rose-700 dark:text-slate-100 dark:hover:text-rose-400"
-            >
-              MacVince
-            </a>
-            <span class="text-slate-400 dark:text-slate-500" aria-hidden="true">•</span>
-            <span class="text-sm text-slate-500 dark:text-slate-400">Video</span>
-          </footer>
-        </div>
-      </div>
+      </FeaturedReviews>
+      <FeaturedInStrip embedded />
     </Fragment>
   </Testimonials>
 
@@ -488,159 +544,154 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
 	/>
   -->
 
-  
-  
   <!-- Content Widget **************** -->
 
-  <div class="relative mx-auto max-w-7xl px-4 md:px-6 py-12 md:py-16 lg:py-20 text-default" data-reveal="section">
-    <div class="mb-8 md:mx-auto md:mb-12 text-center max-w-3xl">
-      <h2 class="font-bold leading-tighter tracking-tighter font-heading text-heading text-3xl md:text-4xl" data-reveal="blur">
-        Dockside is the perfect companion to your Dock
-      </h2>
-      <p class="mt-4 text-muted text-xl" data-reveal="blur">
-	  Whether you're studying for exams, tackling creative projects, managing tasks at work, coding your next app, or simply using your Mac for everyday tasks, 
-	  Dockside is the ultimate Dock companion—streamlining your workflow and always ready when you need it.
-	  <span class="text-accent dark:text-blue-600 font-semibold">Dockside speaks your language</span>—supporting Chinese, Spanish, German, Korean, Japanese, and French.
-      </p>
-    </div>
-
-    <FeaturedInStrip embedded />
-
-    <div class="mt-10 md:mt-14">
-      <div class="mx-auto mb-5 max-w-6xl border-t border-slate-200/70 dark:border-slate-600/50 md:mb-6"></div>
-      <div class="mx-auto mb-5 max-w-3xl text-center md:mb-6">
-        <h3 class="text-2xl font-bold tracking-tight text-heading dark:text-white sm:text-3xl">
-          Your Shelves, Your Choice
-        </h3>
-        <p class="mt-3 text-base leading-relaxed text-muted md:text-lg">
-          Pin Dockside to any screen and switch between bottom or vertical modes, just like the Dock. Auto-hide with
-          the Dock or keep it independent, and place it next to the Dock or on its own anywhere that fits your setup.
-        </p>
-      </div>
-
-      <div class="mt-4 md:mt-6">
-        <AutoSlidingSectionImages
-          slides={[
-            { src: '/normal.png', alt: 'Dockside normal shelf view' },
-            { src: '/spotify.png', alt: 'Dockside Spotify shelf view' },
-            { src: '/stats.png', alt: 'Dockside stats shelf view' },
-            { src: '/apps2.png', alt: 'Dockside app drawer shelf view' },
-          ]}
-          class="mx-auto w-full aspect-[3840/668] rounded-xl bg-slate-100 shadow-lg dark:bg-slate-900"
-          imageClass="object-contain object-center"
-          width={3840}
-          height={668}
+  <div class="product-panel-section">
+    <SplitFeaturePanel
+      title="Your shelves, your choice"
+      intro="Dockside is the perfect companion to your Dock."
+      items={[
+        {
+          title: 'Ready for whatever you’re working on',
+          description:
+            'Whether you’re studying for exams, tackling creative projects, managing tasks at work, coding your next app, or simply using your Mac for everyday tasks, Dockside streamlines your workflow and stays ready when you need it.',
+          icon: 'tabler:device-desktop',
+        },
+        {
+          title: 'Make room for your setup',
+          description:
+            'Pin Dockside to any screen and switch between bottom or vertical modes, just like the Dock. Auto-hide with the Dock or keep it independent, and place it next to the Dock or on its own anywhere that fits your setup.',
+          icon: 'tabler:layout-sidebar',
+        },
+      ]}
+    >
+      <div class="panel-shelves">
+        <ShelfCapture
+          src="/recordings/shelves/current/applications-and-files.webp"
+          alt="Applications and file areas side by side in Dockside"
         />
+        <ShelfCapture src="/recordings/shelves/current/media-controls.webp" alt="Media controls beside your Dock" />
+        <ShelfCapture src="/recordings/shelves/current/world-clock.webp" alt="A world clock on your shelf" />
       </div>
-    </div>
+    </SplitFeaturePanel>
   </div>
 
   <!-- Pixel Perfect — Materials & Themes -->
-  <div class="relative mx-auto max-w-7xl px-4 md:px-6 py-12 md:py-16 lg:py-20 text-default" data-reveal="section">
+  <div
+    class="marketing-section relative mx-auto max-w-7xl px-4 md:px-6 py-12 md:py-16 lg:py-20 text-default"
+    data-reveal="section"
+  >
     <div class="mb-8 md:mx-auto md:mb-12 text-center max-w-3xl">
-      <p class="text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase" data-reveal="blur">Meticulously crafted</p>
-      <h2 class="font-bold leading-tighter tracking-tighter font-heading text-heading text-3xl md:text-4xl" data-reveal="blur">
-        Pixel Perfect. Most customisable shelf app ever.
+      <h2
+        class="font-bold leading-tighter tracking-tighter font-heading text-heading text-3xl md:text-4xl"
+        data-reveal="blur"
+      >
+        Pixel perfect, in every detail.
       </h2>
       <p class="mt-4 text-muted text-xl" data-reveal="blur">
-        Every material in Dockside is crafted with obsessive attention to detail. Choose from Transparent, Dock-like, and Opaque modes—each with full light and dark theme support. All of the materials, configurations, and more can be customised to your liking. And with Liquid Glass on macOS Tahoe, Dockside feels truly native, blending seamlessly into your desktop.
+        Every material in Dockside is crafted with obsessive attention to detail. Choose from Transparent, Dock-like,
+        and Opaque modes—each with full light and dark theme support. All of the materials, configurations, and more can
+        be customised to your liking. And with Liquid Glass on macOS Tahoe, Dockside feels truly native, blending
+        seamlessly into your desktop.
       </p>
     </div>
 
     <div class="mx-auto mt-8 w-full max-w-xl min-w-0 md:mt-10" data-reveal="focus">
-      <div class="pixel-compare relative w-full overflow-hidden rounded-2xl shadow-lg select-none" style="cursor: ew-resize;">
+      <pixel-theme-compare
+        role="slider"
+        tabindex="0"
+        aria-label="Compare Dockside light and dark themes"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="50"
+        class="pixel-compare relative w-full overflow-hidden rounded-2xl shadow-lg select-none"
+        style="cursor: ew-resize;"
+      >
         <!-- Dark (background, full) -->
         <img src="/pixel2.png" alt="Dockside dark theme" class="block w-full" draggable="false" />
         <!-- Light (foreground, clip-path based) -->
-        <img src="/pixel1.png" alt="Dockside light theme" class="pixel-compare-top absolute inset-0 block w-full h-full object-cover" draggable="false" style="clip-path: inset(0 50% 0 0);" />
+        <img
+          src="/pixel1.png"
+          alt="Dockside light theme"
+          class="pixel-compare-top absolute inset-0 block w-full h-full object-cover"
+          draggable="false"
+          style="clip-path: inset(0 50% 0 0);"
+        />
         <!-- Slider handle -->
-        <div class="pixel-compare-handle absolute top-0 bottom-0 flex items-center justify-center pointer-events-none" style="left: 50%; transform: translateX(-50%); width: 3px; z-index: 10;">
+        <div
+          class="pixel-compare-handle absolute top-0 bottom-0 flex items-center justify-center pointer-events-none"
+          style="left: 50%; transform: translateX(-50%); width: 3px; z-index: 10;"
+        >
           <div class="absolute inset-0 bg-white/80 backdrop-blur-sm"></div>
-          <div class="relative z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md border border-slate-200">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M13 4l4 6-4 6M7 4L3 10l4 6" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div
+            class="relative z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md border border-slate-200"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+              ><path
+                d="M13 4l4 6-4 6M7 4L3 10l4 6"
+                stroke="#334155"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path></svg
+            >
           </div>
         </div>
-      </div>
+      </pixel-theme-compare>
+      <p class="mt-3 text-center text-sm text-muted">Light / Dark Mode · Liquid Glass</p>
     </div>
 
-    <script is:inline>
-    (function initCompareSliders() {
-      function setup(container) {
-        const topImg = container.querySelector('.pixel-compare-top');
-        const handle = container.querySelector('.pixel-compare-handle');
-        let dragging = false;
+    <ShelfShowcase />
 
-        function setPosition(x) {
-          const rect = container.getBoundingClientRect();
-          let pct = ((x - rect.left) / rect.width) * 100;
-          pct = Math.max(0, Math.min(100, pct));
-          topImg.style.clipPath = 'inset(0 ' + (100 - pct) + '% 0 0)';
-          handle.style.left = pct + '%';
-        }
-
-        container.addEventListener('mousedown', (e) => { dragging = true; setPosition(e.clientX); e.preventDefault(); });
-        window.addEventListener('mousemove', (e) => { if (dragging) setPosition(e.clientX); });
-        window.addEventListener('mouseup', () => { dragging = false; });
-
-        container.addEventListener('touchstart', (e) => { dragging = true; setPosition(e.touches[0].clientX); }, { passive: true });
-        window.addEventListener('touchmove', (e) => { if (dragging) setPosition(e.touches[0].clientX); });
-        window.addEventListener('touchend', () => { dragging = false; });
-      }
-
-      document.querySelectorAll('.pixel-compare').forEach(setup);
-      document.addEventListener('astro:after-swap', () => {
-        document.querySelectorAll('.pixel-compare').forEach(setup);
-      });
-    })();
+    <script>
+      import { PixelThemeCompare } from '~/utils/pixel-compare';
+      if (!customElements.get('pixel-theme-compare')) customElements.define('pixel-theme-compare', PixelThemeCompare);
     </script>
   </div>
 
   <!-- Wherever your Dock goes -->
   <section
     id="dock-flexibility"
-    class="relative mx-auto max-w-7xl scroll-mt-24 px-4 py-12 text-default bg-slate-50/50 dark:bg-slate-800/30 md:px-6 md:py-16 lg:py-20 md:scroll-mt-28"
+    class="marketing-section relative mx-auto max-w-7xl scroll-mt-24 px-4 py-12 text-default md:px-6 md:py-16 lg:py-20 md:scroll-mt-28"
     data-reveal="section"
   >
     <div class="mb-8 md:mb-12 text-center max-w-3xl mx-auto px-0 sm:px-2">
-      <p class="text-sm sm:text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase" data-reveal="blur">Flexibility</p>
       <h2
         class="font-bold leading-tight sm:leading-tighter tracking-tighter font-heading text-heading text-2xl sm:text-3xl md:text-4xl mt-2 text-balance px-1"
         data-reveal="blur"
       >
-        Wherever your Dock goes, Dockside follows
+        Fits your setup. Works your way.
       </h2>
-      <p class="mt-3 sm:mt-4 text-muted text-base sm:text-lg md:text-xl leading-relaxed text-pretty px-0.5" data-reveal="blur">
-        <span class="text-accent dark:text-blue-600 font-semibold">Works with the Dock in any mode</span>—bottom, left, or right. Pin to any screen, pin to any edge. Your setup, your rules.
+      <p
+        class="mt-3 sm:mt-4 text-muted text-base sm:text-lg md:text-xl leading-relaxed text-pretty px-0.5"
+        data-reveal="blur"
+      >
+        Keep Dockside beside the Dock or pin it to any screen and edge. Tailor its appearance and behaviour, then turn
+        drop zones into workflows with Shortcuts, AppleScript, commands and utilities.
       </p>
     </div>
 
-    <!-- Vimeo: stacks demo (part 1) -->
+    <!-- Feature and customisation demos play in order in one display. -->
     <div class="mx-auto w-full max-w-4xl min-w-0 px-0" data-reveal="focus">
-      <div
-        class="relative aspect-video w-full overflow-hidden rounded-xl bg-black shadow-xl ring-1 ring-slate-200/90 sm:rounded-2xl dark:ring-slate-600/50"
-      >
+      <IMacFrame>
         <iframe
-          class="absolute inset-0 h-full w-full rounded-none border-0 sm:rounded-md"
-          src="https://player.vimeo.com/video/1179381932?autoplay=0&muted=1&loop=1&background=0&controls=1&title=0&byline=0&portrait=0&pip=0"
-          title="Dockside stacks (1)"
+          class="absolute inset-0 h-full w-full border-0"
+          src={vimeoDemoUrl('https://vimeo.com/1179381932', { loop: false })}
+          title="Dockside setup and customisation"
+          data-vimeo-playlist="1179381932,1179382783"
           allow="autoplay; fullscreen; picture-in-picture"
           allowfullscreen
-          data-vimeo-autoplay-on-visible
-        />
-      </div>
+          data-vimeo-autoplay-on-visible></iframe>
+      </IMacFrame>
     </div>
   </section>
 
   <!-- Search + Cling -->
   <section
     id="search"
-    class="relative mx-auto max-w-7xl scroll-mt-24 px-4 py-12 text-default md:px-6 md:py-16 lg:py-20 md:scroll-mt-28"
+    class="marketing-section relative mx-auto max-w-7xl scroll-mt-24 px-4 py-12 text-default md:px-6 md:py-16 lg:py-20 md:scroll-mt-28"
     data-reveal="section"
   >
     <div class="mx-auto mb-8 max-w-3xl text-center md:mb-10">
-      <p class="text-base font-bold uppercase tracking-wide text-secondary dark:text-blue-200" data-reveal="blur">
-        Search
-      </p>
       <h2
         class="font-heading text-3xl font-bold leading-tighter tracking-tighter text-heading md:text-4xl"
         data-reveal="blur"
@@ -653,60 +704,18 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
           href="https://lowtechguys.com/cling/"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-blue-600 underline decoration-dotted underline-offset-2 dark:text-blue-400"
-          >Cling</a
+          class="text-blue-600 underline decoration-dotted underline-offset-2 dark:text-blue-400">Cling</a
         >
-        installed, that same window uses Cling’s fuzzy index—no extra setup. Cling stays free forever for Home and
-        Applications search.
+        installed, that same window uses Cling’s fuzzy index—no extra setup. Cling stays free forever for Home and Applications
+        search.
       </p>
-    </div>
-
-    <div class="mx-auto grid max-w-6xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" data-reveal="blur">
-      <div
-        class="rounded-2xl border border-slate-200/80 bg-white/80 p-5 text-left shadow-sm dark:border-slate-700/80 dark:bg-slate-900/50"
-      >
-        <Icon name="tabler:abc" class="mb-3 h-6 w-6 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-        <h3 class="text-base font-bold text-heading dark:text-white">Fuzzy, not exact</h3>
-        <p class="mt-2 text-sm leading-relaxed text-muted">
-          A few letters of the name are enough—even out of order, even a little misspelled. Cling finds the file
-          without the full filename.
-        </p>
-      </div>
-      <div
-        class="rounded-2xl border border-slate-200/80 bg-white/80 p-5 text-left shadow-sm dark:border-slate-700/80 dark:bg-slate-900/50"
-      >
-        <Icon name="tabler:bolt" class="mb-3 h-6 w-6 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-        <h3 class="text-base font-bold text-heading dark:text-white">Under 100ms</h3>
-        <p class="mt-2 text-sm leading-relaxed text-muted">
-          Cling keeps its own index and returns matches as you type, across millions of files.
-        </p>
-      </div>
-      <div
-        class="rounded-2xl border border-slate-200/80 bg-white/80 p-5 text-left shadow-sm dark:border-slate-700/80 dark:bg-slate-900/50"
-      >
-        <Icon name="tabler:filter" class="mb-3 h-6 w-6 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-        <h3 class="text-base font-bold text-heading dark:text-white">Narrow as you type</h3>
-        <p class="mt-2 text-sm leading-relaxed text-muted">
-          Filter by extension, folder, date, or size, or drop a word you don’t want. Same operators Cling uses on its
-          own.
-        </p>
-      </div>
-      <div
-        class="rounded-2xl border border-slate-200/80 bg-white/80 p-5 text-left shadow-sm dark:border-slate-700/80 dark:bg-slate-900/50"
-      >
-        <Icon name="tabler:click" class="mb-3 h-6 w-6 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-        <h3 class="text-base font-bold text-heading dark:text-white">Act from the shelf</h3>
-        <p class="mt-2 text-sm leading-relaxed text-muted">
-          Preview the file, then open it, reveal it in Finder, copy it, share it, or email it—without leaving search.
-        </p>
-      </div>
     </div>
 
     <div class="mx-auto mt-4 max-w-6xl" data-reveal="blur">
       <p class="mb-2 text-center text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
         Cling search syntax, in the same window
       </p>
-      <ul class="flex flex-wrap justify-center gap-2">
+      <ul class="search-syntax-list" tabindex="0" aria-label="Cling search syntax examples">
         <li
           class="rounded-full border border-slate-200/90 bg-slate-50 px-3 py-1.5 font-mono text-xs text-slate-700 dark:border-slate-600/80 dark:bg-slate-800/80 dark:text-slate-200"
         >
@@ -762,380 +771,55 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
       </div>
     </div>
 
-    <div class="mx-auto mt-8 grid w-full max-w-6xl grid-cols-1 gap-4 md:mt-10 md:grid-cols-2 md:gap-6" data-reveal="focus">
-      <figure>
-        <img
-          src="/cling-dockside.png"
-          alt="Dockside search ready to use Cling: fuzzy syntax for extensions, folders, exclusions, dates, and file size, with Home, Applications, and iCloud Drive indexed"
-          class="w-full rounded-2xl shadow-lg ring-1 ring-slate-200/80 dark:ring-slate-600/50"
-          width="2190"
-          height="1696"
-          loading="lazy"
-          decoding="async"
-        />
-        <figcaption class="mt-2 text-center text-sm text-muted">
-          Cling is already installed. Dockside uses it. Nothing to connect.
-        </figcaption>
-      </figure>
-      <figure>
-        <img
-          src="/cling-dockside-2.png"
-          alt="Fuzzy Dockside search results powered by Cling, with a file preview and Open, Finder, Copy, Share, and Email actions"
-          class="w-full rounded-2xl shadow-lg ring-1 ring-slate-200/80 dark:ring-slate-600/50"
-          width="2190"
-          height="1670"
-          loading="lazy"
-          decoding="async"
-        />
-        <figcaption class="mt-2 text-center text-sm text-muted">
-          Partial names, a live preview, then open, Finder, copy, share, or email.
-        </figcaption>
-      </figure>
-    </div>
-
-    <div class="mx-auto mt-12 max-w-6xl md:mt-16">
-      <h3 class="text-center font-heading text-2xl font-bold tracking-tight text-heading dark:text-white md:text-3xl">
-        The same with the other apps
-      </h3>
-      <p class="mx-auto mt-3 max-w-2xl text-center text-lg text-muted">
-        Clop, Popclip, and Dropshare sit beside Cling: shrink a file, send selected text, or upload a shareable link.
-      </p>
-      <div class="mt-6 flex flex-wrap justify-center gap-4 md:gap-6">
-        <a
-          href="https://lowtechguys.com/clop/#integration"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex w-[180px] flex-col items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/90 p-5 shadow-lg transition-all duration-300 hover:scale-[1.03] hover:border-slate-300 hover:shadow-xl dark:border-slate-600/50 dark:bg-slate-800/80 dark:hover:border-slate-500 md:w-[210px]"
-        >
-          <img
-            src="https://lowtechguys.com/static/img/clop-icon.png"
-            alt=""
-            class="h-12 w-12 rounded-xl object-contain shadow-sm md:h-14 md:w-14"
-            width="56"
-            height="56"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="text-sm font-semibold text-slate-700 dark:text-slate-200">Clop</span>
-          <span class="text-center text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-            Shrink images, video, and PDFs on the shelf in one click. Optimised files can come back to the shelf.
-          </span>
-        </a>
-        <a
-          href="https://www.popclip.app/extensions/x/p8rrp7"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex w-[180px] flex-col items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/90 p-5 shadow-lg transition-all duration-300 hover:scale-[1.03] hover:border-slate-300 hover:shadow-xl dark:border-slate-600/50 dark:bg-slate-800/80 dark:hover:border-slate-500 md:w-[210px]"
-        >
-          <img
-            src="https://www.popclip.app/icon128.png"
-            alt=""
-            class="h-12 w-12 rounded-xl object-contain shadow-sm md:h-14 md:w-14"
-            width="56"
-            height="56"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="text-sm font-semibold text-slate-700 dark:text-slate-200">Popclip</span>
-          <span class="text-center text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-            Select text anywhere. The Popclip extension sends it straight onto the shelf.
-          </span>
-        </a>
-        <a
-          href="https://dropshare.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex w-[180px] flex-col items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/90 p-5 shadow-lg transition-all duration-300 hover:scale-[1.03] hover:border-slate-300 hover:shadow-xl dark:border-slate-600/50 dark:bg-slate-800/80 dark:hover:border-slate-500 md:w-[210px]"
-        >
-          <img
-            src="https://dropshare.app/logo.png"
-            alt=""
-            class="h-12 w-12 rounded-xl object-contain shadow-sm md:h-14 md:w-14"
-            width="56"
-            height="56"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="text-sm font-semibold text-slate-700 dark:text-slate-200">Dropshare</span>
-          <span class="text-center text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-            Upload a shelf file and get a shareable link. 29+ cloud services.
-          </span>
-        </a>
-      </div>
-    </div>
+    <SearchDemo />
   </section>
 
-  <!-- Drop Shelf Section -->
-  <div class="relative mx-auto max-w-7xl px-4 md:px-6 py-4 md:py-16 lg:py-20 text-default" data-reveal="section">
-    <div class="mb-8 md:mx-auto md:mb-12 text-center max-w-3xl">
-      <p class="text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase" data-reveal="blur">Temporary floating shelf</p>
-      <h2 class="font-bold leading-tighter tracking-tighter font-heading text-heading text-3xl md:text-4xl" data-reveal="shake">
-        Shake and Drop
-      </h2>
-      <p class="mt-4 text-muted text-xl" data-reveal="blur">
-        Need a temporary floating shelf? Just shake-and-drop files into the Drop Shelf—a transient workspace that appears when you need it and tucks away when you don't. Available in standard and compact modes, use it for monitoring folders, quick drop zones, short-lived staging areas, and any workflow that needs a scratchpad without cluttering your main shelf.
-      </p>
-    </div>
-
-    <div class="mx-auto mt-8 w-full max-w-4xl min-w-0 px-0 md:mt-10" data-reveal="focus" id="drop-shelf-media">
-      <img src="/drop-shelf-dockside2.gif" alt="Drop Shelf — shake and drop to create a temporary floating shelf" class="mx-auto max-w-sm md:max-w-md rounded-2xl shadow-lg" loading="lazy" />
-    </div>
+  <div class="product-panel-section">
+    <SplitFeaturePanel
+      id="drop-shelf"
+      title="Shake and drop"
+      reversed
+      intro="A temporary shelf, only when you need one."
+      items={[
+        {
+          title: 'A little room to work',
+          description:
+            'Shake-and-drop files into the Drop Shelf—a transient workspace that appears when you need it and tucks away when you don’t.',
+          icon: 'tabler:drag-drop',
+        },
+        {
+          title: 'Flexible by design',
+          description:
+            'Available in standard and compact modes, use it for monitoring folders, quick drop zones, short-lived staging areas, and any workflow that needs a scratchpad without cluttering your main shelf.',
+          icon: 'tabler:layout-grid',
+        },
+      ]}
+    >
+      <FeatureRecording
+        src="/recordings/drop-shelf.mp4"
+        poster="/recordings/drop-shelf-poster.jpg"
+        label="Drop Shelf — shake and drop to create a temporary floating shelf"
+        width={966}
+        height={800}
+      />
+    </SplitFeaturePanel>
   </div>
 
-  <div class="relative mx-auto max-w-7xl px-4 md:px-6 py-4 md:py-16 lg:py-20 text-default" data-reveal="section">
-    <div class="mb-8 md:mx-auto md:mb-12 text-center max-w-3xl">
-      <p class="text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase" data-reveal="blur">Customise your experience</p>
-      <h2 class="font-bold leading-tighter tracking-tighter font-heading text-heading text-3xl md:text-4xl" data-reveal="blur">
-        Make the Dockside work for you
-      </h2>
-      <p class="mt-4 text-muted text-xl" data-reveal="blur">
-	  Dockside offers extensive customisation with fine-grained controls, allowing you to tailor its behavior, appearance, and functionality to suit your workflow. Set up drop zones to run workflows and automation—Shortcuts, AppleScript, CLI commands, utilities, and more—right from the shelf.
-	  Explore the features below.
-	</p>
-    </div>
-
-    <!-- Vimeo: stacks demo (part 2) -->
-    <div class="mx-auto mt-8 w-full max-w-4xl min-w-0 px-0 md:mt-10" data-reveal="focus">
-      <div
-        class="relative aspect-video w-full overflow-hidden rounded-xl bg-black shadow-xl ring-1 ring-slate-200/90 sm:rounded-2xl dark:ring-slate-600/50"
-      >
-        <iframe
-          class="absolute inset-0 h-full w-full rounded-none border-0 sm:rounded-md"
-          src="https://player.vimeo.com/video/1179382783?autoplay=0&muted=1&loop=0&background=0&controls=1&title=0&byline=0&portrait=0&pip=0"
-          title="Dockside stacks (2)"
-          allow="autoplay; fullscreen; picture-in-picture"
-          allowfullscreen
-          data-vimeo-autoplay-on-visible
-        />
-      </div>
-    </div>
-</div>
-  <!-- Content Widget **************** -->
-
-  <Content
-    id="features"
-    isReversed
-    items={[
-      {
-        title: 'Drag and Drop Anything',
-        description: 'Easily drag and drop files, folders, apps, images, videos, links, and even plain text.',
-        icon: 'tabler:drag-drop',
-      },
-      {
-        title: 'Create Quick Notes',
-        description:
-          'Capture quick notes, a click away for those times when you need to jot something down quickly. Supports different types and opens using existing apps.',
-        icon: 'tabler:note',
-      },
-      {
-        title: 'Utilities',
-        description:
-          'Dockside offers a range of file utilities on the items in shelf - reduce file size, compress as zip, remove image metadata, extract text from image, upload to cloud to generate a shareable link and many more...',
-        icon: 'tabler:file-diff',
-      },
-      {
-        title: 'App Drawer',
-        description:
-          'Drag and drop apps into Dockside for quick access, and they will automatically be stored in the App Drawer!',
-        icon: 'tabler:apps',
-      },
-    ]}
-    image={{
-      src: '/Main5a.gif', // Replace with the relevant image
-      alt: 'Dockside App Overview - Features Part 1',
-    }}
-  >
-    <Fragment slot="content">
-      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Shelf features:</h3>
-    </Fragment>
-  </Content>
-
-  <Content
-    isAfterContent
-    contentSpacing="mb-6"
-    splitAlign="start"
-    items={[
-      {
-        title: 'Downloads and Screenshots',
-        description:
-          'By default, your most recent downloads and screenshots live in Dockside, ready to share—you can customise that shelf to be whatever you want.',
-        icon: 'tabler:download',
-      },
-      {
-        title: 'Recents, Folders, Clipboard History, Media, System Monitor',
-        description:
-          'Configure shelves for more than files: keep favorite folders or Recents as usual, add a media shelf to control Spotify or Apple Music from the shelf, monitor your Mac with live system readouts, or build a widget shelf for the panels you rely on—all in one place.',
-        icon: 'tabler:adjustments',
-        classes: { panel: 'max-w-none', title: 'text-base sm:text-lg font-bold leading-snug' },
-      },
-      {
-        title: 'Drop into subfolders',
-        description:
-          'Copy or move files and folders to your shelf folders and their sub-folders.',
-        icon: 'tabler:folders',
-      },
-      {
-        title: 'Super Quick Previews',
-        description:
-          'Quick Look previews for commonly used files and a custom scrollable text previews for easy viewing of longer code files and documents.',
-        icon: 'tabler:eye',
-      },
-      {
-        title: 'Keyboard shortcuts & gestures',
-        description:
-          'Use familiar macOS shortcuts—copy, paste, select all, and delete—just like Finder. On trackpad or mouse, swipe up or down on the shelf to expand and paginate through everything; swipe left or right to expand and reveal more rows or panels.',
-        icon: 'tabler:swipe',
-      },
-    ]}
-  >
-    <Fragment slot="content">
-      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">More than just a shelf:</h3>
-    </Fragment>
-    <div
-      slot="image"
-      class="flex w-full flex-col gap-3 pt-4 md:items-stretch md:gap-3 md:pt-0 md:pl-2 lg:pl-4"
-    >
-      <SectionImage
-        src="/media-shelf.gif"
-        alt="Dockside media shelf, widgets, and system monitoring on the shelf"
-        class="mx-auto w-full max-w-2xl rounded-xl shadow-lg object-contain"
-        width={960}
-        height={600}
-      />
-      <SectionImage
-        src="/nested-folders.gif"
-        alt="Dockside — drop files into shelf folders and nested subfolders"
-        class="mx-auto w-full max-w-2xl rounded-xl shadow-lg object-contain"
-        width={960}
-        height={600}
-      />
-    </div>
-  </Content>
+  <FeatureHighlights />
 
   <!-- Drop zones -->
-  <Content
-    id="Drop zones"
-    isReversed
-    items={[
-      {
-        title: 'Four Zones. Unlimited Possibilities.',
-        description:
-          'Set up to four drop zones on your shelf—each one triggers a different action. Configure the action, destination and post-drop actions to create a custom workflow.',
-        icon: 'tabler:layout-grid',
-      },
-      {
-        title: 'Script It Your Way',
-        description:
-          'Run Shortcuts, Scripts, Utilities, CLI commands–your whole workflow—from one place. Automate renaming, convert formats, sync folders, or pipe files into your favourite tools & apps—no Terminal window required.',
-        icon: 'tabler:terminal',
-      },
-      {
-        title: 'Utilities',
-        description:
-          'Compress, convert, upload, or send files to any app that supports them. Your existing workflows, right on the shelf.',
-        icon: 'tabler:share',
-      },
-      {
-        title: 'Power User Ready',
-        description:
-          'Built for anyone who likes to automate. Chain scripts, Shortcuts, and utilities so the right action runs on the right zone—every time. Less clicking, more doing.',
-        icon: 'tabler:bolt',
-      },
-    ]}
-  >
-    <Fragment slot="content">
-      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Drop zones:</h3>
-      <p class="text-muted dark:text-slate-400 mt-2">Run Shortcuts, Scripts, Utilities, CLI commands–your whole workflow—from one place.</p>
-    </Fragment>
-    <div slot="image" class="flex flex-col gap-4 pt-8 md:pt-12">
-      <SectionImage
-        src="/drop-zones.gif"
-        alt="Dockside Drop Zones - configure up to 4 zones on your shelf"
-        class="mx-auto w-full rounded-lg shadow-lg object-cover"
-        width={600}
-        height={320}
-      />
-      <SectionImage
-        src="/drop-zones-actions.gif"
-        alt="Dockside Drop Zones - run Shortcuts, AppleScript, Shell scripts, Utilities, CLI commands and much more..."
-        class="mx-auto w-full rounded-lg shadow-lg object-cover"
-        width={600}
-        height={320}
-      />
-      <SectionImage
-        src="/drop-zones-settings.png"
-        alt="Drop Zones settings - configure icon, name, file type, action, destination and post-drop actions to create a custom workflow"
-        class="mx-auto w-full rounded-lg bg-slate-800 shadow-lg object-contain border border-slate-700/50"
-        width={600}
-        height={340}
-      />
-    </div>
-  </Content>
+  <ProductCapabilities />
 
   <!-- Content Widget **************** -->
 
-  <Content
-    id="Utilities & Integrations"
-    items={[
-      {
-        title: 'Search your Mac (via Cling)',
-        description:
-          'Fuzzy-find files on your Mac from the shelf when <a href="https://lowtechguys.com/cling/" class="text-blue-600 dark:text-blue-400 underline" style="text-decoration: underline;  text-decoration-style: dotted;">Cling</a> is installed—partial names, search operators, results in under 100ms. No extra setup. Free forever for Home and Applications.',
-        icon: 'tabler:search',
-      },
-      {
-        title: 'Optimise Images, Videos, and PDFs (via Clop)',
-        description:
-          'Easily reduce file sizes with a single click for streamlined storage and sharing. Uses <a href="https://lowtechguys.com/clop/#integration" class="text-blue-600 dark:text-blue-400 underline" style="text-decoration: underline;  text-decoration-style: dotted;">Clop app</a>, fully integrated into Dockside.',
-        icon: 'tabler:file-diff',
-      },
-      {
-        title: 'Upload Files to the Cloud (via Dropshare)',
-        description:
-          'Upload files and instantly share links using <a href="https://dropshare.app/" class="text-blue-600 dark:text-blue-400 underline" style="text-decoration: underline;  text-decoration-style: dotted;">Dropshare</a>, which supports over 29 cloud services.',
-        icon: 'tabler:cloud-upload',
-      },
-      {
-        title: 'Send selected text (via Popclip)',
-        description:
-          'The <a href="https://www.popclip.app/extensions/x/p8rrp7" class="text-blue-600 dark:text-blue-400 underline" style="text-decoration: underline;  text-decoration-style: dotted;">Popclip</a> extension sends the current text selection straight onto the shelf.',
-        icon: 'tabler:cursor-text',
-      },
-      {
-        title: 'Apple Shortcuts and Services',
-        description:
-          'Run workflow-related Shortcuts directly from shelf items and access Services seamlessly within Dockside.',
-        icon: 'tabler:apps',
-      },
-      {
-        title: 'Third-Party App Integration, Scripting, and Automation',
-        description:
-          'Integrate your app with Dockside with ease, and automate your workflows using AppleScript. Check out our detailed <a href="/integrations" class="text-blue-600 dark:text-blue-400 underline" style="text-decoration: underline;  text-decoration-style: dotted;">Integration User Guide</a> for step-by-step instructions.',
-        icon: 'tabler:robot',
-      },
-    ]}
-    image={{
-      src: '/integrations.gif', // Replace with the relevant image
-      alt: 'Dockside App Overview - Features Part 3',
-    }}
-  >
-    <Fragment slot="content">
-      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Utilities & Integrations:</h3>
-    </Fragment>
-  </Content>
-
-  <div class="not-prose mx-auto max-w-4xl px-4 py-12 text-center md:py-16 lg:py-20" data-reveal="section">
+  <div class="feature-next-steps not-prose" data-reveal="section">
     <a
       href="/features"
       class="btn-primary mx-auto inline-flex max-w-full items-center justify-center rounded-full px-8 py-5 text-lg font-bold shadow-lg transition duration-200 hover:brightness-105 hover:shadow-xl sm:px-12 sm:py-6 sm:text-xl"
     >
       <span class="inline-flex max-w-full flex-nowrap items-center justify-center gap-3 sm:gap-4">
         <span class="min-w-0 text-center leading-snug">Explore All Features</span>
-        <Icon
-          name="tabler:arrow-right"
-          class="block h-6 w-6 shrink-0 self-center sm:h-7 sm:w-7"
-          aria-hidden="true"
-        />
+        <Icon name="tabler:arrow-right" class="block h-6 w-6 shrink-0 self-center sm:h-7 sm:w-7" aria-hidden="true" />
       </span>
     </a>
     <p
@@ -1152,105 +836,29 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
 
   <!-- Content Widget **************** -->
 
-  <Content
-    isReversed
-    items={[
-      {
-        title: 'Change the Style',
-        description:
-          'Switch between a clear, transparent style for distraction-free use, or a Dock-like style with both light and dark mode settings with an additional option to hide the Dockside automatically.',
-        icon: 'tabler:palette',
-      },
-      {
-        title: 'Store Item References or Copies',
-        description:
-          'Choose whether to drop an item reference for quick access or make a copy directly into Dockside for safekeeping.',
-        icon: 'tabler:copy',
-      },
-      {
-        title: 'Adjust Space for Screenshots and Downloads',
-        description:
-          'Customise the space allocated for recent screenshots and downloads, prioritising whichever you use more frequently OR use this shelf to monitor your favourite folders or even Recent files.',
-        icon: 'tabler:layout-columns',
-      },
-      {
-        title: 'Customise Drag and Drop Behaviour',
-        description:
-          'Control how items behave when dragged—choose to copy, move, or customise the action based on your workflow needs.',
-        icon: 'tabler:arrows-move',
-      },
-    ]}
-  >
-    <Fragment slot="content">
-      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Controls and Settings:</h3>
-    </Fragment>
-    <div slot="image" class="relative m-auto max-w-4xl pt-8 md:pt-12">
-      <SectionImage
-        src="/Settings.gif"
-        alt="Customisation Settings Image"
-        class="mx-auto w-full rounded-lg shadow-lg object-cover"
-        width={600}
-        height={400}
-      />
-    </div>
-  </Content>
-
-  <section class="bg-blue-50 dark:bg-slate-800 not-prose" data-reveal="section">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 text-md text-center font-medium" data-reveal="blur">
-      <span class="font-bold">
-        <Icon name="tabler:info-square" class="w-5 h-5 inline-block align-text-bottom" /> Feature requests or bugs?
-      </span>
-      <a href="https://dockside.featurebase.app/" class="text-blue-600 dark:text-blue-400 underline">Submit it here</a>
-    </div>
-  </section>
+  <LanguagesAndPerformance section="languages" />
 
   <!-- Pricing Widget ******************* -->
-  <Prices
-    id="pricing"
-    title="Simple pricing. No subscriptions."
-    subtitle="Purchase once, use forever. One lifetime license covers up to three Macs, with updates and support included."
-    tagline=""
-    prices={[
-      {
-        title: 'standard',
-        subtitle: 'Personal use',
-        price: 5.99,
-        period: 'Lifetime License',
-        items: [
-          {
-            description: 'Lifetime license',
-          },
-          {
-            description: 'Up to 3 devices',
-          },
-          {
-            description: 'Unlimited updates and support',
-          },
-        ],
-        callToAction: {
-          target: '_blank',
-          text: 'Buy License',
-          href: 'https://hachipoo.gumroad.com/l/dockside',
-        },
-        hasRibbon: true,
-        ribbonTitle: 'Lifetime',
-      },
-    ]}
-  />
+  <DocksidePricing />
 
-  <section class="not-prose border-t border-slate-200/80 bg-slate-50/80 dark:border-slate-700/60 dark:bg-slate-900/40" data-reveal="section">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-6 text-center text-sm text-muted dark:text-slate-400 md:py-8 md:text-base">
+  <aside class="china-reseller-card not-prose" aria-label="Buying Dockside in Greater China">
+    <div class="text-sm text-muted dark:text-slate-400 md:text-base">
       <p class="leading-relaxed" data-reveal="blur">
-        <span class="font-semibold text-heading dark:text-slate-200">Buying in Greater China?</span>{' '}
+        <span class="font-semibold text-heading dark:text-slate-200"
+          ><span role="img" aria-label="China">🇨🇳</span> Buying in Greater China?</span
+        >{' '}
         Dockside is also sold by our authorised partner{' '}
         <span class="whitespace-nowrap">DIGITALYCHEE (数码荔枝)</span> — see official stores on our{' '}
-        <a href="/resellers" class="text-accent underline decoration-dotted underline-offset-2 hover:opacity-90 dark:text-blue-400"
+        <a
+          href="/resellers"
+          class="text-accent underline decoration-dotted underline-offset-2 hover:opacity-90 dark:text-blue-400"
           >Resellers</a
         >{' '}
-        page. Gumroad (above) remains our global store; use only authorised sellers so your license stays eligible for support and updates.
+        page. Gumroad (above) remains our global store; use only authorised sellers so your license stays eligible for support
+        and updates.
       </p>
     </div>
-  </section>
+  </aside>
 
   <!-- Integrations marquee (icons + names, no duplicates) -->
   <IntegrationsMarquee />
@@ -1298,17 +906,10 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
     ]}
   />
 
-  <section class="bg-blue-50 dark:bg-slate-800 not-prose" data-reveal="section">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 text-md text-center font-medium" data-reveal="blur">
-      <span class="font-bold">
-        <Icon name="tabler:info-square" class="w-5 h-5 inline-block align-text-bottom" /> Are you a developer, looking to
-        integrate your app with Dockside? Check out:
-      </span>
-      <a href="/integrations" class="text-blue-600 dark:text-blue-400 underline">Third-party App Integrations</a>
-    </div>
-  </section>
-
   <!-- FAQs Widget ******************* -->
+
+  <CommunityCard contrast standalone />
+  <RoadmapSection />
 
   <FAQs
     id="FAQs"
@@ -1323,4 +924,3 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g';
 
   <VimeoAutoplayOnVisible />
 </Layout>
-

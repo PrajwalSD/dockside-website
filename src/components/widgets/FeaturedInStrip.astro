@@ -61,7 +61,7 @@ function outletIconClass(domain: string) {
   class:list={[
     'not-prose',
     embedded
-      ? 'border-t border-slate-200/70 pt-10 dark:border-slate-600/50 md:pt-14'
+      ? 'pt-6 md:pt-8'
       : 'border-y border-slate-200/90 bg-slate-50/90 dark:border-slate-700/60 dark:bg-slate-900/35',
   ]}
   aria-label="As featured in"
@@ -75,37 +75,87 @@ function outletIconClass(domain: string) {
     >
       As featured in
     </p>
-    <ul
-      class:list={[
-        'flex flex-wrap items-center justify-center',
-        embedded ? 'gap-x-10 gap-y-6 md:gap-x-14 md:gap-y-7' : 'gap-x-8 gap-y-5 md:gap-x-12 md:gap-y-6',
-      ]}
-    >
-      {
-        outlets.map(({ href, label, domain }) => (
-          <li>
-            <a
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group flex items-center gap-2.5 text-slate-500 no-underline transition-colors duration-300 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100"
-            >
-              <img
-                src={faviconUrl(domain)}
-                alt=""
-                width="32"
-                height="32"
-                class:list={[outletIconClass(domain)]}
-                loading="lazy"
-                decoding="async"
-                referrerpolicy="no-referrer"
-                aria-hidden="true"
-              />
-              <span class="text-sm font-semibold tracking-tight">{label}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <div class="press-window">
+      <div class="press-track">
+        {
+          [0, 1, 2].map((copy) => (
+            <ul class="press-group" aria-hidden={copy ? 'true' : undefined}>
+              {outlets.map(({ href, label, domain }) => (
+                <li>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabindex={copy ? -1 : undefined}
+                    class="group flex items-center gap-2.5 text-slate-500 no-underline dark:text-slate-400"
+                  >
+                    <img
+                      src={faviconUrl(domain)}
+                      alt=""
+                      width="32"
+                      height="32"
+                      class:list={[outletIconClass(domain)]}
+                      loading="lazy"
+                      decoding="async"
+                      referrerpolicy="no-referrer"
+                      aria-hidden="true"
+                    />
+                    <span class="text-sm font-semibold tracking-tight">{label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ))
+        }
+      </div>
+    </div>
   </div>
 </section>
+
+<style>
+  .press-window {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+    padding-block: 1rem;
+  }
+  .press-track {
+    display: flex;
+    width: max-content;
+    animation: press-loop 55s linear infinite reverse;
+  }
+  .press-group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 3.5rem;
+    padding-right: 3.5rem;
+    list-style: none;
+  }
+  .press-group a {
+    white-space: nowrap;
+  }
+  .press-window:hover .press-track {
+    animation-play-state: paused;
+  }
+  .press-window:focus-within .press-track {
+    animation: none;
+    transform: none;
+  }
+  @keyframes press-loop {
+    to {
+      transform: translateX(calc(-100% / 3));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .press-track {
+      animation: none;
+    }
+    .press-window {
+      overflow-x: auto;
+      mask-image: none;
+    }
+    .press-group[aria-hidden='true'] {
+      display: none;
+    }
+  }
+</style>

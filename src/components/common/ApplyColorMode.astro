@@ -20,14 +20,10 @@ import { UI } from 'astrowind:config';
     }
   }
 
-  if ((defaultTheme && defaultTheme.endsWith(':only')) || (!localStorage.theme && defaultTheme !== 'system')) {
-    applyTheme(defaultTheme.replace(':only', ''));
-  } else if (
-    localStorage.theme === 'dark' ||
-    (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)
-  ) {
-    applyTheme('dark');
-  } else {
-    applyTheme('light');
-  }
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const theme = defaultTheme.endsWith(':only')
+    ? defaultTheme.replace(':only', '')
+    : window.__docksideThemeOverride || (systemDark ? 'dark' : 'light');
+  applyTheme(theme);
+  document.documentElement.style.colorScheme = theme;
 </script>

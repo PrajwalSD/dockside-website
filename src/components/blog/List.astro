@@ -9,12 +9,29 @@ export interface Props {
 const { posts } = Astro.props;
 ---
 
-<ul>
+<ul class="blog-card-grid">
   {
     posts.map((post) => (
-      <li class="mb-12 md:mb-20">
+      <li>
         <Item post={post} />
       </li>
     ))
   }
 </ul>
+
+<style>
+  .blog-card-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .blog-card-grid > li {
+    min-width: 0;
+  }
+  @media (max-width: 700px) {
+    .blog-card-grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+</style>

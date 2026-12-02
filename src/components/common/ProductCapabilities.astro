@@ -1,0 +1,285 @@
+---
+import SettingsDemo from './SettingsDemo.astro';
+import SplitFeaturePanel from './SplitFeaturePanel.astro';
+const dropZones = [
+  {
+    title: 'Four Zones. Unlimited Possibilities.',
+    description:
+      'Set up to four drop zones on your shelf—each one triggers a different action. Configure the action, destination and post-drop actions to create a custom workflow.',
+    icon: 'tabler:layout-grid',
+  },
+  {
+    title: 'Script It Your Way',
+    description:
+      'Run Shortcuts, Scripts, Utilities, CLI commands–your whole workflow—from one place. Automate renaming, convert formats, sync folders, or pipe files into your favourite tools & apps—no Terminal window required.',
+    icon: 'tabler:terminal',
+  },
+  {
+    title: 'Utilities',
+    description:
+      'Compress, convert, upload, or send files to any app that supports them. Your existing workflows, right on the shelf.',
+    icon: 'tabler:share',
+  },
+  {
+    title: 'Power User Ready',
+    description:
+      'Built for anyone who likes to automate. Chain scripts, Shortcuts, and utilities so the right action runs on the right zone—every time. Less clicking, more doing.',
+    icon: 'tabler:bolt',
+  },
+];
+const integrations = [
+  {
+    title: 'Search your Mac (via Cling)',
+    description:
+      'Fuzzy-find files on your Mac from the shelf when <a href="https://lowtechguys.com/cling/" class="text-blue-600 dark:text-blue-400 underline" style="text-decoration: underline;  text-decoration-style: dotted;">Cling</a> is installed—partial names, search operators, results in under 100ms. No extra setup. Free forever for Home and Applications.',
+    icon: 'tabler:search',
+  },
+  {
+    title: 'Optimise Images, Videos, and PDFs (via Clop)',
+    description:
+      'Easily reduce file sizes with a single click for streamlined storage and sharing. Uses <a href="https://lowtechguys.com/clop/#integration" class="text-blue-600 dark:text-blue-400 underline" style="text-decoration: underline;  text-decoration-style: dotted;">Clop app</a>, fully integrated into Dockside.',
+    icon: 'tabler:file-diff',
+  },
+  {
+    title: 'Upload Files to the Cloud (via Dropshare)',
+    description:
+      'Upload files and instantly share links using <a href="https://dropshare.app/" class="text-blue-600 dark:text-blue-400 underline" style="text-decoration: underline;  text-decoration-style: dotted;">Dropshare</a>, which supports over 29 cloud services.',
+    icon: 'tabler:cloud-upload',
+  },
+  {
+    title: 'Send selected text (via Popclip)',
+    description:
+      'The <a href="https://www.popclip.app/extensions/x/p8rrp7" class="text-blue-600 dark:text-blue-400 underline" style="text-decoration: underline;  text-decoration-style: dotted;">Popclip</a> extension sends the current text selection straight onto the shelf.',
+    icon: 'tabler:cursor-text',
+  },
+  {
+    title: 'Apple Shortcuts and Services',
+    description:
+      'Run workflow-related Shortcuts directly from shelf items and access Services seamlessly within Dockside.',
+    icon: 'tabler:apps',
+  },
+  {
+    title: 'Third-Party App Integration, Scripting, and Automation',
+    description:
+      'Integrate your app with Dockside with ease, and automate your workflows using AppleScript. Check out our detailed <a href="/integrations" class="text-blue-600 dark:text-blue-400 underline" style="text-decoration: underline;  text-decoration-style: dotted;">Integration User Guide</a> for step-by-step instructions.',
+    icon: 'tabler:robot',
+  },
+];
+const settings = [
+  {
+    title: 'Change the Style',
+    description:
+      'Switch between a clear, transparent style for distraction-free use, or a Dock-like style with both light and dark mode settings with an additional option to hide the Dockside automatically.',
+    icon: 'tabler:palette',
+  },
+  {
+    title: 'Store Item References or Copies',
+    description:
+      'Choose whether to drop an item reference for quick access or make a copy directly into Dockside for safekeeping.',
+    icon: 'tabler:copy',
+  },
+  {
+    title: 'Adjust Space for Screenshots and Downloads',
+    description:
+      'Customise the space allocated for recent screenshots and downloads, prioritising whichever you use more frequently OR use this shelf to monitor your favourite folders or even Recent files.',
+    icon: 'tabler:layout-columns',
+  },
+  {
+    title: 'Customise Drag and Drop Behaviour',
+    description:
+      'Control how items behave when dragged—choose to copy, move, or customise the action based on your workflow needs.',
+    icon: 'tabler:arrows-move',
+  },
+];
+---
+
+<div class="capability-stories">
+  <SplitFeaturePanel
+    id="drop-zones"
+    title="Drop zones"
+    reversed
+    intro="Your workflow, one drop away."
+    items={dropZones}
+  >
+    <div class="panel-capture">
+      <img
+        src="/drop-zones.gif"
+        alt="Drop a file onto a configured action zone in Dockside"
+        width="1236"
+        height="726"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <img
+      src="/drop-zones-actions.gif"
+      alt="Run a shelf action on your selected file"
+      width="1102"
+      height="398"
+      loading="lazy"
+      decoding="async"
+    />
+    <details class="keyboard-settings">
+      <summary>See drop-zone settings</summary>
+      <img
+        src="/drop-zones-settings.png"
+        alt="Configure a drop zone’s icon, name, file type, action, destination and post-drop action"
+        width="1890"
+        height="644"
+        loading="lazy"
+        decoding="async"
+      />
+    </details>
+  </SplitFeaturePanel>
+  <SplitFeaturePanel
+    id="utilities"
+    title="Utilities"
+    intro="The next step for your file, right where you need it."
+    items={[integrations[1], integrations[2], integrations[5]]}
+  >
+    <div class="panel-capture panel-capture--menu">
+      <img
+        src="/integrations.png"
+        alt="Dockside’s file utilities: ZIP archives, image metadata removal, text extraction, PDF creation and Shortcuts"
+        width="1342"
+        height="1406"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </SplitFeaturePanel>
+  <SplitFeaturePanel
+    id="app-integrations"
+    title="Integrations"
+    reversed
+    intro="Bring the Mac apps you already love into your shelf."
+    items={[integrations[0], integrations[3], integrations[4]]}
+  >
+    <div class="panel-capture">
+      <img
+        src="/integrations.gif"
+        alt="Dockside file actions working with other Mac apps"
+        width="1696"
+        height="1624"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="integration-icons" aria-label="Cling, Clop, Popclip and Dropshare">
+      <a href="https://lowtechguys.com/cling/" aria-label="Visit Cling" target="_blank" rel="noopener noreferrer"
+        ><img
+          src="https://lowtechguys.com/static/img/cling-icon.png"
+          alt="Cling"
+          width="64"
+          height="64"
+          loading="lazy"
+        /></a
+      >
+      <a
+        href="https://lowtechguys.com/clop/#integration"
+        aria-label="Visit Clop"
+        target="_blank"
+        rel="noopener noreferrer"
+        ><img
+          src="https://lowtechguys.com/static/img/clop-icon.png"
+          alt="Clop"
+          width="64"
+          height="64"
+          loading="lazy"
+        /></a
+      >
+      <a
+        href="https://www.popclip.app/extensions/x/p8rrp7"
+        aria-label="Visit Popclip"
+        target="_blank"
+        rel="noopener noreferrer"
+        ><img src="https://www.popclip.app/icon128.png" alt="Popclip" width="64" height="64" loading="lazy" /></a
+      >
+      <a href="https://dropshare.app/" aria-label="Visit Dropshare" target="_blank" rel="noopener noreferrer"
+        ><img src="https://dropshare.app/logo.png" alt="Dropshare" width="64" height="64" loading="lazy" /></a
+      >
+    </div>
+    <a slot="after" class="panel-link" href="/integrations">Integration guides</a>
+  </SplitFeaturePanel>
+  <SplitFeaturePanel
+    id="customisability"
+    title="Customisability"
+    intro="Make Dockside work your way. Fine-tune its appearance, controls and behaviour."
+    items={settings}
+  >
+    <SettingsDemo />
+    <details class="keyboard-settings">
+      <summary>Keyboard shortcuts & gestures</summary><img
+        src="/hotkeys.png"
+        alt="Dockside keyboard shortcut settings"
+        width="2144"
+        height="1904"
+        loading="lazy"
+        decoding="async"
+      />
+    </details>
+  </SplitFeaturePanel>
+</div>
+<style>
+  .capability-stories {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    max-width: 79rem;
+    padding: 0 1.5rem 1.5rem;
+    margin-inline: auto;
+  }
+  .integration-icons {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 1rem;
+  }
+  .integration-icons img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    border-radius: 0.75rem;
+    transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .integration-icons a {
+    display: block;
+    flex-shrink: 0;
+    border-radius: 0.75rem;
+  }
+  .integration-icons a:hover img,
+  .integration-icons a:focus-visible img {
+    transform: translateY(-4px) scale(1.13);
+  }
+  .integration-icons a:focus-visible {
+    outline: 2px solid var(--site-link);
+    outline-offset: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .integration-icons img {
+      transition: none;
+    }
+  }
+  .keyboard-settings {
+    width: 100%;
+  }
+  .keyboard-settings summary {
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--aw-color-primary);
+    padding-block: 0.5rem;
+  }
+  .keyboard-settings img {
+    margin-top: 1rem;
+  }
+  @media (max-width: 600px) {
+    .integration-icons {
+      gap: 1rem;
+    }
+    .integration-icons img {
+      width: 48px;
+      height: 48px;
+    }
+  }
+</style>

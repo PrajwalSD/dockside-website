@@ -38,39 +38,88 @@ const INTEGRATION_APPS = [
     subtitle="Cling, Clop, Popclip, and Dropshare. If the app is on your Mac, Dockside works with it from the shelf."
   />
 
-  <div class="flex flex-wrap justify-center gap-4 md:gap-6 py-6 md:py-8">
-    {INTEGRATION_APPS.map((app) => (
-      <a
-        href={app.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="integrations-card group flex flex-col items-center gap-3 flex-shrink-0 w-[180px] md:w-[210px] rounded-2xl border border-slate-200/80 dark:border-slate-600/50 bg-white/90 dark:bg-slate-800/80 backdrop-blur-sm p-5 shadow-lg hover:shadow-xl hover:scale-[1.03] hover:border-slate-300 dark:hover:border-slate-500 transition-all duration-300"
-      >
-        <img
-          src={app.icon}
-          alt={`${app.name} icon`}
-          class="w-12 h-12 md:w-14 md:h-14 rounded-xl object-contain shadow-sm"
-          loading="lazy"
-          decoding="async"
-        />
-        <span class="text-sm font-semibold text-slate-700 dark:text-slate-200 group-hover:text-primary transition-colors text-center">
-          {app.name}
-        </span>
-        <span class="text-xs leading-relaxed text-slate-500 dark:text-slate-400 text-center">
-          {app.detail}
-        </span>
-      </a>
-    ))}
+  <div class="integration-card-row">
+    {
+      INTEGRATION_APPS.map((app) => (
+        <a
+          href={app.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="integrations-card group flex flex-col items-center gap-3 flex-shrink-0 w-[180px] md:w-[210px] rounded-2xl border border-slate-200/80 dark:border-slate-600/50 bg-white/90 dark:bg-slate-800/80 backdrop-blur-sm p-5 shadow-lg hover:shadow-xl hover:scale-[1.03] hover:border-slate-300 dark:hover:border-slate-500 transition-all duration-300"
+        >
+          <img
+            src={app.icon}
+            alt={`${app.name} icon`}
+            class="w-12 h-12 md:w-14 md:h-14 rounded-xl object-contain shadow-sm"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="text-sm font-semibold text-slate-700 dark:text-slate-200 group-hover:text-primary transition-colors text-center">
+            {app.name}
+          </span>
+          <span class="text-xs leading-relaxed text-slate-500 dark:text-slate-400 text-center">{app.detail}</span>
+        </a>
+      ))
+    }
     <a
       href="/integrations"
-        class="integrations-card group flex flex-col items-center justify-center gap-3 flex-shrink-0 w-[180px] md:w-[210px] rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-600 bg-slate-50/50 dark:bg-slate-800/40 p-5 shadow-sm hover:shadow-md hover:border-slate-400 dark:hover:border-slate-500 transition-all duration-300"
+      class="integrations-card group flex flex-col items-center justify-center gap-3 flex-shrink-0 w-[180px] md:w-[210px] rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-600 bg-slate-50/50 dark:bg-slate-800/40 p-5 shadow-sm hover:shadow-md hover:border-slate-400 dark:hover:border-slate-500 transition-all duration-300"
     >
-      <div class="w-12 h-12 md:w-14 md:h-14 rounded-xl flex items-center justify-center bg-slate-200/80 dark:bg-slate-700/80 text-slate-500 dark:text-slate-400">
+      <div
+        class="w-12 h-12 md:w-14 md:h-14 rounded-xl flex items-center justify-center bg-slate-200/80 dark:bg-slate-700/80 text-slate-500 dark:text-slate-400"
+      >
         <Icon name="tabler:plus" class="w-6 h-6 md:w-7 md:h-7" />
       </div>
-      <span class="text-sm font-medium text-slate-500 dark:text-slate-400 text-center">
-        Add yours
-      </span>
+      <span class="text-sm font-medium text-slate-500 dark:text-slate-400 text-center"> Add yours </span>
     </a>
   </div>
+  <p class="integration-developer-note">
+    Are you a developer looking to integrate your app with Dockside? See our <a href="/integrations"
+      >Third-party App Integrations</a
+    > guide.
+  </p>
 </WidgetWrapper>
+
+<style>
+  .integration-developer-note {
+    margin: 1rem auto 0;
+    max-width: 46rem;
+    text-align: center;
+    color: var(--aw-color-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  .integration-developer-note a {
+    color: var(--site-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .integration-card-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+    padding-block: 1rem;
+  }
+  .integration-card-row .integrations-card {
+    width: auto;
+    min-width: 0;
+    padding: 1.5rem 1rem;
+    gap: 1rem;
+  }
+  .integration-card-row .integrations-card > span:last-child {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  @media (max-width: 800px) {
+    .integration-card-row {
+      display: flex;
+      overflow-x: auto;
+      padding-block: 1rem;
+      scroll-snap-type: x mandatory;
+    }
+    .integration-card-row .integrations-card {
+      flex: 0 0 13rem;
+      scroll-snap-align: start;
+    }
+  }
+</style>

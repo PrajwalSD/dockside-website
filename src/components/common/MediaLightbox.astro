@@ -1,0 +1,159 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<media-lightbox>
+  <dialog aria-label="Fullscreen video" class="media-lightbox-dialog">
+    <button type="button" class="media-lightbox-close" aria-label="Close fullscreen video"
+      ><Icon name="tabler:x" /></button
+    >
+    <div class="media-lightbox-content" data-fullscreen-content></div>
+  </dialog>
+</media-lightbox>
+<style>
+  .media-lightbox-dialog {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    background: #030620;
+    color: white;
+  }
+  .media-lightbox-dialog[open] {
+    display: grid;
+  }
+  .media-lightbox-dialog::backdrop {
+    background: #030620;
+  }
+  .media-lightbox-content {
+    min-width: 0;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+  }
+  .media-lightbox-content :global(iframe),
+  .media-lightbox-content :global(video) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: contain;
+  }
+  .media-lightbox-close {
+    position: absolute;
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: white;
+    background: rgb(3 6 32 / 80%);
+  }
+  .media-lightbox-close svg {
+    width: 24px;
+    height: 24px;
+  }
+  .media-lightbox-close:focus-visible {
+    outline: 2px solid #79b2ff;
+    outline-offset: 3px;
+  }
+</style>
+<script>
+  import { fullscreenVideoUrl } from '~/utils/video-fullscreen';
+  class MediaLightbox extends HTMLElement {
+    private events?: AbortController;
+    private launcher?: HTMLElement;
+    private enteredFullscreen = false;
+    connectedCallback() {
+      this.events?.abort();
+      this.events = new AbortController();
+      const { signal } = this.events;
+      const dialog = this.querySelector('dialog')!;
+      const content = this.querySelector<HTMLElement>('[data-fullscreen-content]')!;
+      const close = () => {
+        if (dialog.open) dialog.close();
+      };
+      this.querySelector('button')?.addEventListener('click', close, { signal });
+      dialog.addEventListener(
+        'close',
+        () => {
+          content.replaceChildren();
+          if (document.fullscreenElement === dialog) void document.exitFullscreen().catch(() => {});
+          screen.orientation?.unlock?.();
+          this.enteredFullscreen = false;
+          this.launcher?.focus({ preventScroll: true });
+        },
+        { signal }
+      );
+      document.addEventListener(
+        'fullscreenchange',
+        () => {
+          if (document.fullscreenElement === dialog) this.enteredFullscreen = true;
+          else if (this.enteredFullscreen) close();
+        },
+        { signal }
+      );
+      document.addEventListener(
+        'click',
+        (event) => {
+          if (!matchMedia('(max-width: 959px)').matches || !(event.target instanceof Element)) return;
+          const button = event.target.closest<HTMLElement>('[data-media-expand]');
+          if (!button) return;
+          const frame = button.closest('[data-media-frame], feature-recording');
+          const source = frame?.querySelector('iframe, video');
+          if (!source) return;
+          let player: HTMLIFrameElement | HTMLVideoElement;
+          if (source instanceof HTMLIFrameElement) {
+            const url = fullscreenVideoUrl(source.src);
+            if (!url) return;
+            player = document.createElement('iframe');
+            player.src = url;
+            player.title = source.title || 'Dockside video';
+            player.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+            player.allowFullscreen = true;
+          } else if (source instanceof HTMLVideoElement) {
+            const url = source.currentSrc || source.querySelector('source')?.src;
+            if (!url) return;
+            player = document.createElement('video');
+            player.src = url;
+            player.controls = true;
+            player.autoplay = true;
+            player.playsInline = false;
+            source.pause();
+          } else return;
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          this.launcher = button;
+          content.replaceChildren(player);
+          dialog.showModal();
+          if (dialog.requestFullscreen) {
+            void dialog
+              .requestFullscreen()
+              .then(async () => {
+                const orientation = screen.orientation as ScreenOrientation & {
+                  lock?: (orientation: string) => Promise<void>;
+                };
+                await orientation?.lock?.('landscape').catch(() => {});
+              })
+              .catch(() => {});
+          }
+        },
+        { capture: true, signal }
+      );
+    }
+    disconnectedCallback() {
+      this.events?.abort();
+      this.querySelector('dialog')?.close();
+      this.querySelector('[data-fullscreen-content]')?.replaceChildren();
+    }
+  }
+  if (!customElements.get('media-lightbox')) customElements.define('media-lightbox', MediaLightbox);
+</script>
