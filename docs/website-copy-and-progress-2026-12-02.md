@@ -22,6 +22,8 @@ Roadmap links are buttons. Discussions / Ideas and the community card sit betwee
 
 ## Validation
 
+The final follow-up layout uses three dashboard cards in one row: releases shipped since October 2024, additions in the latest release, and User Feedbacks Addressed. Version, relative release date, 90-day pace and the Changelog button share the release card. The feedback action sits inside its card in matching dark teal. The issues-completed card is removed. GitHub refresh now also uses a cached Netlify endpoint, avoiding per-visitor unauthenticated API requests; the hero retains its last checked version when upstream data is unavailable. All text reviews share one flowing row below YouTube, the Read all reviews button is removed, and MacVince's link/player start at 52 seconds.
+
 Desktop, 390px and 320px views were inspected, including light/dark cards, modal reading and Escape/focus return. No horizontal page overflow was found. The footer and document bottom coincide with Crisp mounted. The public Featurebase endpoint returned all four expected counts. Unit coverage includes release eligibility, full-history counts, completed-state filtering, relative dates, release-note parsing and paginated Featurebase totals. The production build and generated metadata are checked before merging.
 
 Existing CI failures were repaired: Node 18/20 jobs were removed because Astro requires Node 22.12+, unit tests now run in CI, nested worktrees are excluded from formatting, invalid documentation fence languages were corrected, and existing tracked formatting was normalised without changing behaviour.

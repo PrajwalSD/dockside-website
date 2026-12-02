@@ -1,4 +1,3 @@
-import { buildDevelopmentStats } from './development-stats.mjs';
 import fallback from '~/data/development-stats.json';
 import roadmapFallback from '~/data/featurebase-stats.json';
 
@@ -33,22 +32,6 @@ function readCache(): DevelopmentStats | undefined {
   } catch {
     /* Storage can be unavailable. */
   }
-}
-
-async function allPages(resource: string) {
-  const items: Record<string, unknown>[] = [];
-  for (let page = 1; page <= 50; page++) {
-    const response = await fetch(
-      `https://api.github.com/repos/PrajwalSD/Dockside/${resource}${resource.includes('?') ? '&' : '?'}per_page=100&page=${page}`,
-      { headers: { Accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(10_000) }
-    );
-    if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
-    const batch = await response.json();
-    if (!Array.isArray(batch)) throw new Error('Unexpected GitHub response');
-    items.push(...batch);
-    if (batch.length < 100) return items;
-  }
-  throw new Error('Incomplete GitHub pagination');
 }
 
 export type RoadmapStats = typeof roadmapFallback;
@@ -99,8 +82,15 @@ export async function refreshGitHubProgress(force = false): Promise<DevelopmentS
   const age = cached ? Date.now() - Date.parse(cached.checkedAt) : Infinity;
   if (!force && cached && age >= 0 && age < CACHE_TTL) return cached;
   pending = (async () => {
-    const [releases, issues] = await Promise.all([allPages('releases'), allPages('issues?state=closed')]);
-    const stats = buildDevelopmentStats(releases, issues) as DevelopmentStats;
+    const response = await fetch('/api/development-status', { cache: 'no-cache', signal: AbortSignal.timeout(15_000) });
+    if (!response.ok) throw new Error('Release data unavailable');
+    const stats = (await response.json()) as DevelopmentStats;
+    if (
+      !Number.isInteger(stats.releases) ||
+      !Number.isInteger(stats.completedIssues) ||
+      !Array.isArray(stats.latest?.sections)
+    )
+      throw new Error('Invalid release data');
     try {
       localStorage.setItem(CACHE_KEY, JSON.stringify(stats));
     } catch {
