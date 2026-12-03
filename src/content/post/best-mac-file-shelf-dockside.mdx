@@ -1,6 +1,6 @@
 ---
 publishDate: 2026-04-16T12:00:00Z
-updateDate: 2026-12-02T23:00:00Z
+updateDate: 2026-12-03T00:00:00Z
 title: 'How to choose the best shelf app for Mac'
 excerpt: >-
   Choose a Mac shelf app by placement, previews, search and workflow. See how Dockside combines a native file shelf, Dock companion, folder monitoring and customisable drop zones.
@@ -22,6 +22,7 @@ metadata:
 ---
 
 import LatestChangelogLink from '~/components/common/LatestChangelogLink.astro';
+import ArticleCallout from '~/components/blog/ArticleCallout.astro';
 
 ## What makes the best shelf app for Mac?
 
@@ -42,9 +43,9 @@ If you have ever dragged a file halfway across the screen, opened Finder just to
 
 They solve a very real problem. You need a place to put something _now_, without breaking your flow.
 
-That is why this category has become so useful, and why apps like **Yoink** and **Dropover** are already popular (my favourites too!) and well liked. They make that immediate drag-and-drop moment much easier especially with easy gestures, and for a lot of people that is exactly what a shelf app should do.
+That is why this category has become so useful, and why apps like **Yoink** and **Dropover** are popular (my favourites too!). They make that immediate drag-and-drop moment easier, and both offer tools beyond temporary staging.
 
-But after using shelf apps for a while, a pattern starts to show up. Most of them are excellent at solving the immediate problem, yet remain just that: **temporary shelves**. They are there for the moment you need them, then they fade back into the background. Useful, yes. Essential to your workflow? Not always.
+After using a shelf app for a while, you may also want a persistent place for project files, watched folders or recurring actions. The choice becomes less about holding a file briefly and more about where you want that workspace to live.
 
 Dockside starts from a different idea.
 
@@ -64,37 +65,21 @@ One of the nicest validations of that idea is a user review featured on the site
   <div class="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-br from-slate-50 via-white to-violet-50/35 p-6 shadow-[0_24px_80px_-24px_rgba(15,23,42,0.2)] dark:border-slate-600/50 dark:from-slate-900 dark:via-slate-900/95 dark:to-violet-950/25 dark:shadow-[0_28px_90px_-28px_rgba(0,0,0,0.55)]">
     <blockquote class="-ml-0.5 border-l-4 border-violet-500/80 pl-5 dark:border-violet-400/70">
       <p class="text-pretty text-lg font-semibold leading-snug text-slate-800 dark:text-slate-100">
-        “The ghost of Steve Jobs approves of this.”
+        {'“The ghost of Steve Jobs approves of this.”'}
       </p>
     </blockquote>
     <footer class="mt-4">
-      <span class="text-sm font-semibold text-slate-900 dark:text-slate-100">Herman White</span>
+      <span class="text-sm font-semibold text-slate-900 dark:text-slate-100">{'Herman White'}</span>
     </footer>
   </div>
 </div>
 
-<div class="not-prose my-4 max-w-2xl">
-  <aside class="rounded-2xl border border-slate-200/80 bg-slate-50/80 px-5 py-4 text-sm leading-relaxed text-slate-700 shadow-sm dark:border-slate-700/80 dark:bg-slate-900/60 dark:text-slate-300">
-    <span class="mb-2 inline-flex rounded-full bg-slate-200/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-      Personal note
-    </span>
-    <p class="m-0">
-      You made my day when I saw that, Herman. It felt like a real validation of what I was trying to build, and it
-      still inspires me to keep pushing Dockside forward every single day. Dockside is now loved by many thousands of
-      users, and I am genuinely grateful to every single one of you from Reddit and other communities who has
-      contributed to it in different ways. A special mention to{' '}
-      <a
-        href="https://www.reddit.com/user/Latter_Pen2421"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="underline decoration-dotted underline-offset-2"
-      >
-        Garrat
-      </a>
-      , whose input has helped take Dockside to the next level!
-    </p>
-  </aside>
-</div>
+<ArticleCallout title="Personal note">
+  You made my day when I saw that, Herman. It felt like a real validation of what I was trying to build, and it still
+  inspires me to keep pushing Dockside forward. Thank you to everyone from Reddit and the wider community who has helped
+  shape the app. A special mention to [Garrat](https://www.reddit.com/user/Latter_Pen2421), whose input has helped take
+  Dockside to the next level!
+</ArticleCallout>
 
 And the important part is that this Dock-first philosophy does not fall apart in real use. Dockside still works when the Dock is hidden, when full-screen apps take over, and even when the Dock is wide enough that there seems to be no obvious spare room. The app has its own expand behaviour, paging, and Dock-aware handling, so the concept keeps working even when the simple marketing screenshot version of "shelf beside the Dock" is no longer the whole story.
 
@@ -115,7 +100,7 @@ That difference matters more than it may sound on paper. A shelf that becomes pa
 
 ---
 
-## Most shelf apps stop at "hold this for a second"
+## When you want more than temporary staging
 
 That is not a criticism. In many cases, that is exactly what people want.
 You drag a file.
@@ -126,7 +111,7 @@ For that kind of use, a floating shelf is perfectly reasonable. It appears, help
 
 But there is also a ceiling to that model.
 
-Once you start wanting more than a temporary holding area, the limitations become obvious. The shelf may feel intrusive because it needs to float over the workspace. It may not stay organised once you are handling more than a few items. It may help with today's drag, but not become a better place to manage the recurring patterns of your work later in the week or next month.
+If a floating shelf interrupts your workspace, you may prefer one that stays beside the Dock or on a screen edge. If you regularly work with the same project files or folders, you may want to keep them available between tasks.
 
 Dockside is much more interesting when you think about it from that angle. It is not trying to be a clever place to drop something for five seconds. It is trying to be a shelf that can stay useful after the immediate task is done.
 
@@ -148,9 +133,9 @@ You can **search on the shelf**. You can **expand and flip through pages of item
 
 Then the Files shelf goes further.
 
-You can split it into **multiple areas**, give each area its own icon and name, filter by color tags, and add **folder watch** rules with exclusions and subfolder control. You can create **notes** directly on the shelf and assign your favourite app to work with it. You can build **stacks**, break them apart or create a new folder from it, restore things from history, and move items between areas. You can even drag apps into Dockside and let them live in the **App Drawer**, which makes the shelf start to feel a little like an extra Dock next to your Dock. This is just some of the utilities, there's much more...
+You can split it into **multiple areas**, give each area its own icon and name, filter by colour tags, and add **folder watch** rules with exclusions and subfolder control. You can create **notes** directly on the shelf and assign your favourite app to work with them. You can build **stacks**, break them apart or create a new folder from them, restore items from history, and move them between areas. You can also drag apps into Dockside and keep them in the **App Drawer**, making the shelf feel a little like an extra Dock next to your Dock.
 
-Doesn't stop there, if your workflow revolves around **folders**, you can add them to the shelf and manage it right from within the shelf.
+If your workflow revolves around **folders**, you can add them to the shelf and browse their contents without opening another Finder window.
 
 ![Folder inside Dockside shelf](/folder-in-shelf.png)
 
@@ -164,7 +149,7 @@ That is where Dockside earns the claim that it is **one of the most customisable
 
 ## Let's talk about the other shelf...
 
-The second shelf is better understood as a configurable companion surface. By default it is configured to show your **recent screenshots** and **downloads** in a split area. But it can also be set up for **Recents**, **clipboard history** (yes, Dockside has this), monitor any of your favourite folders, media controls, or live system stats. Depending on how you work, that shelf can become a quick access strip, a passive monitor, or a place where frequently changing files keep bubbling to the surface without cluttering the main Files shelf.
+The second shelf is a configurable companion surface. By default, it shows your **recent screenshots** and **downloads** in separate areas. It can also show **Recents**, **clipboard history**, watched folders, media controls or live system stats. Depending on how you work, it can become a quick-access strip, a passive monitor, or a place for recently changed files without cluttering the main Files shelf.
 
 ![Dockside media shelf](/media-shelf.gif)
 
@@ -240,7 +225,7 @@ It is for people who:
 
 - want shelf behaviour without the constant feeling of a floating layer getting in the way,
 - move a lot of files, folders, links, and temporary items through the day,
-- want to see frequently accessed items in the one place–folders, recents, screenshots, downloads, clipboard history etc.
+- want folders, Recents, screenshots, downloads and clipboard history in one place,
 - like the idea of turning the shelf into an extra working surface, not just a drop target,
 - and want a Mac utility that is flexible enough to adapt as their workflow gets more specific.
 
@@ -250,43 +235,22 @@ It wants to be the shelf you keep using after the "I need somewhere to drop this
 
 ---
 
-If you want to try Dockside that way, there's a 14-day trial, go try it yourself here **[Dockside for Mac](/dockside-app)** and the authoritative breakdown is on **[All features](/features)**.
+You can try the full app free for 14 days. Visit **[Dockside for Mac](/dockside-app)** for the download and pricing, or browse **[all features](/features)** for the full breakdown.
 
 ---
 
 ## What's on the roadmap for Dockside?
 
-Nearly two years after launch and 100+ releases later, Dockside is still evolving quickly, with many of its best new features and improvements shaped by feedback from Reddit and the wider Dockside user community. There is much more to come.
+Since launching in October 2024, Dockside has continued to evolve through feedback from Reddit and the wider user community. The live roadmap shows what has shipped, what is in progress and which ideas are being considered.
 
 <div class="not-prose my-4">
   <p class="inline-flex min-w-0 max-w-full flex-wrap items-center text-sm leading-relaxed text-slate-600 dark:text-slate-300">
     <LatestChangelogLink statsId="github-stats-roadmap" />
   </p>
 </div>
-<div class="not-prose my-4 max-w-2xl">
-  <aside class="rounded-2xl border border-slate-200/80 bg-slate-50/80 px-5 py-4 text-sm leading-relaxed text-slate-700 shadow-sm dark:border-slate-700/80 dark:bg-slate-900/60 dark:text-slate-300">
-    <span class="mb-2 inline-flex rounded-full bg-slate-200/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-      Suggestions?
-    </span>
-    <p class="m-0">
-      You can submit a feature request or bug reports, and see the roadmap here too:{' '}
-      <a
-        href="https://dockside.featurebase.app"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="underline decoration-dotted underline-offset-2"
-      >
-        Dockside - Featurebase
-      </a>
-      .
-    </p>
-  </aside>
-</div>
-
-But broadly, there are two key features coming soon:
-
-- A companion iOS app to share/a across devices from your shelf.
-- Ability to create more Dockside shelves and place them anywhere on your screen.
+<ArticleCallout title="Suggestions?">
+  Share an idea, report a bug or follow the roadmap on [Featurebase](https://dockside.featurebase.app/).
+</ArticleCallout>
 
 ---
 

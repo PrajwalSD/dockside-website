@@ -29,7 +29,7 @@ const relatedPosts = post.tags ? await getRelatedPosts(post, 3) : [];
 
 <style>
   :global(.site-section.related-posts-section) {
-    max-width: 68rem;
+    max-width: calc(var(--site-article-width) + 3rem);
     padding-top: 0;
   }
 </style>
