@@ -32,6 +32,11 @@ import { UI } from 'astrowind:config';
   });
 
   let pageEvents;
+  let initialisedBody;
+  let revealObserver;
+  let motionObserver;
+  let headerFrame;
+  let motionSurfaces = [];
   function setMenuOpen(open) {
     const header = document.getElementById('header');
     const button = header?.querySelector('[data-aw-toggle-menu]');
@@ -40,11 +45,11 @@ import { UI } from 'astrowind:config';
     button?.setAttribute('aria-expanded', String(open));
   }
 
-  function attachEvent(selector, event, fn) {
+  function attachEvent(selector, event, fn, options = {}) {
     const matches = typeof selector === 'string' ? document.querySelectorAll(selector) : selector;
     if (matches && matches.length) {
       matches.forEach((elem) => {
-        elem.addEventListener(event, (e) => fn(e, elem), { signal: pageEvents?.signal });
+        elem.addEventListener(event, (e) => fn(e, elem), { ...options, signal: pageEvents?.signal });
       });
     }
   }
@@ -52,36 +57,66 @@ import { UI } from 'astrowind:config';
   function initRevealAnimations() {
     const revealEls = document.querySelectorAll('[data-reveal], [data-reveal-stagger]');
     if (!revealEls.length) return;
-    function setVisibleIfInView(el) {
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      const threshold = vh * 0.1;
-      if (rect.top < vh - threshold && rect.bottom > threshold) {
-        el.classList.add('is-visible');
-      }
-    }
-    revealEls.forEach((el) => {
-      setVisibleIfInView(el);
-    });
-    const observer = new IntersectionObserver(
+    revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
           }
         });
       },
       { rootMargin: '0px 0px -8% 0px', threshold: 0.1 }
     );
-    revealEls.forEach((el) => observer.observe(el));
+    revealEls.forEach((el) => {
+      if (!el.classList.contains('is-visible')) revealObserver.observe(el);
+    });
+  }
+
+  function initVisibleMotion() {
+    motionSurfaces = Array.from(document.querySelectorAll('[data-motion-surface]'));
+    if (!motionSurfaces.length) return;
+    const visible = new Set();
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => {
+      motionSurfaces.forEach((element) => {
+        element.dataset.motionRunning = String(visible.has(element) && !document.hidden && !reducedMotion.matches);
+      });
+    };
+    motionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      });
+      update();
+    });
+    motionSurfaces.forEach((element) => motionObserver.observe(element));
+    document.addEventListener('visibilitychange', update, { signal: pageEvents.signal });
+    reducedMotion.addEventListener('change', update, { signal: pageEvents.signal });
+  }
+
+  function cleanupPage() {
+    pageEvents?.abort();
+    revealObserver?.disconnect();
+    motionObserver?.disconnect();
+    Observer.stop();
+    if (headerFrame) window.cancelAnimationFrame(headerFrame);
+    headerFrame = undefined;
+    motionSurfaces.forEach((element) => (element.dataset.motionRunning = 'false'));
+    motionSurfaces = [];
+    initialisedBody = undefined;
   }
 
   const onLoad = function () {
-    pageEvents?.abort();
+    if (initialisedBody === document.body) return;
+    cleanupPage();
+    initialisedBody = document.body;
     pageEvents = new AbortController();
     let lastKnownScrollPosition = window.scrollY;
     let ticking = true;
     initRevealAnimations();
+    initVisibleMotion();
+    Observer.start();
 
     attachEvent('#header nav', 'click', function (event) {
       if (event.target.closest('a')) setMenuOpen(false);
@@ -159,16 +194,22 @@ import { UI } from 'astrowind:config';
     }
     applyHeaderStylesOnScroll();
 
-    attachEvent([document], 'scroll', function () {
-      lastKnownScrollPosition = window.scrollY;
+    attachEvent(
+      [document],
+      'scroll',
+      function () {
+        lastKnownScrollPosition = window.scrollY;
 
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          applyHeaderStylesOnScroll();
-        });
-        ticking = true;
-      }
-    });
+        if (!ticking) {
+          headerFrame = window.requestAnimationFrame(() => {
+            headerFrame = undefined;
+            applyHeaderStylesOnScroll();
+          });
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
   };
   const onPageShow = function () {
     document.documentElement.classList.add('motion-safe:scroll-smooth');
@@ -177,18 +218,6 @@ import { UI } from 'astrowind:config';
     document.getElementById('header')?.classList.remove('h-screen', 'bg-page');
   };
 
-  window.onload = onLoad;
-  window.onpageshow = onPageShow;
-
-  document.addEventListener('astro:after-swap', () => {
-    initTheme();
-    onLoad();
-    onPageShow();
-    initRevealAnimations();
-  });
-</script>
-
-<script is:inline>
   /* Inspired by: https://github.com/heidkaemper/tailwindcss-intersect (AstroWind) */
   const Observer = {
     observer: null,
@@ -196,7 +225,15 @@ import { UI } from 'astrowind:config';
     animationCounter: 0,
     elements: null,
 
+    stop() {
+      this.observer?.disconnect();
+      this.observer = null;
+      this.animationCounter = 0;
+      this.elements = null;
+    },
+
     start() {
+      this.stop();
       const selectors = [
         '[class*=" intersect:"]',
         '[class*=":intersect:"]',
@@ -208,6 +245,7 @@ import { UI } from 'astrowind:config';
       ];
 
       this.elements = Array.from(document.querySelectorAll(selectors.join(',')));
+      if (!this.elements.length) return;
 
       const getThreshold = (element) => {
         if (element.classList.contains('intersect-full')) return 0.99;
@@ -223,47 +261,45 @@ import { UI } from 'astrowind:config';
 
       const callback = (entries) => {
         entries.forEach((entry) => {
-          requestAnimationFrame(() => {
-            const target = entry.target;
-            const intersectionRatio = entry.intersectionRatio;
-            const threshold = target._intersectionThreshold;
+          const target = entry.target;
+          const intersectionRatio = entry.intersectionRatio;
+          const threshold = target._intersectionThreshold;
 
-            if (target.classList.contains('intersect-no-queue')) {
-              if (entry.isIntersecting) {
-                target.removeAttribute('no-intersect');
-                if (target.classList.contains('intersect-once')) {
-                  this.observer.unobserve(target);
-                }
-              } else {
-                target.setAttribute('no-intersect', '');
-              }
-              return;
-            }
-
-            if (intersectionRatio >= threshold) {
-              if (!target.hasAttribute('data-animated')) {
-                target.removeAttribute('no-intersect');
-                target.setAttribute('data-animated', 'true');
-
-                const delay = this.animationCounter * this.delayBetweenAnimations;
-                this.animationCounter++;
-
-                target.style.transitionDelay = `${delay}ms`;
-                target.style.animationDelay = `${delay}ms`;
-
-                if (target.classList.contains('intersect-once')) {
-                  this.observer.unobserve(target);
-                }
+          if (target.classList.contains('intersect-no-queue')) {
+            if (entry.isIntersecting) {
+              target.removeAttribute('no-intersect');
+              if (target.classList.contains('intersect-once')) {
+                this.observer.unobserve(target);
               }
             } else {
               target.setAttribute('no-intersect', '');
-              target.removeAttribute('data-animated');
-              target.style.transitionDelay = '';
-              target.style.animationDelay = '';
-
-              this.animationCounter = 0;
             }
-          });
+            return;
+          }
+
+          if (entry.isIntersecting && intersectionRatio >= threshold) {
+            if (!target.hasAttribute('data-animated')) {
+              target.removeAttribute('no-intersect');
+              target.setAttribute('data-animated', 'true');
+
+              const delay = this.animationCounter * this.delayBetweenAnimations;
+              this.animationCounter++;
+
+              target.style.transitionDelay = `${delay}ms`;
+              target.style.animationDelay = `${delay}ms`;
+
+              if (target.classList.contains('intersect-once')) {
+                this.observer.unobserve(target);
+              }
+            }
+          } else {
+            target.setAttribute('no-intersect', '');
+            target.removeAttribute('data-animated');
+            target.style.transitionDelay = '';
+            target.style.animationDelay = '';
+
+            this.animationCounter = 0;
+          }
         });
       };
 
@@ -287,9 +323,18 @@ import { UI } from 'astrowind:config';
     },
   };
 
-  Observer.start();
+  function initialisePage() {
+    onLoad();
+    onPageShow();
+  }
 
-  document.addEventListener('astro:after-swap', () => {
-    Observer.start();
-  });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initialisePage, { once: true });
+  } else {
+    initialisePage();
+  }
+  window.addEventListener('pageshow', onPageShow);
+  document.addEventListener('astro:before-swap', cleanupPage);
+  document.addEventListener('astro:after-swap', initTheme);
+  document.addEventListener('astro:page-load', initialisePage);
 </script>

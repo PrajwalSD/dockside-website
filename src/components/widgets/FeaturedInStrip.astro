@@ -75,7 +75,7 @@ function outletIconClass(domain: string) {
     >
       As featured in
     </p>
-    <div class="press-window">
+    <div class="press-window" data-motion-surface>
       <div class="press-track">
         {
           [0, 1, 2].map((copy) => (
@@ -122,6 +122,10 @@ function outletIconClass(domain: string) {
     display: flex;
     width: max-content;
     animation: press-loop 55s linear infinite reverse;
+    animation-play-state: paused;
+  }
+  .press-window[data-motion-running='true'] .press-track {
+    animation-play-state: running;
   }
   .press-group {
     display: flex;

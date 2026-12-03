@@ -64,7 +64,13 @@ const metrics = [
           </p>
         </>
       </div>
-      <div class="language-window" role="region" aria-label="Dockside’s nine supported languages" tabindex="0">
+      <div
+        class="language-window"
+        role="region"
+        aria-label="Dockside’s nine supported languages"
+        tabindex="0"
+        data-motion-surface
+      >
         <div class="language-track">
           {[0, 1, 2].map((copy) => (
             <ul class="language-group" aria-hidden={copy ? 'true' : undefined}>
@@ -160,6 +166,10 @@ const metrics = [
     display: flex;
     width: max-content;
     animation: language-loop 65s linear infinite;
+    animation-play-state: paused;
+  }
+  .language-window[data-motion-running='true'] .language-track {
+    animation-play-state: running;
   }
   .language-group {
     display: flex;

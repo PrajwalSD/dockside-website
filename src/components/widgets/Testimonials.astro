@@ -79,7 +79,7 @@ const infiniteCardThemes = [
   {
     useInfinite ? (
       /* Infinite marquee — same card language as featured (gradient + accent bar + quote mark); fixed width */
-      <div class="testimonials-infinite-outer relative overflow-hidden -mx-4 md:-mx-6 mt-2 md:mt-3">
+      <div class="testimonials-infinite-outer relative overflow-hidden -mx-4 md:-mx-6 mt-2 md:mt-3" data-motion-surface>
         <div class="testimonials-infinite-track testimonials-infinite-track--left flex gap-4 py-3 md:py-4">
           {infiniteTrack.map(({ title: cardTitle, testimonial, name, rating, href }, i) => {
             const theme = infiniteCardThemes[i % infiniteCardThemes.length];
@@ -397,6 +397,10 @@ const infiniteCardThemes = [
   }
   .testimonials-infinite-track--left {
     animation: testimonials-infinite-scroll-left 50s linear infinite;
+    animation-play-state: paused;
+  }
+  .testimonials-infinite-outer[data-motion-running='true'] .testimonials-infinite-track--left {
+    animation-play-state: running;
   }
   .testimonials-infinite-outer:hover .testimonials-infinite-track {
     animation-play-state: paused;

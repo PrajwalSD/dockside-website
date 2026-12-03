@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { ambientImage } from '~/utils/ambient-image';
 interface Point {
   title: string;
   description: string;
@@ -18,10 +19,11 @@ const media = await Astro.slots.render('default');
 const shelvesOnly = media.includes('shelf-capture') && !/<(?:img|video|feature-recording)\b/.test(media);
 const backdrop =
   media.match(/(?:src|href|poster)="([^"]+\.(?:webp|png|jpg|gif))"/i)?.[1] ?? '/wallpapers/macos-27-light.png';
+const ambience = shelvesOnly ? null : await ambientImage(backdrop);
 ---
 
 <section
-  style={{ '--panel-image': `url("${backdrop}")` }}
+  style={{ '--panel-image': ambience ? `url("${ambience}")` : 'none' }}
   id={id}
   class:list={[
     'split-feature',

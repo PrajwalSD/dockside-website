@@ -24,7 +24,7 @@ test('the shared preview cycles two search images without losing selection or pa
   assert.equal(f.timers.size, 1);
 });
 
-function fixture({ reduced = false, count = 9 } = {}) {
+function fixture({ reduced = false, count = 9, sequenceDelay } = {}) {
   const timers = new Map();
   let now = 0,
     scheduledDelay;
@@ -116,6 +116,7 @@ function fixture({ reduced = false, count = 9 } = {}) {
   };
   vm.runInNewContext(javascript, context);
   const component = new context.exports.ShelfTypeSelector();
+  if (sequenceDelay !== undefined) component.dataset.sequenceDelay = String(sequenceDelay);
   component.connectedCallback();
   function emit(target, type, values = {}) {
     const event = new Event(type);
@@ -190,6 +191,32 @@ test('shelves cycle only when visible and wrap after the ninth shelf', () => {
   f.show(false);
   assert.equal(f.timers.size, 0);
   assert.ok(f.disconnect());
+});
+
+test('the faster settings cycle honours its delay and preserves the remaining time when paused', () => {
+  const f = fixture({ count: 11, sequenceDelay: 1600 });
+  f.show(true);
+  assert.equal(f.delay(), 1600);
+  f.advance(400);
+  f.hover(true);
+  f.advance(5000);
+  f.hover(false);
+  assert.equal(f.delay(), 1200);
+  f.tick();
+  assert.equal(f.component.dataset.activeShelf, '1');
+  assert.equal(f.delay(), 1600);
+  f.show(false);
+  assert.equal(f.timers.size, 0);
+  f.disconnect();
+});
+
+test('invalid or excessively short cycles keep the readable shelf default', () => {
+  for (const sequenceDelay of [0, 100, -1, 'invalid']) {
+    const f = fixture({ sequenceDelay });
+    f.show(true);
+    assert.equal(f.delay(), 6500);
+    f.disconnect();
+  }
 });
 
 test('source buttons select the requested shelf and keep inactive links out of keyboard navigation', () => {

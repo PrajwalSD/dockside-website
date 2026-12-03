@@ -289,6 +289,10 @@ const palettes = [
     filter: blur(44px);
     opacity: 0.32;
     animation: shelf-colour-drift 24s ease-in-out infinite alternate;
+    animation-play-state: paused;
+  }
+  [data-running='true'] .shelf-ambience {
+    animation-play-state: running;
   }
   :global(.dark) .shelf-ambience {
     opacity: 0.23;

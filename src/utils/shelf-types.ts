@@ -124,7 +124,7 @@ export class ShelfTypeSelector extends HTMLElement {
     if (this.timer !== undefined) window.clearTimeout(this.timer);
     this.timer = undefined;
     const requestedDelay = Number(this.dataset.sequenceDelay);
-    this.remaining = Number.isFinite(requestedDelay) && requestedDelay >= 2000 ? requestedDelay : 6500;
+    this.remaining = Number.isFinite(requestedDelay) && requestedDelay >= 1000 ? requestedDelay : 6500;
     this.dataset.cycle = String(++this.cycle % 2);
     this.index = index;
     this.dataset.activeShelf = String(index);

@@ -7,7 +7,7 @@ Updated: 3 December 2026. Compact handoff for future sessions.
 - Repository: `/Users/prajwalshettyd/Developer/git/dockside-website`; remote: `PrajwalSD/dockside-website`.
 - Astro 6, Tailwind, static output; Node **22.12+**. Production: `https://hachipoo.com`, hosted on Netlify.
 - `/` is the **Hachipoo Apps studio**; `/dockside-app` is the **Dockside product**. Local preview: `http://127.0.0.1:4321`.
-- Functional baseline: **`fbda518` on `main`**, including earlier merges `03fd714` and `0ab72d6`. Changes were pushed and deployed. GitHub Actions passed for both `fbda518` and `03fd714`.
+- Presentation baseline: **`c807b00`**, followed by automatic distribution/changelog updates through **`ebdd919`**. Earlier dashboard merges include `03fd714`, `0ab72d6` and `fbda518`.
 - All requested website work was completed. No native application or Kandi edits were part of this work.
 - Read `PRODUCT.md` and `DESIGN.md` for the established visual system. Reports under `docs/website-*2026-12-02*` provide detail, but include intermediate decisions. **The final state below supersedes their six-card dashboards and separate featured-review grids.**
 
@@ -34,6 +34,7 @@ Inside the **roadmap section, directly above the Featurebase iframe**, show **th
 - Browser caches: GitHub one hour; Featurebase fifteen minutes. Refresh when the dashboard approaches view and periodically while visible. Opening Changelog requests a fresh check. Netlify responses are also cached.
 - `npm run build` runs `scripts/update-development-stats.mjs` first. Tracked JSON snapshots provide initial HTML and last-known fallback when sources are unavailable/rate-limited. Never invent fresh timestamps or figures for failed reads. Tooltips/accessibility status retain provenance without a visible notice.
 - Latest source snapshot during this session: **240 releases**, **11 in 90 days**, **14 latest additions**; Featurebase **98 completed, 2 in progress, 1 next up, 3 backlog**. These are dated observations, not constants to hard-code.
+- The 3 December refresh saw **v2.9.40, 241 releases and 12 in 90 days**, with no structured feature list. `DevelopmentStats` has an explicit type independent of JSON inference: an empty notes array must not become `never[]` and break Astro checks. Empty notes show the release-source fallback in both initial HTML and the live reader.
 - Changelog is a native dialog with full notes rendered as **plain-text DOM**, never raw remote HTML. Preserve Escape, focus return, scrolling and the source link.
 
 ## Other decisions that were repeatedly refined
@@ -51,7 +52,16 @@ Inside the **roadmap section, directly above the Featurebase iframe**, show **th
 - Blog list: wide cards with **text left / uncropped image right**, stacked on mobile. Features: wide searchable category directory with native disclosures. Preserve integration examples and wrapping on phones.
 - Product video stays compact, with stronger downward shadow and **no white rim**. Do not reintroduce an inset clip that exposes the page background. Search preview is capped at 44rem; mobile syntax examples remain swipeable with their scrollbar hidden.
 - Customisability uses 11 supplied settings screenshots in a fast controlled transition. Shelf groups fan from a stack on entry; comparison handle gives a one-time hint. Shelf progress line touches the selected rectangle's bottom and pauses with the timer.
+- The privacy section keeps its existing layout. The requested card redesign was explicitly cancelled.
 - Crisp persists through Astro navigation. Its SDK DOM lives in `#dockside-crisp-host`; preserve styles across swaps. The host is fixed with zero height so it cannot add empty space after the footer. Count direct host roots when checking duplicates; chat portals can legitimately add other `.crisp-client` nodes.
+
+## Loading and motion performance
+
+- `SplitFeaturePanel.astro` uses build-time `ambientImage()` from `src/utils/ambient-image.ts` for its colour wash: a cached, 96px-wide, single-frame WebP data URI. **Never use the original GIF as a CSS background.** That made three distant panels fetch about 17.55 MB of animated files on initial load despite their foreground images being lazy. Keep the full-quality foreground capture and the established light/dark colour bleed.
+- `BasicScripts.astro` initialises controls at DOM ready, independently of video/iframe loading. Astro page swaps abort old page listeners, disconnect reveal/motion/intersection observers and cancel pending header work. Keep initialisation idempotent for the current body; reveal each target once without repeated synchronous layout measurements.
+- Reviews, publication logos and language strips use `data-motion-surface`; their CSS animations start paused, then run only when visible, the tab is active and reduced motion is off. Preserve hover/focus pause rules. Shelf ambience follows its selector's existing `data-running` state.
+- The off-screen iMac Vimeo iframe is lazy; the above-fold hero remains eager. Original video quality is unchanged.
+- Settings screenshots advance every **1600ms** with a **160ms** crossfade. `ShelfTypeSelector` accepts delays of at least 1000ms; other carousels retain their existing delays. Preserve off-screen, hover, keyboard, explicit pause, tab-visibility and reduced-motion behaviour.
 
 ## Copy, product facts and search
 
@@ -81,7 +91,7 @@ Inside the **roadmap section, directly above the Featurebase iframe**, show **th
 ## Verification and workflow
 
 - 3 December presentation refinements: full checks and the 31-page build passed; previews covered 1280px desktop, 390px and 320px phones, both themes, full related-card images, metadata wrapping and working back navigation. No page-level horizontal overflow was found on the checked layouts.
-- Baseline: **56 unit tests passed**; full `npm run check` (Astro, ESLint, Prettier) and production build passed. Final card-only correction was checked and built; CI passed on `fbda518`.
+- Performance regression coverage: **64 unit tests**, including tiny single-frame backdrops, DOM-ready controls, Astro lifecycle cleanup, visible-only decoration and the faster settings countdown. Full checks include Astro, ESLint and Prettier; builds cover 31 pages.
 - Browser checks covered desktop, 390px and 320px, light/dark mode, no page-level horizontal overflow, dialogue Escape/focus return, one flowing review row, and footer bounds with Crisp mounted. Both production data endpoints returned HTTP 200 with real counts.
 - Commands: `node --test tests/*.test.mjs`, `npm run check`, `npm run build`. Use meaningful checks for the change; documentation-only edits need formatting/link checks rather than rebuilding the app.
 - Builds update tracked snapshot timestamps. Inspect that diff; do not leave incidental generated timestamp-only changes or overwrite user changes. Refresh snapshots intentionally when needed.

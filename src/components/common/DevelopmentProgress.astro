@@ -1,8 +1,10 @@
 ---
 import { Icon } from 'astro-icon/components';
-import stats from '~/data/development-stats.json';
+import snapshot from '~/data/development-stats.json';
 import roadmap from '~/data/featurebase-stats.json';
 import { relativeReleaseDate } from '~/utils/development-stats.mjs';
+import type { DevelopmentStats } from '~/utils/github-progress';
+const stats: DevelopmentStats = snapshot;
 const metrics = [
   {
     key: 'releases',
@@ -82,6 +84,7 @@ const metrics = [
       >
     </div>
     <div class="changelog-content" tabindex="0" aria-label="Full release notes" data-changelog-content>
+      {!stats.latest.sections.length && <p>Full notes are available from the release source below.</p>}
       {
         stats.latest.sections.map((section) => (
           <section>

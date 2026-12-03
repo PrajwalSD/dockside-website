@@ -1,7 +1,21 @@
-import fallback from '~/data/development-stats.json';
+import snapshot from '~/data/development-stats.json';
 import roadmapFallback from '~/data/featurebase-stats.json';
 
-export type DevelopmentStats = typeof fallback;
+export interface DevelopmentStats {
+  checkedAt: string;
+  releases: number;
+  completedIssues: number;
+  releasesLast90Days: number;
+  latest: {
+    version: string;
+    publishedAt: string;
+    url: string;
+    additions: number | null;
+    highlights: string[];
+    sections: { title: string; items: string[] }[];
+  };
+}
+const fallback: DevelopmentStats = snapshot;
 const CACHE_KEY = 'dockside-development-progress-v2';
 const CACHE_TTL = 60 * 60 * 1000;
 let pending: Promise<DevelopmentStats> | undefined;
