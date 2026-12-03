@@ -14,7 +14,7 @@ Dockside is a **powerful, customisable native Mac file shelf and Dock companion*
 
 - **Product page:** https://hachipoo.com/dockside-app
 - **Download and installation guide:** https://hachipoo.com/download
-- **App languages:** English, French, German, Spanish, Italian, Japanese, Korean, Polish and Simplified Chinese. Russian support is coming soon.
+- **App languages:** Ten languages: English, French, German, Spanish, Italian, Japanese, Korean, Polish, Russian and Simplified Chinese.
 - **Trial:** 14-day free trial
 - **Licence:** One-time lifetime purchase (USD 5.99) for up to three Macs, including updates and support. Transfers automatically to a new device without deregistration. Global store: https://hachipoo.gumroad.com/l/dockside
 - **Download (DMG):** https://hachipoo.com/distributions/Dockside.dmg

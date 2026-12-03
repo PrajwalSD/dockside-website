@@ -4,10 +4,9 @@ interface Props {
   section?: 'performance' | 'languages' | 'all';
 }
 const { section = 'all' } = Astro.props;
-// Current app locales plus explicitly labelled upcoming support.
-const languages: Array<{ code: string; name: string; greeting: string; flag: string; comingSoon?: boolean }> = [
+const languages: Array<{ code: string; name: string; greeting: string; flag: string }> = [
   { code: 'en', name: 'English', greeting: 'Hello, Dockside.', flag: '🌐' },
-  { code: 'ru', name: 'Russian', greeting: 'Привет, Dockside.', flag: '🇷🇺', comingSoon: true },
+  { code: 'ru', name: 'Russian', greeting: 'Привет, Dockside.', flag: '🇷🇺' },
   { code: 'de', name: 'German', greeting: 'Hallo, Dockside.', flag: '🇩🇪' },
   { code: 'es', name: 'Spanish', greeting: 'Hola, Dockside.', flag: '🇪🇸' },
   { code: 'fr', name: 'French', greeting: 'Bonjour, Dockside.', flag: '🇫🇷' },
@@ -59,34 +58,29 @@ const metrics = [
         <>
           <h2 id="languages-heading">Dockside speaks your language</h2>
           <p>
-            Supporting Chinese, Spanish, German, Korean, Japanese, and French.
+            Supporting Chinese, Spanish, German, Korean, Japanese, French and Russian.
             <br />
-            English, Italian and Polish, too. Nine languages, one familiar shelf.
-            <br />
-            Russian support is coming soon.
+            English, Italian and Polish, too. {languages.length} languages, one familiar shelf.
           </p>
         </>
       </div>
       <div
         class="language-window"
         role="region"
-        aria-label="Dockside languages, with Russian support coming soon"
+        aria-label={`Dockside is available in ${languages.length} languages, including Russian`}
         tabindex="0"
         data-motion-surface
       >
         <div class="language-track">
           {[0, 1, 2].map((copy) => (
             <ul class="language-group" aria-hidden={copy ? 'true' : undefined}>
-              {languages.map(({ code, name, greeting, flag, comingSoon }) => (
+              {languages.map(({ code, name, greeting, flag }) => (
                 <li>
                   <span class="language-flag" aria-hidden="true">
                     {flag}
                   </span>
                   <span lang={code}>{greeting}</span>
-                  <small>
-                    {name}
-                    {comingSoon ? ' · Coming soon' : ''}
-                  </small>
+                  <small>{name}</small>
                 </li>
               ))}
             </ul>

@@ -1,47 +1,59 @@
 ---
-// Every capture uses the same registration. Diagonal masks reveal the different
-// materials without shifting, stretching or duplicating the shelf's contents.
 const styles = [5, 7, 0, 3, 6, 1, 8, 4, 10, 2, 11, 9, 12];
-const outline = `material-outline-${crypto.randomUUID()}`;
-const boundary = (index: number) => (index / styles.length) * 100;
+const source = (style: number) => `/recordings/shelves/styles/style-${String(style + 1).padStart(2, '0')}.webp`;
+const slice = (index: number) => {
+  const start = index === 0 ? -5 : (index / styles.length) * 100;
+  const end = index === styles.length - 1 ? 105 : ((index + 1) / styles.length) * 100;
+  return `polygon(${start + 1.6}% 0, ${end + 1.7}% 0, ${end - 1.6}% 100%, ${start - 1.7}% 100%)`;
+};
 ---
 
-<figure class="shelf-materials" aria-label="Dockside shelf in thirteen different materials">
-  <svg width="0" height="0" aria-hidden="true" class="material-mask">
-    <defs>
-      <clipPath id={outline} clipPathUnits="objectBoundingBox">
-        <rect x="0.004318" y="0.063218" width="0.75475" height="0.885057" rx="0.037133" ry="0.247126"></rect>
-        <rect x="0.764249" y="0.063218" width="0.235751" height="0.885057" rx="0.037133" ry="0.247126"></rect>
-      </clipPath>
-    </defs>
-  </svg>
-  <div class="material-shadow">
-    <div class="material-row" style={{ clipPath: `url(#${outline})` }}>
-      {
-        styles.map((style, index) => {
-          const left = boundary(index);
-          const right = boundary(index + 1);
-          const start = index === 0 ? -5 : left;
-          const end = index === styles.length - 1 ? 105 : right;
-          return (
-            <img
-              src={`/recordings/shelves/styles/style-${String(style + 1).padStart(2, '0')}.webp`}
-              alt=""
-              width="1158"
-              height="174"
-              loading="lazy"
-              decoding="async"
-              style={{
-                clipPath: `polygon(${start + 2}% 0, ${end + 2.15}% 0, ${end - 2}% 100%, ${start - 2.15}% 100%)`,
-              }}
-            />
-          );
-        })
-      }
+<figure class="shelf-materials">
+  <shelf-materials-preview aria-label="Preview thirteen Dockside shelf materials">
+    <div class="material-shadow">
+      <div class="material-row">
+        <div class="material-montage" aria-hidden="true">
+          {
+            styles.map((style, index) => (
+              <div class="material-slice" style={{ clipPath: slice(index) }}>
+                <img src={source(style)} alt="" width="1158" height="174" loading="lazy" decoding="async" />
+              </div>
+            ))
+          }
+        </div>
+        {
+          styles.map((style, index) => (
+            <div class="material-preview" data-material-preview={index} data-active="false" aria-hidden="true">
+              <img src={source(style)} alt="" width="1158" height="174" loading="lazy" decoding="async" />
+            </div>
+          ))
+        }
+        <div class="material-targets" role="group" aria-label="Choose a material to preview">
+          {
+            styles.map((style, index) => (
+              <button
+                type="button"
+                data-material={index}
+                aria-label={`Preview material ${style + 1}`}
+                aria-pressed="false"
+                tabindex={index === 0 ? 0 : -1}
+                style={{ clipPath: slice(index) }}
+              />
+            ))
+          }
+        </div>
+      </div>
     </div>
-  </div>
-  <figcaption>Different materials. The same shelf.</figcaption>
+    <p class="sr-only" data-material-status aria-live="polite"></p>
+  </shelf-materials-preview>
+  <figcaption>Different materials. The same shelf.<span>Hover, focus or tap to explore.</span></figcaption>
 </figure>
+
+<script>
+  import { ShelfMaterialsPreview } from '~/utils/shelf-materials';
+  if (!customElements.get('shelf-materials-preview'))
+    customElements.define('shelf-materials-preview', ShelfMaterialsPreview);
+</script>
 
 <style>
   .shelf-materials {
@@ -50,8 +62,8 @@ const boundary = (index: number) => (index / styles.length) * 100;
     min-width: 0;
     margin: 2rem auto 1rem;
   }
-  .material-mask {
-    position: absolute;
+  shelf-materials-preview {
+    display: block;
   }
   .material-shadow {
     filter: drop-shadow(0 5px 5px rgb(20 22 40 / 18%)) drop-shadow(0 15px 12px rgb(20 22 40 / 22%));
@@ -60,20 +72,70 @@ const boundary = (index: number) => (index / styles.length) * 100;
     filter: drop-shadow(0 5px 6px rgb(0 0 0 / 30%)) drop-shadow(0 16px 13px rgb(0 0 0 / 48%));
   }
   .material-row {
-    display: grid;
-    aspect-ratio: 1158 / 174;
+    position: relative;
+    aspect-ratio: 874 / 154;
+    border-radius: 4.92% / 27.92%;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .material-row:has(button:focus-visible) {
+    outline: 2px solid var(--aw-color-primary);
+    outline-offset: 5px;
+  }
+  .material-montage,
+  .material-slice,
+  .material-preview,
+  .material-targets,
+  .material-targets button {
+    position: absolute;
+    inset: 0;
   }
   .material-row img {
-    grid-area: 1 / 1;
-    display: block;
-    width: 100%;
-    height: auto;
+    position: absolute;
+    left: -0.5721%;
+    width: 132.4943%;
+    max-width: none;
     box-shadow: none;
+    pointer-events: none;
+  }
+  /* The overview samples the empty upper glass band, excluding baked-in Files labels.
+     Full previews retain the original capture pixels; the adjacent Dock is outside the crop. */
+  .material-slice img {
+    top: -91.5584%;
+    height: 564.9351%;
+  }
+  .material-preview {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .material-preview[data-active='true'] {
+    opacity: 1;
+  }
+  .material-preview img {
+    top: -7.1429%;
+    height: auto;
+  }
+  .material-targets {
+    z-index: 1;
+  }
+  .material-targets button {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
   figcaption {
     text-align: center;
     font-size: 0.875rem;
     margin: 1.5rem 0 0;
     color: var(--aw-color-text-muted);
+  }
+  figcaption span {
+    display: block;
+    font-size: 0.75rem;
+    margin-top: 0.35rem;
   }
 </style>
