@@ -2,19 +2,46 @@
 import { Icon } from 'astro-icon/components';
 import { getBlogPermalink } from '~/utils/permalinks';
 import { I18N } from 'astrowind:config';
-import Button from '~/components/ui/Button.astro';
 
 const { textDirection } = I18N;
 ---
 
-<div class="mx-auto px-6 sm:px-6 max-w-3xl pt-8 md:pt-4 pb-12 md:pb-20">
-  <Button variant="tertiary" class="px-3 md:px-3" href={getBlogPermalink()}>
-    {
-      textDirection === 'rtl' ? (
-        <Icon name="tabler:chevron-right" class="w-5 h-5 mr-1 -ml-1.5 rtl:-mr-1.5 rtl:ml-1" />
-      ) : (
-        <Icon name="tabler:chevron-left" class="w-5 h-5 mr-1 -ml-1.5 rtl:-mr-1.5 rtl:ml-1" />
-      )
-    } Back to Blog
-  </Button>
-</div>
+<nav class="post-back-navigation" aria-label="Blog navigation">
+  <a href={getBlogPermalink()}>
+    <Icon name={textDirection === 'rtl' ? 'tabler:arrow-right' : 'tabler:arrow-left'} aria-hidden="true" />
+    <span>Back to Blog</span>
+  </a>
+</nav>
+
+<style>
+  .post-back-navigation {
+    width: min(50rem, calc(100% - 3rem));
+    margin: 0 auto;
+    padding-bottom: 3.5rem;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    color: var(--site-link);
+    font-weight: 550;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 5px;
+  }
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+  svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    flex-shrink: 0;
+  }
+  @media (max-width: 640px) {
+    .post-back-navigation {
+      width: calc(100% - 2.5rem);
+      padding-bottom: 2.5rem;
+    }
+  }
+</style>

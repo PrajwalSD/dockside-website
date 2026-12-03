@@ -77,6 +77,30 @@ import VideoExpandButton from './VideoExpandButton.astro';
     box-shadow: 0 6px 9px #0000001f;
     z-index: 3;
   }
+  :global(.dark) .imac-body {
+    border-color: #484b50;
+    background: #292b2f;
+    box-shadow:
+      0 22px 44px -16px rgb(0 0 0 / 55%),
+      inset 0 1px 0 rgb(255 255 255 / 12%);
+  }
+  :global(.dark) .imac-bezel {
+    background: linear-gradient(135deg, #37393e, #25272b);
+  }
+  :global(.dark) .imac-chin {
+    border-top-color: #1e2023;
+    background: linear-gradient(110deg, #35373c, #3b3d42 45%, #2c2e32);
+  }
+  :global(.dark) .imac-camera {
+    background: #121316;
+  }
+  :global(.dark) .imac-stand {
+    background: linear-gradient(90deg, #202226, #3c3f45 48%, #2a2d32);
+  }
+  :global(.dark) .imac-foot {
+    border-color: #34373c;
+    background: linear-gradient(#50545b, #2b2e33);
+  }
 </style>
 
 <style>

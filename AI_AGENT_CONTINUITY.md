@@ -1,6 +1,6 @@
 # Dockside website continuity
 
-Updated: 2 December 2026. Compact handoff for future sessions.
+Updated: 3 December 2026. Compact handoff for future sessions.
 
 ## Repository and status
 
@@ -38,6 +38,9 @@ Inside the **roadmap section, directly above the Featurebase iframe**, show **th
 
 ## Other decisions that were repeatedly refined
 
+- Feature panels now carry a stronger blurred copy of their own image across both columns. Dark mode uses brighter, more saturated ambient colours and lighter secondary text; phones fade the colour vertically. Keep crisp media separate from the blur, and preserve transparent shelf-only panels.
+- The iMac frame switches to neutral charcoal grey in dark mode, including its bezel, chin, stand and foot. Keep the recording itself unchanged.
+- Blog article metadata, title, intro, body and footer share an **800px left-aligned reading column**; the uncropped lead image can reach 1040px. Images have soft downward shadows. Metadata wraps by whole item. Back to Blog uses a single inline arrow/label. Related posts show three consistent cards with complete images, stacking on phones; hide an empty related section.
 - Geist for UI/body; Newsreader true italic for quotations. Preserve blue `#0161ef`, purple and navy. Follow system theme with a temporary manual override; respect reduced motion.
 - **All text reviews share one flowing row directly below the featured YouTube review.** No separate three-card featured grid; no **Read all reviews** button. Keep real quotations and their spelling intact.
 - MacVince review link: `https://www.youtube.com/watch?v=06Zn0NVoG2g&t=52s`; embed uses `?start=52`. Thumbnail colours softly spill into the quote side.
@@ -76,6 +79,7 @@ Inside the **roadmap section, directly above the Featurebase iframe**, show **th
 
 ## Verification and workflow
 
+- 3 December presentation refinements: full checks and the 31-page build passed; previews covered 1280px desktop, 390px and 320px phones, both themes, full related-card images, metadata wrapping and working back navigation. No page-level horizontal overflow was found on the checked layouts.
 - Baseline: **56 unit tests passed**; full `npm run check` (Astro, ESLint, Prettier) and production build passed. Final card-only correction was checked and built; CI passed on `fbda518`.
 - Browser checks covered desktop, 390px and 320px, light/dark mode, no page-level horizontal overflow, dialogue Escape/focus return, one flowing review row, and footer bounds with Crisp mounted. Both production data endpoints returned HTTP 200 with real counts.
 - Commands: `node --test tests/*.test.mjs`, `npm run check`, `npm run build`. Use meaningful checks for the change; documentation-only edits need formatting/link checks rather than rebuilding the app.

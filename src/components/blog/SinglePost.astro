@@ -68,47 +68,41 @@ const blogPostingJson = JSON.stringify(blogPostingLd);
 
 <section class="blog-post py-8 sm:py-16 lg:py-20 mx-auto">
   <article class="blog-article">
-    <header class={post.image ? '' : ''}>
-      <div class="post-meta">
-        <p>
-          <Icon name="tabler:clock" class="w-4 h-4 inline-block -mt-0.5 dark:text-gray-400" />
-          <time datetime={String(post.publishDate)} class="inline-block">{getFormattedDate(post.publishDate)}</time>
-          {
-            post.author && (
-              <>
-                {' '}
-                · <Icon name="tabler:user" class="w-4 h-4 inline-block -mt-0.5 dark:text-gray-400" />
-                <span class="inline-block">{post.author}</span>
-              </>
-            )
-          }
-          {
-            post.category && (
-              <>
-                {' '}
-                ·{' '}
-                <a class="hover:underline inline-block" href={getPermalink(post.category.slug, 'category')}>
-                  {post.category.title}
-                </a>
-              </>
-            )
-          }
-          {
-            post.readingTime && (
-              <>
-                &nbsp;· <span>{post.readingTime}</span> min read
-              </>
-            )
-          }
-        </p>
-      </div>
+    <header>
+      <ul class="post-meta" role="list">
+        <li>
+          <Icon name="tabler:calendar" aria-hidden="true" />
+          <time datetime={publishedIso}>{getFormattedDate(post.publishDate)}</time>
+        </li>
+        {
+          post.author && (
+            <li>
+              <Icon name="tabler:user" aria-hidden="true" />
+              {post.author}
+            </li>
+          )
+        }
+        {
+          post.category && (
+            <li>
+              <a href={getPermalink(post.category.slug, 'category')}>{post.category.title}</a>
+            </li>
+          )
+        }
+        {
+          post.readingTime && (
+            <li>
+              <Icon name="tabler:clock" aria-hidden="true" />
+              {post.readingTime} min read
+            </li>
+          )
+        }
+      </ul>
 
       <h1 class="post-title font-heading font-bold">
         {post.title}
       </h1>
-      <p class="post-excerpt text-muted">
-        {post.excerpt}
-      </p>
+      {post.excerpt && <p class="post-excerpt text-muted">{post.excerpt}</p>}
 
       {
         post.image ? (
@@ -116,8 +110,8 @@ const blogPostingJson = JSON.stringify(blogPostingLd);
             src={post.image}
             class="post-hero-image"
             widths={[480, 900, 1200]}
-            sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1279px) calc(100vw - 48px), 1152px"
-            alt={post?.excerpt || ''}
+            sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1087px) calc(100vw - 48px), 1040px"
+            alt={post.title}
             width={1200}
             height={675}
             loading="eager"

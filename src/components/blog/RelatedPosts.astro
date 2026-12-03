@@ -12,17 +12,24 @@ export interface Props {
 
 const { post } = Astro.props;
 
-const relatedPosts = post.tags ? await getRelatedPosts(post, 4) : [];
+const relatedPosts = post.tags ? await getRelatedPosts(post, 3) : [];
 ---
 
 {
-  APP_BLOG.isRelatedPostsEnabled ? (
+  APP_BLOG.isRelatedPostsEnabled && relatedPosts.length > 0 ? (
     <BlogHighlightedPosts
-      classes={{ container: 'pt-0 lg:pt-0 md:pt-0' }}
-      title="Related Posts"
-      linkText="View All Posts"
+      classes={{ container: 'related-posts-section' }}
+      title="Related posts"
+      linkText="View all posts"
       linkUrl={getBlogPermalink()}
       postIds={relatedPosts.map((post) => post.id)}
     />
   ) : null
 }
+
+<style>
+  :global(.site-section.related-posts-section) {
+    max-width: 68rem;
+    padding-top: 0;
+  }
+</style>

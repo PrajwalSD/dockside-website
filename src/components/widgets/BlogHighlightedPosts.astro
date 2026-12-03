@@ -1,5 +1,6 @@
 ---
 import { APP_BLOG } from 'astrowind:config';
+import { Icon } from 'astro-icon/components';
 
 import Grid from '~/components/blog/Grid.astro';
 
@@ -35,24 +36,14 @@ const posts = APP_BLOG.isEnabled ? await findPostsByIds(postIds) : [];
 {
   APP_BLOG.isEnabled ? (
     <WidgetWrapper id={id} isDark={isDark} containerClass={classes?.container as string} bg={bg}>
-      <div class="flex flex-col lg:justify-between lg:flex-row mb-8">
-        {title && (
-          <div class="md:max-w-sm">
-            <h2
-              class="text-3xl font-bold tracking-tight sm:text-4xl sm:leading-none group font-heading mb-2"
-              set:html={title}
-            />
-            {APP_BLOG.list.isEnabled && linkText && linkUrl && (
-              <a
-                class="text-muted dark:text-slate-400 hover:text-primary transition ease-in duration-200 block mb-6 lg:mb-0"
-                href={linkUrl}
-              >
-                {linkText} »
-              </a>
-            )}
-          </div>
+      <div class="highlighted-posts-heading">
+        {title && <h2 class="font-bold font-heading" set:html={title} />}
+        {APP_BLOG.list.isEnabled && linkText && linkUrl && (
+          <a href={linkUrl}>
+            {linkText}
+            <Icon name="tabler:arrow-right" aria-hidden="true" />
+          </a>
         )}
-
         {information && <p class="text-muted dark:text-slate-400 lg:text-sm lg:max-w-md" set:html={information} />}
       </div>
 
@@ -62,3 +53,34 @@ const posts = APP_BLOG.isEnabled ? await findPostsByIds(postIds) : [];
     <Fragment />
   )
 }
+
+<style>
+  .highlighted-posts-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  h2 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    color: var(--site-link);
+    text-underline-offset: 5px;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+</style>

@@ -1565,51 +1565,77 @@ html {
   }
 }
 
-/* Wider article headings and imagery, with a comfortable reading measure. */
+/* One reading column, with wider uncropped lead imagery. */
 .blog-post {
   max-width: 76rem;
   padding: 3.25rem 1.5rem 4rem;
 }
+.blog-post :is(.post-meta, .post-title, .post-excerpt, .post-content, .post-footer) {
+  width: 100%;
+  max-width: 50rem;
+  margin-inline: auto;
+  text-align: start;
+}
 .blog-post .post-meta {
-  max-width: 62rem;
-  margin: 0 auto 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  padding: 0;
+  list-style: none;
+  margin-bottom: 1rem;
   color: var(--aw-color-text-muted);
   font-size: 0.85rem;
   line-height: 1.7;
 }
+.post-meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+.post-meta svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+.post-meta a:hover {
+  color: var(--site-link);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .blog-post .post-title {
-  max-width: 62rem;
-  margin-inline: auto;
-  font-size: clamp(2.25rem, 4.4vw, 3.5rem);
-  line-height: 1.1;
+  font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+  line-height: 1.14;
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
 .blog-post .post-excerpt {
-  max-width: 54rem;
-  margin: 1.5rem auto 2.5rem;
-  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  margin-block: 1.25rem 2.5rem;
+  font-size: clamp(1.1rem, 1.6vw, 1.25rem);
   line-height: 1.65;
   text-align: left;
 }
 .blog-post .post-hero-image {
   display: block;
   width: 100%;
-  max-width: 72rem;
+  max-width: 65rem;
   height: auto;
   object-fit: contain;
   margin: 0 auto 2.5rem;
   border-radius: 1rem;
+  box-shadow: 0 24px 48px -22px rgb(20 27 50 / 32%);
+}
+.dark .blog-post .post-hero-image {
+  box-shadow: 0 26px 54px -20px rgb(0 0 0 / 60%);
 }
 .blog-post .post-content {
-  width: 100%;
-  max-width: 54rem;
   padding: 0;
   font-size: 1.125rem;
   line-height: 1.85;
   color: var(--aw-color-text-default);
 }
-.post-content :is(p, li) {
+.blog-post .post-content :is(p, li) {
+  font-size: 1em;
   line-height: 1.85;
 }
 .post-content p + p {
@@ -1635,9 +1661,16 @@ html {
   margin-block: 0.45em;
 }
 .post-content :is(img, video) {
+  display: block;
   height: auto;
   max-width: 100%;
   object-fit: contain;
+  margin-inline: auto;
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 40px -20px rgb(20 27 50 / 32%);
+}
+.dark .post-content :is(img, video) {
+  box-shadow: 0 22px 44px -18px rgb(0 0 0 / 55%);
 }
 .post-content :is(pre, table) {
   max-width: 100%;
@@ -1664,7 +1697,6 @@ html {
   text-decoration-thickness: 2px;
 }
 .blog-post .post-footer {
-  max-width: 54rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--site-line);
 }

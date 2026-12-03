@@ -261,12 +261,12 @@ const backdrop =
     inset: -4rem;
     z-index: -1;
     background: var(--panel-image) center / cover;
-    filter: blur(48px);
-    opacity: 0.16;
-    mask-image: radial-gradient(ellipse 85% 90% at 80% 50%, #000 10%, rgb(0 0 0 / 65%) 42%, transparent 80%);
+    filter: blur(64px) saturate(1.5);
+    opacity: 0.38;
+    mask-image: linear-gradient(to right, rgb(0 0 0 / 35%), rgb(0 0 0 / 40%) 55%, #000 85%);
   }
   .split-feature--reversed::before {
-    mask-image: radial-gradient(ellipse 85% 90% at 20% 50%, #000 10%, rgb(0 0 0 / 65%) 42%, transparent 80%);
+    mask-image: linear-gradient(to left, rgb(0 0 0 / 35%), rgb(0 0 0 / 40%) 55%, #000 85%);
   }
   .split-feature-media {
     position: relative;
@@ -277,7 +277,12 @@ const backdrop =
     background: transparent;
   }
   :global(.dark) .split-feature::before {
-    opacity: 0.2;
+    filter: blur(64px) saturate(1.65) brightness(1.6);
+    opacity: 0.65;
+  }
+  :global(.dark) .split-feature-intro,
+  :global(.dark) .split-feature-points p {
+    color: #c2c8d3;
   }
   .split-feature--shelves::before,
   .split-feature--shelves .split-feature-media::before {
@@ -290,7 +295,7 @@ const backdrop =
   @media (max-width: 800px) {
     .split-feature::before,
     .split-feature--reversed::before {
-      mask-image: radial-gradient(ellipse 90% 65% at 50% 82%, #000 10%, transparent 85%);
+      mask-image: linear-gradient(to bottom, rgb(0 0 0 / 40%) 70%, #000);
     }
   }
 </style>
