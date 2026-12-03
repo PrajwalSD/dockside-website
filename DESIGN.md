@@ -18,7 +18,7 @@ Body text is 16–17px with 1.6–1.8 leading. Secondary control labels are at l
 
 ## Imagery and depth
 
-Use real captures from public/recordings/shelves/current for shelf examples. Preserve originals. ShelfCapture.astro clips the original bitmap to its native glass outline using SVG geometry, with transparent space outside the shelf and no wallpaper backdrop around shelf previews. Keep the wallpaper visible through the captured glass itself; removing that baked-in content needs a new native capture. The Recents + Clock original already cuts off its right edge, which must not be fabricated. Cap rendering by device-pixel budget. Other app screenshots remain crisp over a softly blurred copy of the same image. Keep image shadows soft and offset; navigation has a subtle hairline.
+Use real captures from public/recordings/shelves/current for shelf examples. Preserve originals. ShelfCapture.astro clips the original bitmap to its native glass outline using SVG geometry, with transparent space outside the shelf and no wallpaper backdrop around shelf previews. Keep the wallpaper visible through the captured glass itself; removing that baked-in content needs a new native capture. The Recents + Clock capture has a complete rounded right edge and uses the same closed outline as the other cool-toned captures; do not leave a square-ended clipping exception. Cap rendering by device-pixel budget. Other app screenshots remain crisp over a softly blurred copy of the same image. Keep image shadows soft and offset; navigation has a subtle hairline.
 
 ## Motion
 

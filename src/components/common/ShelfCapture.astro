@@ -6,20 +6,16 @@ interface Props {
 const { src, alt } = Astro.props;
 const outlineId = `shelf-outline-${crypto.randomUUID()}`;
 const warm = /\/(?:files|file-areas|applications|applications-and-files)\.webp$/.test(src);
-// The mixed recents capture ends before the native shelf's right edge.
-// Keep the supplied pixels; do not invent a rounded end over its clock.
-const openEnd = src.endsWith('/recents-and-clock.webp');
-const outline = openEnd
-  ? 'M57 11 H950 V165 H57 C22 165 8 151 8 117 V59 C8 25 22 11 57 11 Z'
-  : warm
-    ? 'M55 11 H892 C927 11 941 25 941 59 V117 C941 151 927 165 892 165 H55 C20 165 5 151 5 117 V59 C5 25 20 11 55 11 Z'
-    : 'M57 11 H894 C929 11 943 25 943 59 V117 C943 151 929 165 894 165 H57 C22 165 8 151 8 117 V59 C8 25 22 11 57 11 Z';
+// All supplied captures include the native rounded right edge.
+const outline = warm
+  ? 'M55 11 H892 C927 11 941 25 941 59 V117 C941 151 927 165 892 165 H55 C20 165 5 151 5 117 V59 C5 25 20 11 55 11 Z'
+  : 'M57 11 H894 C929 11 943 25 943 59 V117 C943 151 929 165 894 165 H57 C22 165 8 151 8 117 V59 C8 25 22 11 57 11 Z';
 ---
 
 <svg
   class="shelf-capture"
-  viewBox={openEnd ? '5 11 945 154' : '5 11 938 154'}
-  width={openEnd ? 945 : 938}
+  viewBox="5 11 938 154"
+  width="938"
   height="154"
   role="img"
   aria-label={alt}
