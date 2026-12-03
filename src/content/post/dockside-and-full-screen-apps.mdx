@@ -1,8 +1,9 @@
 ---
 publishDate: 2024-12-25T20:17:01Z
-title: How does Dockside manage full screen apps?
-excerpt: ''
-image: /FullScreenAppsInDockside.png
+updateDate: 2026-12-03T00:00:00Z
+title: How does Dockside manage full-screen apps?
+excerpt: 'Learn how Dockside behaves with full-screen apps and use Advanced settings to stop specific apps from triggering auto-hide.'
+image: /recordings/settings/settings-09.webp
 category: Userguides
 tags:
   - dockside
@@ -11,38 +12,31 @@ metadata:
   canonical: https://hachipoo.com/dockside-and-full-screen-apps
 ---
 
-import DListItem from '~/components/ui/DListItem.astro';
-import ToggleTheme from '~/components/common/ToggleTheme.astro';
+## Behaviour in full-screen apps
 
-## Behaviour
+Dockside detects full-screen apps and hides its shelves while you use them. Move your pointer to the screen edge where your shelves are placed to reveal them when needed.
 
-When any app enters full-screen mode, Dockside (like the Dock) will detect this automatically, hide itself, and reveal when the mouse is hovered near the screen edge.
+You can also use the shelf-reveal shortcut configured in **Settings → Shortcuts**.
 
-> You can reveal Dockside temporarily using the `Control(^) + Option (⌥) + Command(⌘)` keyboard shortcut instead of mouse hover.
+Some utilities or overlay windows can trigger full-screen detection even when you are not using a full-screen app. If a particular app makes Dockside hide unexpectedly, add it to **Ignored Apps**.
 
-There are a few apps that can falsely trigger Dockside into thinking they are taking up the entire screen, causing it to hide itself, which can be annoying. Unfortunately, this has to be handled manually as explained in next section.
+## Stop an app from triggering auto-hide
 
-## Ignore/Exclude Certain Apps from Triggering Dockside’s Hide Mode
+1. Open Dockside’s **Settings** and select **Advanced** in the sidebar.
+2. Find the **Full Screen Apps** section. Click **Refresh** if you need to update the detected apps.
+3. Select the app under **Detected Full Screen Apps**.
+4. Click **Add to Ignored**, which appears when you select an eligible app.
 
-Yes, you can add an app that triggers Dockside hide mode (falsely) to the ignore list and you can always remove/add more to this list in future. Navigate to Dockside settings under the Advanced tab, and Dockside will automatically detect full-screen apps, allowing you to easily add them to the ignore list.
-![Dockside Full-Screen Apps](/FullScreenAppsInDockside.png)
+![Dockside Advanced settings, showing Detected Full Screen Apps, Ignored Apps and Add App to Ignore List](/recordings/settings/settings-09.webp)
 
-By default, the following apps and services are ignored by Dockside:
+Changes are saved automatically. Apps in **Ignored Apps** no longer trigger Dockside’s full-screen hiding behaviour.
 
-- Dock
-- Dockside
-- loginwindow
-- Wallpaper
-- Window Server
-- Control Center
-- Notification Center
-- Finder
-- Logi Options+
-- Logi Options
-- Magnet
-- Screenshot
-- screencapture
-- CleanShot X
-- HazeOver
+If the app is not in the detected list, click **Add App to Ignore List…** below **Ignored Apps**, choose its application file and click **Add**. To add every eligible detected app at once, use the right-facing arrow between the two lists.
 
-If you see any other apps falsely triggering the auto-hide mode in Dockside, report it here: https://dockside.featurebase.app/p/submit-an-app-that-falsely-triggers-dockside-into-auto-hide
+## Remove an app from the ignore list
+
+Select an app you added under **Ignored Apps**, then click **Remove** or press **Delete**. You can also right-click its entry and choose **Remove**.
+
+Built-in exclusions, including Dock, Dockside and Finder, show a lock icon and cannot be removed.
+
+If another app falsely triggers auto-hide, [report it to the developer](https://dockside.featurebase.app/p/submit-an-app-that-falsely-triggers-dockside-into-auto-hide).

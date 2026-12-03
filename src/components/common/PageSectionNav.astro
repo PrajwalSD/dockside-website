@@ -18,8 +18,8 @@
     nav:not([hidden]) {
       display: grid;
       grid-template-rows: repeat(var(--section-count), minmax(0, 1fr));
-      height: min(calc(var(--section-count) * 22px), 68vh);
-      width: 40px;
+      height: min(calc(var(--section-count) * 12px), 16rem, 45vh);
+      width: 32px;
     }
     nav :global(a) {
       position: relative;
@@ -33,10 +33,10 @@
     nav :global(a::before) {
       content: '';
       height: 2px;
-      width: 10px;
+      width: 7px;
       border-radius: 2px;
       background: currentColor;
-      opacity: 0.42;
+      opacity: 0.3;
       transition: width 120ms ease-out;
     }
     nav :global(a[aria-current='location']),
@@ -45,12 +45,12 @@
       color: var(--site-link);
     }
     nav :global(a[aria-current='location']::before) {
-      width: 26px;
+      width: 16px;
       opacity: 1;
     }
     nav :global(a:hover::before),
     nav :global(a:focus-visible::before) {
-      width: 20px;
+      width: 16px;
       opacity: 1;
     }
     nav :global(a:focus-visible) {
@@ -60,7 +60,7 @@
     nav :global(.section-preview) {
       display: none;
       position: absolute;
-      inset-inline-start: 44px;
+      inset-inline-start: 36px;
       top: 50%;
       transform: translateY(-50%);
       width: 290px;
@@ -105,6 +105,7 @@
   class PageSectionNav extends HTMLElement {
     private events?: AbortController;
     private observer?: IntersectionObserver;
+    private introObserver?: IntersectionObserver;
     private readonly desktop = window.matchMedia('(min-width: 1200px) and (hover: hover) and (pointer: fine)');
 
     connectedCallback() {
@@ -116,6 +117,7 @@
 
     private build() {
       this.observer?.disconnect();
+      this.introObserver?.disconnect();
       const nav = this.querySelector('nav');
       if (!nav) return;
       nav.replaceChildren();
@@ -175,7 +177,6 @@
         nav.append(link);
       });
       nav.style.setProperty('--section-count', String(links.size));
-      nav.hidden = false;
       const initial =
         headings.find((heading) => `#${encodeURIComponent(heading.id)}` === window.location.hash) ?? headings[0];
       select(initial);
@@ -187,11 +188,25 @@
         { rootMargin: '-12% 0px -70% 0px', threshold: 0 }
       );
       links.forEach((_, heading) => this.observer?.observe(heading));
+
+      // Stay out of the opening view. Show only once the intro has passed the
+      // sticky header, including on deep links and restored scroll positions.
+      const intro =
+        headings[0].closest('.product-hero, .studio-intro-featured') ?? headings[0].closest('header') ?? headings[0];
+      this.introObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (!this.isConnected) return;
+          nav.hidden = !this.desktop.matches || entry.boundingClientRect.bottom > 96;
+        },
+        { rootMargin: '-96px 0px 0px 0px', threshold: 0 }
+      );
+      this.introObserver.observe(intro);
     }
 
     disconnectedCallback() {
       this.events?.abort();
       this.observer?.disconnect();
+      this.introObserver?.disconnect();
     }
   }
   if (!customElements.get('page-section-nav')) customElements.define('page-section-nav', PageSectionNav);
