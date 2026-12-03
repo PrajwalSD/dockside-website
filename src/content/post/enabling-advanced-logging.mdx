@@ -1,8 +1,9 @@
 ---
 publishDate: 2024-12-24T18:33:01Z
+updateDate: 2026-12-03T00:00:00Z
 title: Enable Advanced Logging in Dockside
-excerpt: ''
-image: /dockside-advanced-settings.png
+excerpt: 'Enable advanced logging from Dockside’s red Diagnostics section and download a debug log to share with the developer.'
+image: /recordings/settings/settings-09.webp
 category: Userguides
 tags:
   - dockside
@@ -11,24 +12,21 @@ metadata:
   canonical: https://hachipoo.com/enabling-advanced-logging
 ---
 
-import DListItem from '~/components/ui/DListItem.astro';
-import ToggleTheme from '~/components/common/ToggleTheme.astro';
+## When to use advanced logging
 
-## Overview
+Advanced logging helps the developer investigate problems in Dockside. Enable it only when requested, as recording detailed logs may affect app performance.
 
-To enable developer to debug an issue, Dockside includes a verbose logging mode to help the developer debug issues efficiently. This mode provides detailed insights into app operations, such as API calls, internal processes, and error traces.
+## Enable advanced logging
 
-Please note that **no personal data is collected or shared when verbose logging mode is enabled**. Logs are strictly used for debugging purposes and stay within the app's environment.
+1. Open Dockside’s **Settings** and select **Advanced** in the sidebar.
+2. Find the red **Diagnostics** section.
+3. Turn on **Enable Advanced Logging**.
+4. Repeat the steps that cause the problem so Dockside can record what happens.
 
----
+![Dockside Advanced settings, showing Enable Advanced Logging and Download Debug Log in the red Diagnostics section](/recordings/settings/settings-09.webp)
 
-### How to Enable Advanced Logging
+## Download and share the debug log
 
-Open the Dockside app and go to Settings and check the **Enable Advanced Logging for Developer** option.
-![Dockside Advanced Settings](/dockside-advanced-settings.png)
+In the same red **Diagnostics** section, click **Download Debug Log**. Share the downloaded ZIP file with the developer when requested, and turn advanced logging off when you have finished troubleshooting.
 
-Dockside will then generate verbose logs as a file on disk, which can be shared with the developer for debugging.
-
-When requested by the developer, download the generated log using the **Download log...** button and share the zip file.
-
-_NOTE: Dockside will automatically disable the advanced logging mode after the zip file has been downloaded, but make sure it's disabled when not needed._
+Logs are created locally and may contain personal, behavioural or machine-specific information. Review the archive before sharing it directly with the developer.
