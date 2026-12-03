@@ -1,29 +1,45 @@
 ---
 import { Icon } from 'astro-icon/components';
 import ShelfCapture from './ShelfCapture.astro';
-import { shelfShowcase as shelves } from '~/data/shelf-showcase';
-const icons = [
-  'tabler:files',
-  'tabler:layout-columns',
-  'tabler:apps',
-  'tabler:layout-grid',
-  'tabler:history',
-  'tabler:music',
-  'tabler:calendar',
-  'tabler:world',
-  'tabler:cpu',
-];
-const arrangements = [
-  [0, 5, 8],
-  [1, 3, 0],
-  [2, 3, 0],
-  [3, 2, 1],
-  [4, 7, 1],
-  [5, 6, 7],
-  [6, 7, 5],
-  [7, 4, 6],
-  [8, 5, 7],
-];
+import { shelfShowcase } from '~/data/shelf-showcase';
+const shelves = shelfShowcase.filter((shelf) => !['files', 'applications-and-files'].includes(shelf.id));
+const details: Record<string, { icon: string; description: string }> = {
+  'file-areas': {
+    icon: 'tabler:layout-columns',
+    description:
+      'Separate project files into their own areas. Keep documents and images side by side, or monitor a folder so its files stay close.',
+  },
+  applications: {
+    icon: 'tabler:apps',
+    description:
+      'Keep the apps you use most in an App Drawer beside the Dock. Drop an application onto the shelf to add it, then launch it whenever you need it.',
+  },
+  'recents-and-clock': {
+    icon: 'tabler:history',
+    description:
+      'Bring recent files and a world clock together in one shelf. Mix useful sources in separate areas instead of opening another window for each.',
+  },
+  'media-controls': {
+    icon: 'tabler:music',
+    description:
+      'See the current track and album artwork, then play, pause or skip without switching apps. Works with Spotify and Apple Music.',
+  },
+  calendar: {
+    icon: 'tabler:calendar',
+    description:
+      'Keep the date and upcoming calendar events in view. Check what is next while the rest of your workspace stays clear.',
+  },
+  'world-clock': {
+    icon: 'tabler:world',
+    description:
+      'Keep a time zone close, with its local time, date and UTC offset. Useful when your work, friends or family are in another part of the world.',
+  },
+  'system-info': {
+    icon: 'tabler:cpu',
+    description:
+      'Watch live memory, GPU and CPU readings from a compact shelf. Keep an eye on your Mac without leaving the task in front of you.',
+  },
+};
 const palettes = [
   ['#f1bd8c', '#b9a4e9', '#9fcdd9'],
   ['#e8b67f', '#b6a6e5', '#c8d3ee'],
@@ -59,7 +75,7 @@ const palettes = [
             >
               <>
                 <>
-                  <Icon name={icons[index]} class="shelf-type-icon" aria-hidden="true" />
+                  <Icon name={details[shelves[index].id].icon} class="shelf-type-icon" aria-hidden="true" />
                   <span>{label}</span>
                 </>
                 <>
@@ -87,16 +103,20 @@ const palettes = [
     </div>
     <div id="shelf-type-preview" class="shelf-scenes">
       {
-        arrangements.map((indices, index) => (
+        shelves.map((shelf, index) => (
           <div
             class="shelf-scene"
             data-active={index === 0 ? 'true' : 'false'}
             aria-hidden={index === 0 ? 'false' : 'true'}
             inert={index !== 0}
           >
-            {indices.map((source) => (
-              <ShelfCapture src={shelves[source].image} alt={shelves[source].alt} />
-            ))}
+            <ShelfCapture src={shelf.image} alt={shelf.alt} />
+            <div class="shelf-description">
+              <>
+                <h3>{shelf.title}</h3>
+                <p>{details[shelf.id].description}</p>
+              </>
+            </div>
           </div>
         ))
       }
@@ -202,6 +222,19 @@ const palettes = [
     visibility: visible;
     filter: blur(0);
     transform: translateY(0);
+  }
+  .shelf-description {
+    margin-top: 0.75rem;
+  }
+  .shelf-description h3 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+  .shelf-description p {
+    margin-top: 0.75rem;
+    color: var(--aw-color-text-muted);
+    font-size: 1rem;
+    line-height: 1.75;
   }
   .shelf-type-pause {
     display: flex;

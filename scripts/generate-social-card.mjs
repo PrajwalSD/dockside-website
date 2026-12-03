@@ -6,7 +6,7 @@ const fontfile = fileURLToPath(
   new URL('node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2', root)
 );
 const layers = [];
-async function text(value, x, y, size, weight = 'Regular', colour = '#edf2ff') {
+async function text(value, x, y, size, weight = 'Regular', colour = '#edf2ff', centred = false) {
   const input = await sharp({
     text: {
       text: `<span foreground="${colour}">${value}</span>`,
@@ -17,7 +17,8 @@ async function text(value, x, y, size, weight = 'Regular', colour = '#edf2ff') {
   })
     .png()
     .toBuffer();
-  layers.push({ input, left: x, top: y });
+  const { height } = await sharp(input).metadata();
+  layers.push({ input, left: x, top: centred ? Math.round(y - height / 2) : y });
 }
 
 const background = Buffer.from(
@@ -28,15 +29,15 @@ layers.push({
     .resize(76, 76)
     .png()
     .toBuffer(),
-  left: 48,
+  left: 56,
   top: 40,
 });
-await text('Dockside', 138, 52, 32, 'SemiBold');
-await text('Powerful &amp;', 56, 154, 48, 'SemiBold');
-await text('Customisable', 56, 214, 48, 'SemiBold');
-await text('Shelf App for Mac', 56, 279, 34, 'Medium');
-await text('Files, folders, links, apps and text.', 56, 355, 21, 'Regular', '#bdc9e3');
-await text('Screenshots, downloads and drop zones.', 56, 390, 21, 'Regular', '#bdc9e3');
+await text('Dockside', 148, 78, 32, 'SemiBold', '#edf2ff', true);
+await text('Your shelf.', 56, 162, 48, 'SemiBold');
+await text('Your workflow.', 56, 222, 48, 'SemiBold');
+await text('Looking for the best shelf app for Mac?', 56, 302, 20, 'Regular', '#bdc9e3');
+await text('Files, automations and workflows.', 56, 355, 21, 'Regular', '#bdc9e3');
+await text('Without leaving your desktop.', 56, 390, 21, 'Regular', '#bdc9e3');
 await text('Apple-notarised · macOS 13+', 56, 516, 19, 'Regular', '#bdc9e3');
 await text('14-day trial · $5.99 lifetime', 56, 553, 23, 'Medium');
 const capture = await sharp(fileURLToPath(new URL('public/recordings/dockside-fast-workflow-poster.jpg', root)))

@@ -4,6 +4,8 @@
  */
 import { SITE, I18N } from 'astrowind:config';
 import { docksideProduct } from '~/data/docksideProduct';
+import developmentStats from '~/data/development-stats.json';
+import { docksideFeaturedReviews } from '~/data/docksideReviews';
 
 export interface FaqItem {
   title: string;
@@ -40,7 +42,9 @@ const faqMainEntity = faqItems.map((item) => ({
 const featureList = [
   'Native macOS file shelf beside the Dock (Dock companion, not a Dock replacement)',
   'Drag-and-drop staging for files, folders, Finder tags, apps, URLs, and plain text',
-  'Smart drag activation and tunable drop zones',
+  'Smart drag activation, shake-to-drop shelves and tunable drop zones',
+  'Drop-zone automation with Shortcuts, AppleScript, commands and file utilities',
+  'Media playback controls, calendar events, world clocks and live system readings',
   'Multiple Files shelf areas (columns) with names, icons, and per-area folder watch',
   'Recent screenshots and downloads shelf with previews and shortcuts',
   'Search the shelf, and fuzzy-find files on your Mac via Cling when Cling is installed (under 100ms, free forever for Home and Applications)',
@@ -57,7 +61,7 @@ const graph = [
     '@id': `${pageUrl}#webpage`,
     url: pageUrl,
     name: docksideProduct.title,
-    description: docksideProduct.description,
+    description: docksideProduct.summary,
     inLanguage: I18N.language,
     isPartOf: { '@id': `${base}/#website` },
     mainEntity: { '@id': `${pageUrl}#software` },
@@ -67,6 +71,9 @@ const graph = [
     '@type': 'SoftwareApplication',
     '@id': `${pageUrl}#software`,
     name: docksideProduct.name,
+    alternateName: ['Dockside for Mac', 'Dockside App'],
+    softwareVersion: developmentStats.latest.version.replace(/^v/, ''),
+    releaseNotes: developmentStats.latest.url,
     applicationCategory: 'UtilitiesApplication',
     additionalType: 'https://schema.org/DesktopApplication',
     operatingSystem: docksideProduct.operatingSystem,
@@ -80,14 +87,28 @@ const graph = [
       description: 'Lifetime licence for up to three Macs; free 14-day trial available',
       url: docksideProduct.purchaseUrl,
     },
+    review: docksideFeaturedReviews
+      .filter((review) => 'rating' in review)
+      .map((review) => ({
+        '@type': 'Review',
+        author: { '@type': 'Person', name: review.name },
+        reviewBody: review.testimonial,
+        reviewRating: {
+          '@type': 'Rating',
+          ratingValue: 'rating' in review ? review.rating : undefined,
+          bestRating: 5,
+          worstRating: 1,
+        },
+      })),
     downloadUrl: docksideProduct.downloadUrl,
     url: pageUrl,
+    sameAs: ['https://github.com/PrajwalSD/Dockside', 'https://www.producthunt.com/products/dockside-app-for-mac'],
     mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
     image: `${base}/appIcon1024px.png`,
     license: `${base}/terms`,
     screenshot: [`${base}/IntroBannerWithoutIcon.png`],
     softwareHelp: `${base}/contact`,
-    description: docksideProduct.description,
+    description: docksideProduct.summary,
     author: { '@id': `${base}/#organization` },
     publisher: { '@id': `${base}/#organization` },
   },

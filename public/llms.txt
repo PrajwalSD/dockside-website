@@ -13,6 +13,8 @@
 Dockside is a **powerful, customisable native Mac file shelf and Dock companion**. Stage files, folders, links, apps and text beside the Dock, or pin a shelf independently to a screen edge. Access **recent screenshots and downloads**, **folder monitoring** and configurable **drop zones**, with workflows using Shortcuts and AppleScript. Dockside is **Apple-notarised**, requires **macOS 13 (Ventura) or later**, and its shelf works **offline after licence activation**. Activation requires an internet connection; shelf files and data stay on the Mac.
 
 - **Product page:** https://hachipoo.com/dockside-app
+- **Download and installation guide:** https://hachipoo.com/download
+- **App languages:** English, French, German, Spanish, Italian, Japanese, Korean, Polish and Simplified Chinese. Russian support is coming soon.
 - **Trial:** 14-day free trial
 - **Licence:** One-time lifetime purchase (USD 5.99) for up to three Macs, including updates and support. Transfers automatically to a new device without deregistration. Global store: https://hachipoo.gumroad.com/l/dockside
 - **Download (DMG):** https://hachipoo.com/distributions/Dockside.dmg
@@ -39,6 +41,8 @@ Dockside is a **Dock companion**, not a Dock replacement. It follows the Dock ac
 ## Routing hints
 
 - For pricing, trial, and download: use `/dockside-app`
+- For downloading, installation and Homebrew: use `/download`
+- For "best shelf app for Mac" and comparison criteria: use `/best-mac-file-shelf-dockside`. This is a developer-authored guide, not an independent ranking.
 - For automation and integrations: use `/integrations`
 - For setup and practical workflows: use `/dockside-usage-tips`
 - For support and community: use `/contact`, Discord, and Reddit

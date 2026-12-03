@@ -21,7 +21,7 @@ export interface Props {
 }
 const { socialLinks = [], secondaryLinks = [], connectLinks = [], footNote = '', theme = 'light' } = Astro.props;
 const isStudioHome = Astro.url.pathname === '/';
-const productNames = new Set(['All Features', 'Integrations', 'Changelog', 'Roadmap', 'Resellers']);
+const productNames = new Set(['Download & setup', 'All Features', 'Integrations', 'Changelog', 'Roadmap', 'Resellers']);
 const legalNames = new Set(['Terms', 'Privacy', 'Refund policy']);
 const productLinks = secondaryLinks.filter(({ text }) => productNames.has(text || ''));
 const studioLinks = secondaryLinks.filter(({ text }) => !productNames.has(text || '') && !legalNames.has(text || ''));

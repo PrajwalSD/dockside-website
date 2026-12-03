@@ -15,6 +15,8 @@ import FeatureHighlights from '~/components/common/FeatureHighlights.astro';
 import SplitFeaturePanel from '~/components/common/SplitFeaturePanel.astro';
 import LanguagesAndPerformance from '~/components/common/LanguagesAndPerformance.astro';
 import ShelfShowcase from '~/components/common/ShelfShowcase.astro';
+import DocksideGuideLinks from '~/components/common/DocksideGuideLinks.astro';
+import ShelfMaterials from '~/components/common/ShelfMaterials.astro';
 
 import Hero2 from '~/components/widgets/Hero2.astro';
 import Features3 from '~/components/widgets/Features3.astro';
@@ -33,6 +35,7 @@ import { vimeoDemoUrl } from '~/utils/vimeo';
 
 import { docksideFaqItems } from '~/data/docksideFaqItems';
 import { docksideProduct } from '~/data/docksideProduct';
+import { docksideFeaturedReviews } from '~/data/docksideReviews';
 import developmentStats from '~/data/development-stats.json';
 
 const metadata = {
@@ -47,13 +50,6 @@ const metadata = {
   },
 };
 
-const featuredReviewAppAddict =
-  "It's 100% a Mac-ass Mac app. Dockside is one of those tools that feels small at first and then quietly becomes part of your daily workflow.";
-
-const featuredReviewHerman = 'The ghost of Steve Jobs approves of this.';
-
-const featuredReviewAndrew = 'This is the best file shelf app for macOS. Period.';
-
 const featuredReviewMacVince = "This might just be the single most customizable Mac app I've ever seen.";
 
 const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g&t=52s';
@@ -64,7 +60,7 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g&t=52s';
     <Header
       position="right"
       links={[
-        { text: 'Features', href: '#features' },
+        { text: 'Features', href: '/features' },
         { text: 'Changelog', href: 'https://github.com/PrajwalSD/Dockside/releases' },
         { text: 'Pricing', href: '#pricing' },
         { text: 'Integrations', href: '/integrations' },
@@ -208,6 +204,7 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g&t=52s';
       </div>
     </Fragment>
   </Hero2>
+  <DocksideGuideLinks />
 
   <!-- Homebrew install modal (opened from hero secondary button) -->
   <div
@@ -368,13 +365,7 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g&t=52s';
     tagline="Reviews"
     layout="infinite"
     testimonials={[
-      { testimonial: featuredReviewHerman, name: 'Herman White', rating: 5 },
-      { testimonial: featuredReviewAndrew, name: 'Andrew', rating: 5 },
-      {
-        testimonial: featuredReviewAppAddict,
-        name: 'AppAddict',
-        href: 'https://appaddict.app/post/dockside-turns-drag-and-drop-into-a-real-workflow',
-      },
+      ...docksideFeaturedReviews,
       {
         title: 'Very helpful app',
         testimonial: 'Very helpfull app. you should try it first!',
@@ -541,6 +532,8 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g&t=52s';
       <p class="mt-3 text-center text-sm text-muted">Light / Dark Mode · Liquid Glass</p>
     </div>
 
+    <ShelfMaterials />
+
     <ShelfShowcase />
 
     <script>
@@ -700,6 +693,7 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g&t=52s';
       <FeatureRecording
         src="/recordings/drop-shelf.mp4"
         poster="/recordings/drop-shelf-poster.jpg"
+        trimRight={2}
         label="Drop Shelf — shake and drop to create a temporary floating shelf"
         width={966}
         height={800}

@@ -1,0 +1,79 @@
+---
+// Every capture uses the same registration. Diagonal masks reveal the different
+// materials without shifting, stretching or duplicating the shelf's contents.
+const styles = [5, 7, 0, 3, 6, 1, 8, 4, 10, 2, 11, 9, 12];
+const outline = `material-outline-${crypto.randomUUID()}`;
+const boundary = (index: number) => (index / styles.length) * 100;
+---
+
+<figure class="shelf-materials" aria-label="Dockside shelf in thirteen different materials">
+  <svg width="0" height="0" aria-hidden="true" class="material-mask">
+    <defs>
+      <clipPath id={outline} clipPathUnits="objectBoundingBox">
+        <rect x="0.004318" y="0.063218" width="0.75475" height="0.885057" rx="0.037133" ry="0.247126"></rect>
+        <rect x="0.764249" y="0.063218" width="0.235751" height="0.885057" rx="0.037133" ry="0.247126"></rect>
+      </clipPath>
+    </defs>
+  </svg>
+  <div class="material-shadow">
+    <div class="material-row" style={{ clipPath: `url(#${outline})` }}>
+      {
+        styles.map((style, index) => {
+          const left = boundary(index);
+          const right = boundary(index + 1);
+          const start = index === 0 ? -5 : left;
+          const end = index === styles.length - 1 ? 105 : right;
+          return (
+            <img
+              src={`/recordings/shelves/styles/style-${String(style + 1).padStart(2, '0')}.webp`}
+              alt=""
+              width="1158"
+              height="174"
+              loading="lazy"
+              decoding="async"
+              style={{
+                clipPath: `polygon(${start + 2}% 0, ${end + 2.15}% 0, ${end - 2}% 100%, ${start - 2.15}% 100%)`,
+              }}
+            />
+          );
+        })
+      }
+    </div>
+  </div>
+  <figcaption>Different materials. The same shelf.</figcaption>
+</figure>
+
+<style>
+  .shelf-materials {
+    width: 100%;
+    max-width: 36rem;
+    min-width: 0;
+    margin: 2rem auto 1rem;
+  }
+  .material-mask {
+    position: absolute;
+  }
+  .material-shadow {
+    filter: drop-shadow(0 5px 5px rgb(20 22 40 / 18%)) drop-shadow(0 15px 12px rgb(20 22 40 / 22%));
+  }
+  :global(.dark) .material-shadow {
+    filter: drop-shadow(0 5px 6px rgb(0 0 0 / 30%)) drop-shadow(0 16px 13px rgb(0 0 0 / 48%));
+  }
+  .material-row {
+    display: grid;
+    aspect-ratio: 1158 / 174;
+  }
+  .material-row img {
+    grid-area: 1 / 1;
+    display: block;
+    width: 100%;
+    height: auto;
+    box-shadow: none;
+  }
+  figcaption {
+    text-align: center;
+    font-size: 0.875rem;
+    margin: 1.5rem 0 0;
+    color: var(--aw-color-text-muted);
+  }
+</style>

@@ -3,4 +3,10 @@ import Layout from '~/layouts/PageLayout.astro';
 import IntegrationAppList from '~/components/common/AppList2.astro';
 ---
 
-<Layout metadata={{ title: 'Dockside integrations' }}><IntegrationAppList headingLevel="h1" /></Layout>
+<Layout
+  metadata={{
+    title: 'Dockside integrations',
+    canonical: 'https://hachipoo.com/integrations',
+    robots: { index: false },
+  }}><IntegrationAppList headingLevel="h1" /></Layout
+>

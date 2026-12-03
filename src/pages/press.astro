@@ -39,6 +39,28 @@ const assets = [
     description: 'Alternate Hachipoo graphic used on the About page—suitable for larger hero or feature art.',
   },
 ] as const;
+const banners = [
+  {
+    name: 'Desktop workflows — lilac',
+    file: '/press/dockside-banners/dockside-workflows.png',
+    description: 'Dockside files, media, calendar and system shelves, with workflow features and lifetime pricing.',
+  },
+  {
+    name: 'Midnight',
+    file: '/press/dockside-banners/dockside-midnight.png',
+    description: 'A dark product banner with files, music and calendar.',
+  },
+  {
+    name: 'Light gallery',
+    file: '/press/dockside-banners/dockside-light-gallery.png',
+    description: 'A light gallery showing files, music, calendar and system readings.',
+  },
+  {
+    name: 'Dockside blue',
+    file: '/press/dockside-banners/dockside-blue.png',
+    description: 'A bold blue layout with three floating shelf captures.',
+  },
+];
 ---
 
 <Layout metadata={metadata}>
@@ -191,7 +213,29 @@ const assets = [
     class="not-prose mx-auto max-w-4xl border-t border-slate-200/80 px-4 py-12 dark:border-slate-800/80 sm:px-6 md:py-16"
     data-reveal="section"
   >
-    <h2 class="font-heading text-xl font-bold text-heading dark:text-white md:text-2xl">Brand assets</h2>
+    <h2 class="font-heading text-xl font-bold text-heading dark:text-white md:text-2xl">Listing banners</h2>
+    <p class="mt-3 text-sm text-muted">
+      Full-resolution PNG banners featuring Dockside shelves, including the desktop-workflows design. 1672 × 941 px.
+    </p>
+    <div class="listing-banners">
+      {
+        banners.map((banner) => (
+          <figure>
+            <img src={banner.file} alt={banner.description} width="1672" height="941" loading="lazy" decoding="async" />
+            <figcaption>
+              <>
+                <span>{banner.name}</span>
+                <a href={banner.file} download>
+                  <Icon name="tabler:download" aria-hidden="true" />
+                  Download PNG
+                </a>
+              </>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+    <h2 class="mt-12 font-heading text-xl font-bold text-heading dark:text-white md:text-2xl">Brand assets</h2>
     <p class="mt-3 text-sm text-muted dark:text-slate-400">
       Right-click or use the download link to save. Files are served from this site; hotlinking for editorial embeds is
       fine.
@@ -232,3 +276,38 @@ const assets = [
     </div>
   </section>
 </Layout>
+<style>
+  .listing-banners {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+  .listing-banners figure {
+    min-width: 0;
+  }
+  .listing-banners img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+    box-shadow: 0 15px 30px -15px rgb(15 23 42 / 30%);
+  }
+  .listing-banners figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1rem;
+  }
+  .listing-banners a {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    color: var(--site-link);
+  }
+  .listing-banners svg {
+    width: 1rem;
+    height: 1rem;
+  }
+</style>

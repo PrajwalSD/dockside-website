@@ -1,7 +1,7 @@
 /** Shared FAQ copy for Dockside page UI + FAQPage JSON-LD */
 export const docksideFaqItems = [
   {
-    title: 'Is Dockside a Mac shelf app or a Dock extension?',
+    title: 'What is Dockside for Mac?',
     description:
       'Dockside is a <strong>native macOS file shelf and Dock companion</strong> for staging files, folders, links, apps and text. It provides recent screenshots and downloads, folder monitoring and configurable drop zones. Keep it beside your Dock or pin it independently to a screen edge. It works alongside the macOS Dock rather than replacing it.',
   },

@@ -28,7 +28,7 @@ const frames = [
           aria-hidden={index !== 0}
           inert={index !== 0}
         >
-          <div class="search-demo-image">
+          <div class="search-demo-image" style={{ aspectRatio: `2190 / ${index === 0 ? 1668 : 1642}` }}>
             <img
               src={image}
               alt={alt}
@@ -105,14 +105,16 @@ const frames = [
     transform: none;
   }
   .search-demo-image {
-    aspect-ratio: 2190 / 1696;
-    display: grid;
-    align-items: center;
+    aspect-ratio: 2190 / 1668;
+    overflow: hidden;
+    border-radius: 2.3% / 3%;
   }
   .search-demo-image img {
     display: block;
     width: 100%;
     height: auto;
+    /* Trim 28 source pixels of wallpaper above the panel; retain its native rim. */
+    margin-top: -1.27854%;
     border-radius: 2.3% / 3%;
   }
   figcaption {

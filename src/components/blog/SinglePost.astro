@@ -40,19 +40,22 @@ const blogPostingLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: post.title,
-  description: post.excerpt || post.title,
+  description: post.excerpt || post.previewExcerpt || post.title,
   datePublished: publishedIso,
   dateModified: modifiedIso,
-  author: post.author ? { '@type': 'Person', name: post.author } : { '@type': 'Organization', name: SITE.name },
+  author:
+    !post.author || post.author === SITE.name
+      ? { '@id': `${base}/#organization`, '@type': 'Organization', name: SITE.name, url: base }
+      : { '@type': 'Person', name: post.author, url: `${base}/about` },
   ...(post.category ? { articleSection: post.category.title } : {}),
-  ...(post.tags?.length ? { keywords: post.tags.join(', ') } : {}),
+  ...(post.tags?.length ? { keywords: post.tags.map((tag) => tag.title).join(', ') } : {}),
   publisher: {
     '@type': 'Organization',
     name: SITE.name,
     url: base,
     logo: {
       '@type': 'ImageObject',
-      url: `${base}/favicon.svg`,
+      url: `${base}/HachipooLogoVer2.png`,
     },
   },
   mainEntityOfPage: {

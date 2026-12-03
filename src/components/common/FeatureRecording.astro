@@ -8,11 +8,16 @@ interface Props {
   width: number;
   height: number;
   class?: string;
+  trimRight?: number;
 }
-const { src, poster, label, width, height, class: className = '' } = Astro.props;
+const { src, poster, label, width, height, class: className = '', trimRight = 0 } = Astro.props;
 ---
 
-<feature-recording class={`block ${className}`} data-label={label}>
+<feature-recording
+  class={`block ${className}`}
+  data-label={label}
+  style={{ '--recording-trim-right': `${trimRight}px` }}
+>
   <button
     type="button"
     class="recording-surface"
@@ -61,6 +66,8 @@ const { src, poster, label, width, height, class: className = '' } = Astro.props
     outline-offset: 4px;
   }
   video {
+    width: calc(100% + var(--recording-trim-right, 0px));
+    max-width: none;
     border-radius: inherit;
     pointer-events: none;
   }

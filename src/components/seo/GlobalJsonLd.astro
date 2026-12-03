@@ -17,7 +17,7 @@ const graph = [
     ...(desc ? { description: desc } : {}),
     logo: {
       '@type': 'ImageObject',
-      url: `${base}/favicon.svg`,
+      url: `${base}/HachipooLogoVer2.png`,
     },
     sameAs: [
       'https://x.com/HachipooApps',
@@ -31,8 +31,9 @@ const graph = [
     '@id': `${base}/#website`,
     url: base,
     name: SITE.name,
+    alternateName: 'Hachipoo',
     ...(desc ? { description: desc } : {}),
-    inLanguage: I18N?.language || 'en',
+    inLanguage: I18N?.language || 'en-GB',
     publisher: { '@id': `${base}/#organization` },
     about: { '@id': `${base}/dockside-app#software` },
   },

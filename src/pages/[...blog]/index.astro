@@ -26,7 +26,7 @@ const { post } = Astro.props as Props;
 const url = getCanonical(getPermalink(post.permalink, 'post'));
 const image = (await findImage(post.image)) as ImageMetadata | string | undefined;
 const breadcrumbs = [
-  { name: 'Home', path: '/dockside-app' },
+  { name: 'Hachipoo Apps', path: '/' },
   { name: 'Blog', path: '/blog' },
   { name: post.title, path: Astro.url.pathname },
 ];
@@ -34,7 +34,7 @@ const breadcrumbs = [
 const metadata = merge(
   {
     title: post.title,
-    description: post.excerpt,
+    description: post.excerpt || post.previewExcerpt,
     robots: {
       index: blogPostRobots?.index,
       follow: blogPostRobots?.follow,

@@ -13,7 +13,28 @@ export interface Props {
   breadcrumbs?: Array<{ name: string; path: string }>;
 }
 
-const { metadata, breadcrumbs = [] } = Astro.props;
+const { metadata } = Astro.props;
+const rootCrumb = { name: 'Hachipoo Apps', path: '/' };
+const appCrumb = { name: 'Dockside for Mac', path: '/dockside-app' };
+const productPages: Record<string, string> = {
+  '/features': 'Features',
+  '/integrations': 'Integrations',
+  '/download': 'Download & setup',
+  '/roadmap': 'Roadmap',
+  '/press': 'Press kit',
+  '/resellers': 'Authorised resellers',
+};
+const studioPages: Record<string, string> = { '/about': 'About', '/contact': 'Support', '/blog': 'Blog' };
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const breadcrumbs =
+  Astro.props.breadcrumbs ??
+  (path === appCrumb.path
+    ? [rootCrumb, appCrumb]
+    : productPages[path]
+      ? [rootCrumb, appCrumb, { name: productPages[path], path }]
+      : studioPages[path]
+        ? [rootCrumb, { name: studioPages[path], path }]
+        : []);
 ---
 
 <Layout metadata={metadata}>

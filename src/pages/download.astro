@@ -1,0 +1,133 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Button from '~/components/ui/Button.astro';
+import { docksideProduct as product } from '~/data/docksideProduct';
+const metadata = {
+  title: 'Download Dockside for Mac — Free 14-Day Trial',
+  ignoreTitleTemplate: true,
+  description:
+    'Download the official Dockside Mac app or install with Homebrew. Requires macOS 13+. Try every feature for 14 days; $5.99 lifetime for up to three Macs.',
+};
+---
+
+<Layout metadata={metadata}>
+  <article class="download-page">
+    <header>
+      <a class="download-back" href="/dockside-app">Dockside for Mac</a>
+      <h1>Download Dockside.</h1>
+      <p>A native file shelf beside your Dock. Try the complete app free for 14 days.</p>
+      <Button variant="primary" href={product.downloadUrl} text="Download for Mac" icon="tabler:brand-apple" />
+    </header>
+    <dl>
+      <div><dt>Requires</dt><dd>{product.operatingSystem}</dd></div>
+      <div><dt>Trial</dt><dd>14 days, all features</dd></div>
+      <div><dt>Licence</dt><dd>${product.price} USD, lifetime</dd></div>
+      <div><dt>Devices</dt><dd>Up to three Macs</dd></div>
+    </dl>
+    <section>
+      <h2>Install on your Mac</h2>
+      <ol>
+        <li>Download and open <strong>Dockside.dmg</strong>.</li>
+        <li>Drag Dockside to your <strong>Applications</strong> folder.</li>
+        <li>Open Dockside from Applications and follow its setup prompts.</li>
+      </ol>
+      <p>
+        Dockside is signed and Apple-notarised. See the <a href="/dockside-usage-tips">setup and usage guide</a> for shelf
+        placement, previews and everyday workflows.
+      </p>
+    </section>
+    <section>
+      <h2>Prefer Homebrew?</h2>
+      <p>If Homebrew is already installed, run:</p>
+      <pre><code>brew install --cask dockside</code></pre>
+    </section>
+    <section>
+      <h2>After the trial</h2>
+      <p>
+        A <a href={product.purchaseUrl}>${product.price} USD lifetime licence</a> covers up to three Macs, with updates and
+        support included. There is no subscription. Direct purchases have a <a href="/refund-policy"
+          >14-day money-back guarantee</a
+        >.
+      </p>
+      <p>
+        The shelf works offline after licence activation. Activation needs an internet connection; shelf files and data
+        stay on your Mac. See <a href="/privacy">privacy details</a>.
+      </p>
+    </section>
+    <nav aria-label="Dockside help">
+      <a href="/features">All features</a><a href="/integrations">Integrations</a><a href="/contact">Help & support</a>
+    </nav>
+  </article>
+</Layout>
+<style>
+  .download-page {
+    max-width: 56rem;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+  }
+  header > p {
+    font-size: 1.2rem;
+    color: var(--aw-color-text-muted);
+    margin: 1.5rem 0;
+  }
+  .download-back {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding: 2rem 0;
+    margin: 2rem 0;
+    border-block: 1px solid var(--site-line);
+  }
+  dt {
+    font-size: 0.85rem;
+    color: var(--aw-color-text-muted);
+  }
+  dd {
+    margin: 0.4rem 0 0;
+    font-weight: 550;
+  }
+  section + section {
+    margin-top: 2.5rem;
+  }
+  section h2 {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+  }
+  section p,
+  li {
+    margin-block: 0.8rem;
+  }
+  ol {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+  a:not(.btn) {
+    color: var(--site-link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  pre {
+    background: var(--site-surface);
+    border: 1px solid var(--site-line);
+    padding: 1rem 1.25rem;
+    border-radius: 0.75rem;
+    overflow: auto;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    border-top: 1px solid var(--site-line);
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+  }
+  @media (max-width: 600px) {
+    dl {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

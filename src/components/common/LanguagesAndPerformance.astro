@@ -4,9 +4,10 @@ interface Props {
   section?: 'performance' | 'languages' | 'all';
 }
 const { section = 'all' } = Astro.props;
-// Matches the app's knownRegions and active .lproj resources, excluding archived locales.
-const languages = [
+// Current app locales plus explicitly labelled upcoming support.
+const languages: Array<{ code: string; name: string; greeting: string; flag: string; comingSoon?: boolean }> = [
   { code: 'en', name: 'English', greeting: 'Hello, Dockside.', flag: '🌐' },
+  { code: 'ru', name: 'Russian', greeting: 'Привет, Dockside.', flag: '🇷🇺', comingSoon: true },
   { code: 'de', name: 'German', greeting: 'Hallo, Dockside.', flag: '🇩🇪' },
   { code: 'es', name: 'Spanish', greeting: 'Hola, Dockside.', flag: '🇪🇸' },
   { code: 'fr', name: 'French', greeting: 'Bonjour, Dockside.', flag: '🇫🇷' },
@@ -61,26 +62,31 @@ const metrics = [
             Supporting Chinese, Spanish, German, Korean, Japanese, and French.
             <br />
             English, Italian and Polish, too. Nine languages, one familiar shelf.
+            <br />
+            Russian support is coming soon.
           </p>
         </>
       </div>
       <div
         class="language-window"
         role="region"
-        aria-label="Dockside’s nine supported languages"
+        aria-label="Dockside languages, with Russian support coming soon"
         tabindex="0"
         data-motion-surface
       >
         <div class="language-track">
           {[0, 1, 2].map((copy) => (
             <ul class="language-group" aria-hidden={copy ? 'true' : undefined}>
-              {languages.map(({ code, name, greeting, flag }) => (
+              {languages.map(({ code, name, greeting, flag, comingSoon }) => (
                 <li>
                   <span class="language-flag" aria-hidden="true">
                     {flag}
                   </span>
                   <span lang={code}>{greeting}</span>
-                  <small>{name}</small>
+                  <small>
+                    {name}
+                    {comingSoon ? ' · Coming soon' : ''}
+                  </small>
                 </li>
               ))}
             </ul>

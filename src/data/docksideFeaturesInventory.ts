@@ -1122,7 +1122,8 @@ export const docksideFeatureSections: DocksideFeatureSection[] = [
       {
         icon: 'tabler:language',
         name: 'Languages',
-        description: 'English, French, German, Spanish, Japanese, Korean, Polish and Simplified Chinese.',
+        description:
+          'English, French, German, Spanish, Italian, Japanese, Korean, Polish and Simplified Chinese. Russian support is coming soon.',
       },
     ],
   },

@@ -1,0 +1,198 @@
+<page-section-nav>
+  <nav aria-label="On this page" hidden></nav>
+</page-section-nav>
+
+<style>
+  page-section-nav {
+    display: none;
+  }
+  @media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+    page-section-nav {
+      display: block;
+      position: fixed;
+      inset-inline-start: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 35;
+    }
+    nav:not([hidden]) {
+      display: grid;
+      grid-template-rows: repeat(var(--section-count), minmax(0, 1fr));
+      height: min(calc(var(--section-count) * 22px), 68vh);
+      width: 40px;
+    }
+    nav :global(a) {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      color: var(--aw-color-text-muted);
+      border-radius: 4px;
+    }
+    nav :global(a::before) {
+      content: '';
+      height: 2px;
+      width: 10px;
+      border-radius: 2px;
+      background: currentColor;
+      opacity: 0.42;
+      transition: width 120ms ease-out;
+    }
+    nav :global(a[aria-current='location']),
+    nav :global(a:hover),
+    nav :global(a:focus-visible) {
+      color: var(--site-link);
+    }
+    nav :global(a[aria-current='location']::before) {
+      width: 26px;
+      opacity: 1;
+    }
+    nav :global(a:hover::before),
+    nav :global(a:focus-visible::before) {
+      width: 20px;
+      opacity: 1;
+    }
+    nav :global(a:focus-visible) {
+      outline: 2px solid var(--site-link);
+      outline-offset: -2px;
+    }
+    nav :global(.section-preview) {
+      display: none;
+      position: absolute;
+      inset-inline-start: 44px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 290px;
+      padding: 16px 18px;
+      background: #fff;
+      color: var(--aw-color-text-default);
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgb(10 12 30 / 18%);
+      pointer-events: none;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    :global(.dark) nav :global(.section-preview) {
+      background: #17152d;
+    }
+    nav :global(a:hover .section-preview),
+    nav :global(a:focus-visible .section-preview) {
+      display: block;
+    }
+    nav :global(.section-preview strong) {
+      display: block;
+      font-weight: 600;
+      text-wrap: balance;
+    }
+    nav :global(.section-preview span) {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      overflow: hidden;
+      margin-top: 6px;
+      color: var(--aw-color-text-muted);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    nav :global(a::before) {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  class PageSectionNav extends HTMLElement {
+    private events?: AbortController;
+    private observer?: IntersectionObserver;
+    private readonly desktop = window.matchMedia('(min-width: 1200px) and (hover: hover) and (pointer: fine)');
+
+    connectedCallback() {
+      this.events?.abort();
+      this.events = new AbortController();
+      this.desktop.addEventListener('change', () => this.build(), { signal: this.events.signal });
+      this.build();
+    }
+
+    private build() {
+      this.observer?.disconnect();
+      const nav = this.querySelector('nav');
+      if (!nav) return;
+      nav.replaceChildren();
+      nav.hidden = true;
+      if (!this.desktop.matches) return;
+      const headings = [...document.querySelectorAll<HTMLElement>('main h1, main h2')].filter(
+        (heading) =>
+          !heading.closest('[hidden], [inert], [aria-hidden="true"], [role="dialog"], dialog, details:not([open])')
+      );
+      if (headings.length < 3) return;
+      const links = new Map<HTMLElement, HTMLAnchorElement>();
+      const select = (heading: HTMLElement) => {
+        links.forEach((link, target) => {
+          if (target === heading) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      };
+      headings.forEach((heading, index) => {
+        const title = heading.innerText.replace(/\s+/g, ' ').trim();
+        if (!title) return;
+        if (!heading.id) {
+          const stem = `section-${
+            title
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, '-')
+              .replace(/^-|-$/g, '') || index
+          }`;
+          let id = stem;
+          let suffix = 2;
+          while (document.getElementById(id)) id = `${stem}-${suffix++}`;
+          heading.id = id;
+        }
+        const link = document.createElement('a');
+        link.href = `#${encodeURIComponent(heading.id)}`;
+        link.setAttribute('aria-label', title);
+        const preview = document.createElement('span');
+        preview.className = 'section-preview';
+        preview.setAttribute('aria-hidden', 'true');
+        const label = document.createElement('strong');
+        label.textContent = title;
+        preview.append(label);
+        const section = heading.closest('section, article');
+        const paragraph = [...(section?.querySelectorAll('p') ?? [])].find(
+          (element) =>
+            !element.closest('[hidden], [inert], [aria-hidden="true"]') &&
+            (element.textContent?.trim().length ?? 0) > 35
+        );
+        const excerpt = paragraph?.textContent?.replace(/\s+/g, ' ').trim();
+        if (excerpt) {
+          const description = document.createElement('span');
+          description.textContent = excerpt.length > 180 ? `${excerpt.slice(0, 177).replace(/\s+\S*$/, '')}…` : excerpt;
+          preview.append(description);
+        }
+        link.append(preview);
+        link.addEventListener('click', () => select(heading), { signal: this.events?.signal });
+        links.set(heading, link);
+        nav.append(link);
+      });
+      nav.style.setProperty('--section-count', String(links.size));
+      nav.hidden = false;
+      const initial =
+        headings.find((heading) => `#${encodeURIComponent(heading.id)}` === window.location.hash) ?? headings[0];
+      select(initial);
+      this.observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.find((entry) => entry.isIntersecting);
+          if (visible) select(visible.target as HTMLElement);
+        },
+        { rootMargin: '-12% 0px -70% 0px', threshold: 0 }
+      );
+      links.forEach((_, heading) => this.observer?.observe(heading));
+    }
+
+    disconnectedCallback() {
+      this.events?.abort();
+      this.observer?.disconnect();
+    }
+  }
+  if (!customElements.get('page-section-nav')) customElements.define('page-section-nav', PageSectionNav);
+</script>

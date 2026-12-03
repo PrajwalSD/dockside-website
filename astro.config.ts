@@ -49,7 +49,10 @@ export default defineConfig({
     tailwind({
       applyBaseStyles: false,
     }),
-    sitemap(),
+    sitemap({
+      // These routes are noindex archives or legacy component previews, not search landing pages.
+      filter: (page) => !/^\/(?:tag(?:\/|$)|components(?:\/|$)|Changelog(?:\/|$))/.test(new URL(page).pathname),
+    }),
     mdx(),
     icon({
       include: {

@@ -17,6 +17,7 @@ import Analytics from '~/components/common/Analytics.astro';
 import BasicScripts from '~/components/common/BasicScripts.astro';
 import CrispWidget from '~/components/CrispWidget.astro';
 import MediaLightbox from '~/components/common/MediaLightbox.astro';
+import PageSectionNav from '~/components/common/PageSectionNav.astro';
 
 // Comment the line below to disable View Transitions (Astro 6: ClientRouter)
 import { ClientRouter } from 'astro:transitions';
@@ -52,6 +53,7 @@ const { language, textDirection } = I18N;
     <div class="page-atmosphere" aria-hidden="true"></div>
     <slot />
 
+    <PageSectionNav />
     <MediaLightbox />
     <CrispWidget />
     <BasicScripts />

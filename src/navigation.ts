@@ -30,6 +30,7 @@ export const headerData = {
 
 export const footerData = {
   secondaryLinks: [
+    { text: 'Download & setup', href: getPermalink('/download') },
     { text: 'Terms', href: getPermalink('/terms') },
     { text: 'Privacy', href: getPermalink('/privacy') },
     { text: 'Refund policy', href: getPermalink('/refund-policy') },
