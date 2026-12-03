@@ -13,6 +13,15 @@ export const readingTimeRemarkPlugin: RemarkPlugin = () => {
     const astro = file.data.astro as FileAstroData | undefined;
     if (astro?.frontmatter) {
       astro.frontmatter.readingTime = readingTime;
+      // Use actual opening prose when an article has no hand-written summary.
+      const opening = tree.children.find(
+        (node) =>
+          node.type === 'paragraph' && node.children.some((child) => child.type !== 'image' && toString(child).trim())
+      );
+      if (opening) {
+        const text = toString(opening).replace(/\s+/g, ' ').trim();
+        astro.frontmatter.openingExcerpt = text.length > 280 ? `${text.slice(0, 280).replace(/\s+\S*$/, '')}…` : text;
+      }
     }
   };
 };

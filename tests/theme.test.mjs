@@ -15,17 +15,30 @@ function fixture(dark, override) {
     style: {},
   };
   const window = { matchMedia: () => media, __docksideThemeOverride: override };
+  const metas = [
+    {
+      setAttribute(_name, value) {
+        this.content = value;
+      },
+    },
+    {
+      setAttribute(_name, value) {
+        this.content = value;
+      },
+    },
+  ];
   // An old persisted selection must not suppress system-theme changes.
   vm.runInNewContext(`(() => { ${themeScript} })()`, {
     defaultTheme: 'system',
     window,
-    document: { documentElement: root, querySelectorAll: () => [] },
+    document: { documentElement: root, querySelectorAll: () => metas },
     localStorage: { theme: 'dark' },
   });
   return {
     root,
     classes,
     window,
+    metas,
     change(value) {
       media.matches = value;
       media.dispatchEvent(new Event('change'));
@@ -54,4 +67,10 @@ test('manual selection survives navigation but the next system change resumes au
   f.change(false);
   assert.equal(f.classes.has('dark'), false);
   assert.equal(f.window.__docksideThemeOverride, undefined);
+});
+test('browser chrome follows the selected page theme as well as system changes', () => {
+  const f = fixture(false, 'dark');
+  assert.ok(f.metas.every((meta) => meta.content === '#0b082b'));
+  f.change(false);
+  assert.ok(f.metas.every((meta) => meta.content === '#efe9fa'));
 });

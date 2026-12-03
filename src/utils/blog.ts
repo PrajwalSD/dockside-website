@@ -84,6 +84,7 @@ const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> =
 
     title: title,
     excerpt: excerpt,
+    previewExcerpt: excerpt?.trim() || remarkPluginFrontmatter?.openingExcerpt,
     image: image,
 
     category: category,

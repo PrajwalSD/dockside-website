@@ -1,6 +1,8 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import Button from '~/components/ui/Button.astro';
+import { Image } from 'astro:assets';
+import portrait from '~/assets/images/prajwal-portrait.png';
 const metadata = {
   title: 'About Hachipoo Apps',
   description:
@@ -10,11 +12,24 @@ const metadata = {
 
 <Layout metadata={metadata}>
   <article class="studio-page studio-about">
-    <header class="studio-intro">
-      <p class="studio-kicker">About Hachipoo Apps</p><h1>Hello, I’m Prajwal.</h1>
-      <p class="studio-introduction">
-        I’m the indie developer behind Hachipoo Apps. I enjoy making small tools that simplify everyday work.
-      </p>
+    <header class="studio-intro studio-about-intro">
+      <div>
+        <h1>Hello, I’m Prajwal.</h1>
+        <p class="studio-introduction">
+          I’m the indie developer behind Hachipoo Apps. I enjoy making small tools that simplify everyday work.
+        </p>
+      </div>
+      <div class="studio-about-avatar">
+        <Image
+          src={portrait}
+          alt="Black-and-white illustrated portrait of Prajwal"
+          width={800}
+          format="webp"
+          class="studio-about-portrait"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
     </header>
     <div class="studio-reading">
       <section>

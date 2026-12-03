@@ -9,18 +9,27 @@
   --site-line: rgb(15 23 42 / 10%);
   --site-surface: rgb(15 23 42 / 2.5%);
   --site-nav: rgb(255 255 255 / 88%);
+  --site-chrome: #efe9fa;
 }
 .dark {
   --site-article-image-shadow: 0 26px 48px -12px rgb(0 0 0 / 68%), 0 8px 20px -6px rgb(0 0 0 / 42%);
   --site-line: rgb(203 213 225 / 12%);
   --site-surface: rgb(148 163 184 / 4%);
   --site-nav: rgb(8 12 38 / 88%);
+  --site-chrome: #0b082b;
 }
 html {
   font-size: 100%;
-  scroll-padding-top: 7rem;
+  background-color: var(--site-chrome);
+  scroll-padding-top: calc(7rem + env(safe-area-inset-top, 0px));
 }
 body {
+  /* Keep the first header margin inside the painted page, including Safari's safe area. */
+  display: flow-root;
+  min-height: 100svh;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
   font-family: var(--aw-font-sans), sans-serif;
   font-weight: 400;
   line-height: 1.65;
@@ -107,7 +116,7 @@ main :where(a:not(.btn)) {
   width: calc(100% - 2.5rem);
   max-width: var(--site-width);
   margin: 1.25rem auto 0;
-  top: 1.25rem;
+  top: calc(1.25rem + env(safe-area-inset-top, 0px));
   border: 0;
 }
 #header.site-header > div:first-child {
@@ -732,7 +741,7 @@ main :where(a:not(.btn)) {
 @media (max-width: 1023px) {
   #header.site-header {
     width: calc(100% - 2rem);
-    top: 1rem;
+    top: calc(1rem + env(safe-area-inset-top, 0px));
     margin-top: 1rem;
   }
   #header .site-nav-shell {

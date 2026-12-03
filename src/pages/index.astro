@@ -18,14 +18,22 @@ const metadata = {
 
 <Layout metadata={metadata}>
   <div class="studio-page">
-    <section class="studio-intro" aria-labelledby="studio-heading">
-      <p class="studio-kicker">Hachipoo Apps</p>
-      <h1 id="studio-heading">Useful Mac apps.<br /><span>Made with care.</span></h1>
-      <p class="studio-introduction">
-        Hi, I’m Prajwal, a software engineer and the indie developer behind Hachipoo Apps. I build Mac apps with a
-        passion for thoughtful design and an obsession with the small details that make them feel right.
-      </p>
-      <a class="studio-story-link" href="/about">A little about me <Icon name="tabler:arrow-up-right" /></a>
+    <section class="studio-intro studio-intro-featured" aria-labelledby="studio-heading">
+      <div class="studio-intro-copy">
+        <h1 id="studio-heading">Useful Mac apps.<br /><span>Made with care.</span></h1>
+        <p class="studio-introduction">
+          Hi, I’m Prajwal, a software engineer and the indie developer behind Hachipoo Apps. I build Mac apps with a
+          passion for thoughtful design and an obsession with the small details that make them feel right.
+        </p>
+        <a class="studio-story-link" href="/about">A little about me <Icon name="tabler:arrow-up-right" /></a>
+      </div>
+      <div class="studio-featured-apps" aria-label="Apps from Hachipoo">
+        <a class="studio-featured-app" href="/dockside-app" aria-label="Explore Dockside for Mac">
+          <img src="/appIcon1024px.png" alt="" width="320" height="320" decoding="async" />
+          <span class="studio-featured-name">Dockside <Icon name="tabler:arrow-up-right" aria-hidden="true" /></span>
+          <span class="studio-featured-description">Your Mac’s file shelf &amp; Dock companion.</span>
+        </a>
+      </div>
     </section>
     <section id="apps" class="studio-apps" aria-labelledby="apps-heading">
       <div class="studio-section-heading">

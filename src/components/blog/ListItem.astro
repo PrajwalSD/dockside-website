@@ -7,15 +7,18 @@ import type { Post } from '~/types';
 import { getPermalink } from '~/utils/permalinks';
 import { findImage } from '~/utils/images';
 import { getFormattedDate } from '~/utils/utils';
+import { ambientImage } from '~/utils/ambient-image';
 export interface Props {
   post: Post;
 }
 const { post } = Astro.props;
 const image = await findImage(post.image);
+const ambience = typeof image === 'string' ? await ambientImage(image) : null;
+const excerpt = post.previewExcerpt || post.excerpt;
 const link = APP_BLOG?.post?.isEnabled ? getPermalink(post.permalink, 'post') : '';
 ---
 
-<article class="blog-card">
+<article class="blog-card" style={{ '--blog-image': ambience ? `url("${ambience}")` : 'none' }}>
   {
     image && (
       <a class="blog-card-image" href={link || undefined} aria-label={`Read ${post.title}`}>
@@ -38,7 +41,7 @@ const link = APP_BLOG?.post?.isEnabled ? getPermalink(post.permalink, 'post') : 
       {post.readingTime && <span>{Math.ceil(post.readingTime)} min read</span>}
     </div>
     <h2>{link ? <a href={link}>{post.title}</a> : post.title}</h2>
-    {post.excerpt && <p class="blog-card-excerpt">{post.excerpt}</p>}
+    {excerpt && <p class="blog-card-excerpt">{excerpt}</p>}
     {
       post.tags && (
         <div class="blog-card-tags">
@@ -58,6 +61,8 @@ const link = APP_BLOG?.post?.isEnabled ? getPermalink(post.permalink, 'post') : 
 </article>
 <style>
   .blog-card {
+    position: relative;
+    isolation: isolate;
     height: 100%;
     overflow: hidden;
     display: grid;
@@ -66,23 +71,39 @@ const link = APP_BLOG?.post?.isEnabled ? getPermalink(post.permalink, 'post') : 
     border-radius: 1rem;
     background: var(--site-surface);
   }
+  .blog-card::before {
+    content: '';
+    position: absolute;
+    inset: -3rem;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--blog-image) center / cover;
+    filter: blur(42px) saturate(1.35);
+    opacity: 0.2;
+    mask-image: linear-gradient(to right, rgb(0 0 0 / 20%), #000 80%);
+  }
+  :global(.dark) .blog-card::before {
+    filter: blur(42px) saturate(1.5) brightness(1.45);
+    opacity: 0.36;
+  }
   .blog-card-image {
+    position: relative;
     display: block;
     grid-column: 2;
     grid-row: 1;
     min-height: 15rem;
-    padding: 1rem;
-    background: rgb(100 116 139 / 5%);
     overflow: hidden;
   }
   .blog-card-image :global(img) {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
     border-radius: 0;
     box-shadow: none;
-    max-height: 23rem;
+    max-height: none;
   }
   .blog-card-copy {
     grid-column: 1;
@@ -162,6 +183,9 @@ const link = APP_BLOG?.post?.isEnabled ? getPermalink(post.permalink, 'post') : 
   @media (max-width: 700px) {
     .blog-card {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .blog-card::before {
+      mask-image: linear-gradient(to bottom, rgb(0 0 0 / 25%), #000);
     }
     .blog-card-image {
       grid-column: 1;

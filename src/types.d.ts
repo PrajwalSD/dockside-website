@@ -20,6 +20,8 @@ export interface Post {
   title: string;
   /** Optional summary of post content. */
   excerpt?: string;
+  /** Card preview, falling back to the article's first prose paragraph. */
+  previewExcerpt?: string;
   /**  */
   image?: ImageMetadata | string;
 

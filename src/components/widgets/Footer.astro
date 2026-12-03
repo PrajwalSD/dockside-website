@@ -78,9 +78,9 @@ const legalLinks = secondaryLinks.filter(({ text }) => legalNames.has(text || ''
                 </>
               </a>
               <p class="footer-tagline">By your Dock. By your side.</p>
-              <a class="footer-maker" href={getHomePermalink()}>
-                <img src="/logo.png" alt="" width="24" height="18" loading="lazy" />
-                Hachipoo Apps
+              <a class="footer-maker footer-studio-badge" href={getHomePermalink()}>
+                <img src="/logo.png" alt="" width="24" height="18" loading="lazy" decoding="async" />
+                <span>Hachipoo Apps</span>
                 <Icon name="tabler:arrow-up-right" aria-hidden="true" />
               </a>
             </>
@@ -224,6 +224,45 @@ const legalLinks = secondaryLinks.filter(({ text }) => legalNames.has(text || ''
     width: 14px;
     height: 14px;
   }
+  .footer-studio-badge {
+    gap: 0.5rem;
+    min-height: 40px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid rgb(202 19 115 / 18%);
+    border-radius: 999px;
+    background: rgb(202 19 115 / 4%);
+    color: var(--aw-color-text-default);
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition:
+      background-color 160ms ease-out,
+      border-color 160ms ease-out;
+  }
+  .footer-studio-badge svg {
+    margin-left: 0.15rem;
+    color: #b51b70;
+    flex-shrink: 0;
+  }
+  .footer-studio-badge:hover {
+    border-color: rgb(202 19 115 / 36%);
+    background: rgb(202 19 115 / 8%);
+    color: var(--aw-color-text-default);
+  }
+  .footer-studio-badge:focus-visible {
+    border-radius: 999px;
+  }
+  :global(.dark) .footer-studio-badge {
+    border-color: rgb(244 114 182 / 30%);
+    background: rgb(244 114 182 / 9%);
+  }
+  :global(.dark) .footer-studio-badge svg {
+    color: #f9a8d4;
+  }
+  :global(.dark) .footer-studio-badge:hover {
+    border-color: rgb(244 114 182 / 50%);
+    background: rgb(244 114 182 / 16%);
+  }
   h3 {
     font-size: 0.95rem;
     font-weight: 600;
@@ -325,7 +364,8 @@ const legalLinks = secondaryLinks.filter(({ text }) => legalNames.has(text || ''
     filter: url(#footer-badge-ink) invert(1);
   }
   @media (prefers-reduced-motion: reduce) {
-    .footer-badges a {
+    .footer-badges a,
+    .footer-studio-badge {
       transition: none;
       transform: none;
     }
