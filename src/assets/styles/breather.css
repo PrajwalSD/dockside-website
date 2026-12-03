@@ -23,6 +23,11 @@ html {
   background-color: var(--site-chrome);
   scroll-padding-top: calc(7rem + env(safe-area-inset-top, 0px));
 }
+/* Safari's browser chrome can fall back to the body's colour rather than html.
+   Override .bg-page's white base as well; keep the decorative gradients above it. */
+body.bg-page {
+  background-color: var(--site-chrome);
+}
 body {
   /* Keep the first header margin inside the painted page, including Safari's safe area. */
   display: flow-root;
