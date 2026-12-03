@@ -28,6 +28,20 @@ html {
 body.bg-page {
   background-color: var(--site-chrome);
 }
+/* Safari samples viewport-attached surfaces for its status-bar extension. The
+   inset pill and oversized animated atmosphere cannot provide that surface.
+   Keep this real, opaque edge fill above the scenery, with no blur or animation.
+   The first 12px cover WebKit's 4px sampling inset and >10px colour threshold;
+   the remaining 20px blend into the page instead of leaving a visible seam. */
+.site-chrome-fill {
+  position: fixed;
+  inset: 0 0 auto;
+  height: calc(32px + env(safe-area-inset-top, 0px));
+  z-index: 39;
+  pointer-events: none;
+  background-color: var(--site-chrome);
+  mask-image: linear-gradient(#000 calc(100% - 20px), transparent);
+}
 body {
   /* Keep the first header margin inside the painted page, including Safari's safe area. */
   display: flow-root;
