@@ -1670,6 +1670,9 @@ html {
   font-size: 1em;
   line-height: 1.85;
 }
+.post-content hr {
+  border-color: var(--site-line);
+}
 .post-content p + p {
   margin-top: 1.3em;
 }
