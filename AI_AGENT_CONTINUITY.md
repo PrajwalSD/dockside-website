@@ -59,6 +59,8 @@ Inside the **roadmap section, directly above the Featurebase iframe**, show **th
 - The privacy section keeps its existing layout. The requested card redesign was explicitly cancelled.
 - Crisp persists through Astro navigation. Its SDK DOM lives in `#dockside-crisp-host`; preserve styles across swaps. The host is fixed with zero height so it cannot add empty space after the footer. Count direct host roots when checking duplicates; chat portals can legitimately add other `.crisp-client` nodes.
 
+- Public guide screenshots use tight, lossless native panel crops at `/guides/dockside-permissions-clean.webp` and `/guides/dockside-diagnostics-clean.webp`. The earlier full-window exports captured the automation cursor halo and purple window-sharing badge and were removed from public assets. Use the clean crops for all article, cover and preview references; do not republish the old full-window captures. All UI pixels inside the crops are unchanged.
+
 ## Loading and motion performance
 
 - `SplitFeaturePanel.astro` uses build-time `ambientImage()` from `src/utils/ambient-image.ts` for its colour wash: a cached, 96px-wide, single-frame WebP data URI. **Never use the original GIF as a CSS background.** That made three distant panels fetch about 17.55 MB of animated files on initial load despite their foreground images being lazy. Keep the full-quality foreground capture and the established light/dark colour bleed.
