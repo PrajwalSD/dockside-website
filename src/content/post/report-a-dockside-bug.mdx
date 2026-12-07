@@ -1,0 +1,162 @@
+---
+publishDate: 2026-12-07T00:00:00Z
+title: 'Dockside not working? How to troubleshoot and report a bug'
+excerpt: 'Try restarting Dockside, check permissions, capture the issue and collect a local debug ZIP. A screenshot-based checklist for getting useful support.'
+image: /guides/dockside-diagnostics.webp
+category: Userguides
+author: Hachipoo Apps
+tags:
+  - dockside
+  - macOS
+  - troubleshooting
+metadata:
+  title: 'Dockside not working? How to troubleshoot and report a bug'
+  description: 'Try restarting Dockside, check permissions, capture the issue and collect a local debug ZIP. A screenshot-based checklist for getting useful support.'
+  canonical: https://hachipoo.com/report-a-dockside-bug
+---
+
+import ArticleCallout from '~/components/blog/ArticleCallout.astro';
+
+If Dockside is not behaving as expected, start with a restart and a permissions check. If the problem remains, a short recording and a debug log captured **while you reproduce the issue** will help me investigate. You can send everything directly to me at [hachipoo.apps@gmail.com](mailto:hachipoo.apps@gmail.com?subject=Dockside%20bug%20report).
+
+I’m Prajwal, Dockside’s developer. This is the checklist I use in support, collected in one place so you can work through it without waiting for several rounds of email.
+
+## The quick checklist
+
+1. **Does restarting Dockside help?** Note whether it fixes the issue temporarily or completely.
+2. **Are permissions allowed?** Check **Settings → General → Permissions**.
+3. **Can you show the problem?** Take a screenshot or a short screen recording.
+4. **Can you reproduce it with logging on?** Enable advanced logging when requested, repeat the issue, then download the ZIP.
+5. **Send the context and reviewed files by email.** Include your Dockside/macOS versions, exact steps and the result you expected.
+
+You can report a problem even if you cannot collect logs. Please send what you have rather than abandoning the report.
+
+## 1. Restart Dockside and test the same steps
+
+Save any text you are currently editing. Use Dockside’s menu bar menu to **Quit** the app, then reopen your usual installed copy. Hiding the shelves or closing Settings does not quit the app.
+
+Repeat the same action that failed. Tell me whether the issue disappeared, returned after a particular action, or stayed unchanged. “A restart fixes it until I change displays” is much more useful than just “restart helped”.
+
+If you can still see the issue before restarting, capture a screenshot first. If the app is completely unresponsive, tell me that too; you do not need to keep it stuck just to finish this checklist.
+
+Open **Settings → Help & Support** to find your Dockside version. For macOS, choose **Apple menu → About This Mac**. Include the actual version numbers rather than “latest”, because releases and updates can differ between Macs.
+
+## 2. Check Accessibility and Automation permissions
+
+Open **Dockside Settings → General**, scroll to **Permissions**, and check these two rows:
+
+- **Accessibility**
+- **Automation — System Events**
+
+The screenshot below shows both as **Allowed**. If a row says **Access required**, use its **Open Settings** button to review Dockside’s access in macOS. If Automation says **Not checked**, it has not been confirmed in that view; check the macOS panel rather than assuming access was denied.
+
+<figure>
+  <img
+    src="/guides/dockside-permissions.webp"
+    alt="Dockside General settings scrolled to Permissions, with Accessibility and Automation — System Events both showing Allowed and individual Open Settings buttons"
+    width="2960"
+    height="1800"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>
+    General → Permissions is the first place to check. Open Settings takes you to the relevant macOS permission panel.
+  </figcaption>
+</figure>
+
+Follow the [step-by-step Dockside permissions guide](/dockside-permissions-mac) if you need help with the macOS panels. After granting access, reopen Dockside if macOS asks you to, then retry the original action. Permission resets are a later troubleshooting step, not the first thing to try.
+
+## 3. Send a screenshot or a short recording
+
+A screenshot is useful for the wrong layout, an error message or a misplaced shelf. A video is better for dragging, flickering, hover previews, disappearing shelves or an action that works only sometimes.
+
+For a screenshot, press **Shift–Command–4** and select the relevant area. For a recording, press **Shift–Command–5**, choose **Record Selected Portion**, include the shelf and the app involved, and record the shortest sequence that shows the problem. Stop using the recording control in the menu bar. See [Apple’s screen capture instructions](https://support.apple.com/en-gb/guide/mac-help/mh26782/mac) for more options.
+
+Show the action just before the failure as well as the result. For positioning problems, include the Dock and enough of the display to see how the shelf is placed. Hide unrelated documents, notifications and private content before recording, then review the capture before attaching it.
+
+## 4. Enable logging, then reproduce the issue
+
+When I ask for a debug log, open **Settings → Advanced** and find the red **Diagnostics** section. Turn on **Enable Advanced Logging**, then repeat the steps that cause the issue. This order matters: enabling logging after the problem has already happened cannot recreate the missing trace.
+
+<figure>
+  <img
+    src="/guides/dockside-diagnostics.webp"
+    alt="Dockside Advanced settings with the red Diagnostics section, Enable Advanced Logging toggle and Download Debug Log button"
+    width="2960"
+    height="1800"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>
+    Enable Advanced Logging, repeat the problem, then choose Download Debug Log. Send Crash Report to Developer is a
+    separate option.
+  </figcaption>
+</figure>
+
+Make a note of the approximate time the problem happened and your time zone. If it involves waking the Mac, changing Spaces, full-screen apps or connecting a display, include that step in the reproduction. If it involves a file, a harmless sample file that fails the same way is ideal.
+
+Detailed logging may affect performance, so keep the capture focused on the problem. For the complete process, including an unsuccessful export, use the [advanced logging guide](/enabling-advanced-logging).
+
+## 5. Save, review and email the debug ZIP
+
+Click **Download Debug Log** in the same Diagnostics section and choose where to save the ZIP. The manual debug export is saved on your Mac; **the download button does not upload or email it**. You decide whether to share it.
+
+<ArticleCallout title="What is in the archive?">
+  The ZIP can include diagnostic logs, settings exports and recent Dockside crash reports when available. Settings may
+  contain folder paths and configured automations, so the complete archive should not be described as completely
+  anonymous. Licence and trial data are excluded from the portable settings backup. Open and review the archive before
+  sending it privately to the developer.
+</ArticleCallout>
+
+The separate **Send Crash Report to Developer** switch can automatically send crash reports through Sentry when enabled. You do not need to turn that switch on to download and email a debug ZIP.
+
+After saving, check that **Enable Advanced Logging** is off. Current versions switch it off after a successful export; turn it off yourself if you cancelled the export or are still on an older version.
+
+Email your report and the reviewed attachments to [hachipoo.apps@gmail.com](mailto:hachipoo.apps@gmail.com?subject=Dockside%20bug%20report). Please avoid attaching diagnostic archives to public bug reports. If a recording is too large for email, mention it in your message and we can agree a way to share it.
+
+## Copy this report template
+
+```text
+Subject: Dockside bug — [short description]
+
+Dockside version:
+macOS version:
+Mac model / Intel or Apple silicon:
+
+What I expected:
+What actually happened:
+
+Steps to reproduce:
+1.
+2.
+3.
+
+Does restarting Dockside help? For how long?
+Accessibility: Allowed / Access required
+Automation — System Events: Allowed / Access required / Not checked
+
+Display setup: number of displays, Dock position, auto-hide on/off
+Affected shelf: Left / Right / Drop Shelf / Grid Shelf
+Does it involve full-screen apps, Spaces, wake or a display change?
+Approximate time of the issue and time zone:
+
+Attachments: screenshot/recording, reviewed debug ZIP if requested
+```
+
+## Common questions
+
+### What if I cannot reproduce it every time?
+
+Tell me what you were doing immediately before it happened and how often you see it. If logging was enabled when it occurred, download the log soon afterwards. A partial report with a clear recording is still useful.
+
+### What if no debug log is found?
+
+Enable advanced logging, reproduce the issue again, then retry **Download Debug Log**. If exporting still fails, include a screenshot of the message in your email. You can send the report without a ZIP.
+
+### What if the shelves only disappear in full screen?
+
+Dockside has deliberate hiding and full-screen behaviour. Check the [full-screen app guide](/dockside-and-full-screen-apps) first, then describe the app and Space where the result differs from your settings.
+
+### Do I need to reinstall or reset everything first?
+
+No. Start with restart, permissions and evidence. Keep your current configuration so I can understand the issue; I can suggest a targeted next step after reviewing your report.

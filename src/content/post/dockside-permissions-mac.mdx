@@ -1,0 +1,89 @@
+---
+publishDate: 2026-12-07T00:00:00Z
+title: 'How to check Dockside permissions on your Mac'
+excerpt: 'Check Accessibility and System Events access in Dockside and macOS. Learn what Allowed, Access required and Not checked mean before resetting permissions.'
+image: /guides/dockside-permissions.webp
+category: Userguides
+author: Hachipoo Apps
+tags:
+  - dockside
+  - macOS
+  - troubleshooting
+metadata:
+  title: 'How to check Dockside permissions on your Mac'
+  description: 'Check Accessibility and System Events access in Dockside and macOS. Learn what Allowed, Access required and Not checked mean before resetting permissions.'
+  canonical: https://hachipoo.com/dockside-permissions-mac
+---
+
+Dockside uses **Accessibility** and **Automation — System Events** access for its Dock-related behaviour. If a shelf stops following the Dock, does not respond as expected or behaves differently after an update, check those permissions before changing your shelf configuration.
+
+The quickest route is **Dockside Settings → General → Permissions**. Each permission has its own status and an **Open Settings** button that opens the relevant macOS panel.
+
+## Find the Permissions card in Dockside
+
+1. Open Settings from Dockside’s menu bar menu.
+2. Select **General** in the sidebar.
+3. Scroll down past **Updates** to the separate **Permissions** card.
+4. Check **Accessibility** and **Automation — System Events**.
+
+<figure>
+  <img
+    src="/guides/dockside-permissions.webp"
+    alt="Current Dockside General settings showing the Permissions card beneath Updates, with Accessibility and Automation — System Events both Allowed"
+    width="2960"
+    height="1800"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>Check both rows. Each has its own Open Settings and Reset Permission buttons.</figcaption>
+</figure>
+
+The statuses mean:
+
+| Status              | What to do                                                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **Allowed**         | Dockside has confirmed access for that check. Retry the action that was failing.                                   |
+| **Access required** | Open the corresponding macOS panel and review the permission for Dockside.                                         |
+| **Not checked**     | Dockside has not confirmed this permission in the current view. Check macOS rather than treating this as a denial. |
+
+The Automation status can be **Not checked** when System Events is not running. Dockside does not launch System Events merely to inspect its permission. Returning to Dockside after reviewing macOS settings lets the status refresh.
+
+## Check Accessibility in macOS
+
+Click **Open Settings** beside Accessibility in Dockside. Alternatively, open **Apple menu → System Settings → Privacy & Security → Accessibility**.
+
+Find **Dockside** and allow access for the copy of the app you actually use. macOS may ask you to authenticate. If Dockside is absent, use the panel’s add control to select your installed Dockside app. See [Apple’s Accessibility access guide](https://support.apple.com/en-ie/guide/mac-help/mh43185/mac) for the system controls.
+
+After changing access, follow any macOS prompt to quit and reopen the app. Use your normal installed copy rather than starting a second copy from an old download or development folder. Then return to Dockside’s Permissions card and test the original action again.
+
+Accessibility access allows an app to interact with the macOS interface. It is distinct from permission to read a particular folder, and granting it is not the same as granting unrestricted file access.
+
+## Check Automation — System Events
+
+Use **Open Settings** beside **Automation — System Events**, or go to **System Settings → Privacy & Security → Automation**.
+
+Expand **Dockside** if it is listed, then review the **System Events** entry. Enable it if macOS offers that switch and you want Dockside to perform the corresponding system interaction. The Automation list is based on apps that have requested access; an absent entry does not mean you should grant unrelated permissions.
+
+If macOS displays a request for Dockside to control System Events while you use the app, respond to that request, then check the panel again. Quit and reopen Dockside if macOS asks you to.
+
+For other integrations, macOS may show separate Automation entries for the applications being controlled. For example, a workflow that controls another app may require that app’s own Automation approval; System Events access does not grant access to every app.
+
+## When a restart helps but the issue returns
+
+Record what makes it return: waking the Mac, moving the Dock, switching Spaces, opening a full-screen app or connecting a display. Confirm both permissions again, then follow the [troubleshooting and bug-report checklist](/report-a-dockside-bug).
+
+A permission check does not prove every positioning issue is a permission problem. A screenshot showing the Dock, shelf and display layout helps distinguish a layout or hiding issue from denied access.
+
+## When should I use Reset Permission?
+
+Use a reset only if access appears stuck, or if the developer asks you to. Start with reviewing the existing switches and restarting Dockside.
+
+Dockside’s **Reset Permission** button resets that permission so macOS can request it again. Resetting Automation affects Dockside’s Automation access to **all apps**, not only System Events; you may need to approve other integrations again. Review the confirmation before proceeding.
+
+You do not need to reset every macOS privacy permission, disable security protections or erase your Dockside settings to perform the normal check.
+
+## A file or integration still does not work
+
+If one folder is unavailable, first confirm it is mounted or downloaded and can be opened in Finder. If **On This Mac** search misses a file, check the separate Cling app’s indexing and access rather than assuming Dockside’s Accessibility switch controls the search index. The [search and preview guide](/search-preview-files-dockside) explains the two search scopes.
+
+If the problem continues, email [hachipoo.apps@gmail.com](mailto:hachipoo.apps@gmail.com) with the two permission statuses, your app and macOS versions, reproduction steps and a screenshot. Use the [report template](/report-a-dockside-bug#copy-this-report-template) to include the details in one message.

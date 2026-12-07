@@ -51,7 +51,8 @@ export default defineConfig({
     }),
     sitemap({
       // These routes are noindex archives or legacy component previews, not search landing pages.
-      filter: (page) => !/^\/(?:tag(?:\/|$)|components(?:\/|$)|Changelog(?:\/|$))/.test(new URL(page).pathname),
+      filter: (page) =>
+        !/^\/(?:tag(?:\/|$)|components(?:\/|$)|Changelog(?:\/|$)|blog\/\d+(?:\/|$))/.test(new URL(page).pathname),
     }),
     mdx(),
     icon({

@@ -1,0 +1,106 @@
+---
+publishDate: 2026-12-07T00:00:00Z
+title: 'Automate Mac file workflows with Dockside drop zones'
+excerpt: 'Build a practical Dockside drop zone for recurring file tasks. Use clear labels, copy destinations and optional Shortcuts, AppleScript or shell actions.'
+image: /recordings/settings/settings-03.webp
+category: Userguides
+author: Hachipoo Apps
+tags:
+  - dockside
+  - macOS
+  - productivity
+  - workflow automation
+metadata:
+  title: 'Automate Mac file workflows with Dockside drop zones'
+  description: 'Build a practical Dockside drop zone for recurring file tasks. Use clear labels, copy destinations and optional Shortcuts, AppleScript or shell actions.'
+  canonical: https://hachipoo.com/automate-mac-file-workflows-dockside
+---
+
+A file shelf gives you somewhere to hold a file. A **drop zone** adds a next step: copy it to a destination, package it or hand it to an automation. In Dockside, these actions can live beside the Dock, so routine file handling starts where the file already is.
+
+This guide starts with a simple copy workflow, then explains how to approach Shortcuts and other actions without making the first setup unnecessarily complicated. Dockside is developed by Hachipoo Apps; the examples below describe its own controls rather than comparing or ranking automation tools.
+
+## Choose one repeated task
+
+Pick a job you already understand, such as copying approved screenshots into a project folder. Give the zone a label that describes the result, for example **Copy to Project Images**. A specific label makes it easier to choose the right target during a drag.
+
+Decide three things before configuring it:
+
+- **Input:** which files should the zone accept?
+- **Action:** what should happen to them?
+- **Result:** where should you look to confirm success?
+
+Start with sample files and a test destination. A copy operation is easier to inspect than moving your only original, and a test run reveals a wrong destination or unsupported input before it affects real work.
+
+## Configure a copy destination
+
+1. Open **Dockside Settings → Drop Zones & Automation**.
+2. Add or select a drop zone and give it a clear name.
+3. Review the accepted file types and choose the appropriate file action.
+4. For a copy workflow, select the copy action and the destination folder.
+5. Check any post-drop actions, then enable the zone for use on the shelf as offered by your configuration.
+6. Drop a sample file onto the named zone and inspect the destination in Finder.
+
+<figure>
+  <img
+    src="/recordings/settings/settings-03.webp"
+    alt="Dockside Drop Zones & Automation settings showing named zones, input type controls, actions and post-drop configuration"
+    width="2200"
+    height="1355"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>
+    Configure the input, action and post-drop behaviour together. Check the destination and use an explicit name before
+    testing the zone.
+  </figcaption>
+</figure>
+
+Choose **Copy** or **Move** deliberately: moving changes the original file’s location. Confirm the result with a sample before using a move action on working files. Post-drop options can change what remains on the shelf, so inspect both the destination and the shelf after testing.
+
+Once it works, try two files together, a duplicate filename and an input type the zone should reject. Those checks help you understand how your chosen action handles the cases you encounter in ordinary work.
+
+## Turn a file task into a Shortcut workflow
+
+A Shortcut is useful when the result requires several steps. For example, you might create a Shortcut that takes image files, resizes them and writes the results to an output folder. Build and test that Shortcut in Apple’s Shortcuts app first, making sure it accepts files as input.
+
+Then choose the relevant Shortcuts action in your Dockside drop-zone configuration and select the Shortcut. Test it again through the zone with the same sample files. Confirm which files are outputs, where they are saved and whether the original files remain unchanged.
+
+Dockside provides the drop target and passes the input to the configured action. The Shortcut defines the processing. A script or Shortcut that opens another app may still bring that app forward; staying on the desktop depends on what your automation does.
+
+See the [integration guide](/integrations) for supported actions and examples. Keep your first zone to one predictable outcome before combining actions.
+
+## When AppleScript or a shell command makes sense
+
+AppleScript can be useful for controlling an app with a scripting interface. Shell or CLI actions can be useful when you already use a command-line tool for a file task. These are optional choices; a copy destination or a built-in action may be enough.
+
+Use scripts and commands you understand. Test their input handling, paths with spaces, output location and failure behaviour outside Dockside before connecting them to a drop zone. When an action controls another app, macOS may request **Automation** access for that app. The [permissions guide](/dockside-permissions-mac) explains where to check it.
+
+Do not assume an installed command-line tool, another application or its paid features are included with Dockside. For example, Clop and Dropshare are separate optional integrations. Their own requirements and accounts still apply.
+
+## Look for a built-in action first
+
+Check the available action list before writing a script. Depending on your task, Dockside’s built-in options for ZIP creation, supported image conversion or text extraction may cover the job. Choose an action that matches the file type and verify its output with a sample.
+
+A useful progression is:
+
+| Need                                  | Starting point                              |
+| ------------------------------------- | ------------------------------------------- |
+| Put incoming files in a known folder  | A copy destination                          |
+| Relocate files after checking them    | A deliberately tested move destination      |
+| Package files together                | A ZIP action                                |
+| Repeat an existing multi-step process | A file-accepting Shortcut                   |
+| Control a scriptable application      | AppleScript, with its Automation permission |
+| Reuse a command-line tool             | A tested shell/CLI action                   |
+
+## Keep staging and automation distinct
+
+Use the normal Files shelf when you need to collect and inspect items before deciding what to do. Use a named drop zone when the next action is already known. A temporary Drop Shelf is useful for gathering items during a drag; it does not need to become a permanent automation target.
+
+That separation keeps the desktop workflow easy to read: a working set for decisions, a clearly labelled target for repeated jobs. You can add more zones later, once the first one is reliable.
+
+## If a drop-zone action does not work
+
+Check the selected zone, accepted type, destination availability and any macOS permission request. Run an external Shortcut or command on its own to see whether the failure is there or in the hand-off. Note whether it affects one file or a batch.
+
+If you need help, follow the [bug-report guide](/report-a-dockside-bug). Include the zone’s settings, a harmless sample input and the expected output. Review screenshots and diagnostic exports before sharing them, since configured paths and automations can appear in them.

@@ -1,269 +1,313 @@
 ---
 publishDate: 2024-10-10T20:30:01Z
-updateDate: 2026-12-03T00:00:00Z
-title: Usage Tips for Dockside App
-excerpt: ''
+updateDate: 2026-12-07T00:00:00Z
+title: 'Dockside usage tips: files, previews, shortcuts and workflows'
+excerpt: 'Get more from Dockside with current settings screenshots: organise file areas, choose shelf sources, preview and search files, use Drop Shelves and automate repeated tasks.'
 image: /press/dockside-banners/dockside-workflows.png
 category: Userguides
+author: Hachipoo Apps
 tags:
   - dockside
   - macOS
   - productivity
   - tips
 metadata:
+  title: 'Dockside Usage Tips: Files, Previews & Mac Workflows'
+  description: 'Practical Dockside tips with current screenshots: file areas, previews, Cling search, shortcuts, Drop Shelves, widgets and drop-zone automation for Mac.'
   canonical: https://hachipoo.com/dockside-usage-tips
 ---
 
-import DListItem from '~/components/ui/DListItem.astro';
-import ToggleTheme from '~/components/common/ToggleTheme.astro';
+import ShelfCapture from '~/components/common/ShelfCapture.astro';
+import ArticleCallout from '~/components/blog/ArticleCallout.astro';
 
 ## Overview
 
-Dockside is a versatile file shelf app designed to streamline your workflow on macOS. This guide will walk you through its key features, tips for effective usage, and advanced options that enhance your productivity.
+Dockside is most useful when it removes a small interruption from your day: opening Finder just to hold an attachment, hunting for a recent screenshot or switching to another app only to check a document. This guide explains how to collect, inspect, organise and act on files from the shelf, with current settings screenshots and practical examples.
 
----
+You can do much of the preparation without leaving your desktop. Full editing still belongs in the relevant app, but the steps before it—finding the right file, previewing it, browsing a folder and choosing the next action—can happen in Dockside.
 
-### File Dockside vs. Screenshots & Downloads Dockside
+New to the app? Start with [your first shelf workflow](/getting-started-with-dockside). This page is the broader reference for the controls you can add as you become familiar with it. For an exhaustive list, use the [feature directory](/features).
 
-Dockside consists of two areas:
+## Give the Left and Right Shelves different jobs
 
-- **File Dockside (Left Side):** This shelf sits on the left side of the macOS Dock and it is where you can drag and drop items such as files, folders, pdfs, images, videos, apps and even text snippets from your local machine or from other external sources like web.
-  ![Files Dockside](/files.png)
-- **Screenshots and Downloads Dockside (Right Side):** This shelf sits on the right side of the Dock and it automatically monitors and displays your recent screenshots and downloads, providing easy access to them. **You cannot drag and drop items into this side**—it serves purely as an access point. You can also configure Dockside to additionally monitor the Clipboard for the Screenshots to download them for you for later use.
-  ![Screenshots and Downloads Dockside](/screenshotsanddownloads.png)
-  Easily **configure this shelf to monitor your favourite folder shelf or the "Recents" shelf** using Settings, giving you instant access to what you need based on your needs, right inside of the Dockside.
-  ![Screenshots and Downloads Files Shelf for Mac Customisation](/ScreenshotsNDownloadsCustomise.png)
+The default arrangement places a Files shelf beside one side of the Dock and an automatic source such as screenshots or downloads on the other. The current settings call them **Left Shelf** and **Right Shelf**. Their sources are configurable; they are not permanently fixed to the original screenshots-and-downloads arrangement.
 
----
+A simple setup is:
 
-<h3 id="visual-cues--behavior">Visual Cues &amp; Behaviour</h3>
+- **Left Shelf:** files, folders and notes you are actively working with.
+- **Right Shelf:** recent downloads, screenshots, clipboard history or another source you want to access quickly.
 
-Dockside provides helpful visual cues and responsive behaviour to enhance your experience:
+<ShelfCapture
+  src="/recordings/shelves/current/files.webp"
+  alt="Dockside Files shelf holding documents and images ready to preview or drag into another app"
+/>
 
-1. **Bounce Effect on Drop**: When dropping items into Dockside, the icons bounce to give you a visual cue of where the files are placed. This makes it easy to visually track and locate items you’ve just added.
-   ![Bounce Effect](/BounceEffect.gif)
+In **Settings → Left Shelf**, choose how files are stored, ordered and grouped. Start by dragging a few working files from Finder onto the Files shelf, then drag one into an app that accepts it. That collect-and-hand-off routine is useful before you enable anything more elaborate.
 
-2. **Green Dot Indicator** 🟢: Items recently added to Dockside—such as dropped files, new screenshots, or newly downloaded items—are marked with a green dot. This makes it easy to spot recent changes for quick access or drag-out operations later.
-   ![Dockside Green Dot](/screenshotsanddownloads.png)
+<figure>
+  <img
+    src="/recordings/settings/settings-02.webp"
+    alt="Current Dockside Left Shelf settings for Files and Notes, shelf mode, ordering, grouping and App Drawer behaviour"
+    width="2200"
+    height="1355"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>
+    Left Shelf settings are the starting point for working files, notes and the optional App Drawer.
+  </figcaption>
+</figure>
 
-3. **Image/Video/PDF optimisation** ⚡️: Images/Videos/PDFs that are optimised (reduced) in size using Clop app (via the app or directly within the Dockside) will show this lightning decorator to help you identify the file.
-   ![Optimised Image](/optimisedimage.png)
+### References, copies and removing items
 
-4. **Auto-hide Functionality**: Dockside fades away when no activity is detected, helping you stay focused on your work. It reappears as soon as it detects dragging or mouse movement, ready to assist with docking. Optionally, you can also hide the Dock completely using the Settings menu and reveal when you need to drop or take mouse closer to it. The Docks automatically hides when the app is in full screen mode or if the Dock itself is in a auto-hide mode.
-   ![Fade away](/fadeout.gif)
+Check whether your shelf stores **references** to originals or copies in its configured storage location. A reference is a convenient route to a file; it is not a separate backup. A copied item has its own storage implications, so choose the option deliberately.
 
----
+Removing a reference from the shelf is different from **Move to Bin**, which affects the actual file. Read the action label and confirmation when cleaning up. The optional remove-after-drag-out behaviour is useful for short hand-offs; keep items on the shelf when you will use them repeatedly.
 
-### Can I drag files into the folders in shelf?
+## Choose automatic sources instead of finding the same files again
 
-Yes, you can. Just press and hold `Function (Fn)` key when dragging a file, simply drag it to the target folder in the Dockside shelf. You can do the same with existing files in the shelf too.
-![Drag files to folder in Dockside shelf](/drag2folder.gif)
+Open **Settings → Right Shelf** to choose its mode and area sources. Screenshots and downloads remain useful choices, but you can also use monitored folders, Recents, clipboard history, Applications and supported widgets. Configure the sources you actually need rather than turning every possibility into another permanent panel.
 
----
+<figure>
+  <img
+    src="/recordings/settings/settings-04.webp"
+    alt="Dockside Right Shelf settings showing configurable shelf modes, area sources and split controls"
+    width="2200"
+    height="1355"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>
+    Choose each area’s source and adjust the split. Sources can also be cycled without changing the other area.
+  </figcaption>
+</figure>
 
-### App Launcher
+For screenshots, check the configured folder and capture options. If macOS saves your screenshots to the Clipboard or a custom directory, make sure Dockside is watching the corresponding source. A normal image in a folder is not necessarily treated as a screenshot.
 
-Yes, an App Launcher is now integrated directly within Dockside. When you drag and drop apps into the shelf for quick access, Dockside will automatically store them in an App Drawer for easy access, keeping the Files Shelf separate and focused solely on your files. If you'd prefer to treat app drops like any other file drops and keep them in the shelf instead of the App Drawer, you can always toggle this behaviour in Settings.
-![App Launcher within Dockside App for Mac](/appdrawer.gif)
+For downloads or monitored folders, check the chosen directory, item limit, sort order and exclusions. If you enable automatic cleanup, review its age and file-type rules first. Use a test folder to understand the result before applying a cleanup rule to important files.
 
----
+Clipboard capture has its own choices for images, text, links and files, as well as exclusions. Enable only the categories you want to retain. **Recents** is useful for rediscovering working items; it is not a complete record of every file on the Mac.
 
-### Search the shelf, and your Mac
+## Organise projects with file areas, folders and stacks
 
-Dockside search filters what’s already on the shelf: files, clipboard, notes, and the rest. If you already have [Cling](https://lowtechguys.com/cling/) installed, Dockside uses Cling’s fuzzy index automatically—no extra setup—so a partial or slightly misspelled name still matches. Results come back in under 100ms, and you can narrow them as you type: `.pdf` for an extension, `in:Documents` for a folder, `!draft` to exclude a word, `dm:7d` for the last week, `size:>1mb` for big files. That covers Home, Applications, Documents, and iCloud Drive. Preview a result, then open it, reveal it in Finder, copy it, share it, or email it from the same window. Cling is free forever for Home and Applications search.
+Separate Files areas let you keep different jobs together. For example, use one area for a proposal and another for images that still need checking. Give each area a short name and a recognisable symbol. Configure the areas in **Drop Zones & Automation** and select the appropriate mode in Left Shelf settings.
 
-![Dockside search using Cling](/cling-dockside-2.png)
+<ShelfCapture
+  src="/recordings/shelves/current/file-areas.webp"
+  alt="Dockside Files shelf divided into separate labelled areas for working items"
+/>
 
----
+When space is tight, use **Cycle Areas** to show one configured area at a time. Click its control to move through areas, or press and hold to choose a particular area or **All**. This changes the view rather than deleting the other areas’ contents.
 
-### Dockside Controls
+A monitored folder is a better fit when you want the shelf to reflect incoming files automatically. Set its depth and exclusion rules so you see useful working items rather than every temporary file below it.
 
-Dockside includes several convenient buttons to help you manage your files efficiently:
+Stacks keep a bundle together without creating a new folder. Group a selection into a stack, or use your configured auto-stack behaviour when dropping several items. Browse a stack to open or drag out an individual item. Create a real folder from a selection when you need an actual folder for storage or delivery.
 
-1. **Create Note** 📝: Click this button to quickly create a new note. This is useful for jotting down information or reminders directly in Dockside without needing to open another application.
-2. **Refresh Button** 🔄: The refresh button serves multiple purposes:
-   - **Remove Non-Existent Files**: It clears out any files or items in Dockside that no longer exist on your system.
-   - **Reset Dockside Size**: This button automatically resizes Dockside to fit the available space on your screen, optimizing your workspace.
+### Can I drag files into folders on the shelf?
 
-3. **Remove All Items Button** ❌: This button gives you control over clearing files in Dockside:
-   - **Remove All Files**: If no files are selected, clicking this button will remove all items from Dockside.
-   - **Remove Selected Files**: If you’ve selected specific files (via checkboxes), clicking the button will only remove those selected items, leaving the rest intact.
+Use folder browsing and the available destination actions to reach the folder you need, then check the target before completing a drop. For a folder you use repeatedly, a named **Copy** or **Move** drop zone is easier to recognise and test than an improvised drag route. The [drop-zone walkthrough](/automate-mac-file-workflows-dockside) explains that setup.
 
-These buttons are designed to keep Dockside organised, flexible, and easy to use for all your file management needs.
+## Preview files and browse folders before opening an app
 
----
+Hover over a file to inspect a supported preview. Images, videos, PDFs, Office documents, text and links have different preview behaviour; not every format supports the same controls. For supported longer documents, keep the pointer over the item and scroll to inspect more of the content.
 
-### Dockside Options in Settings
+For a larger view, hover the item and press **Space** for Quick Look. Double-click when you want the file’s associated app. Right-click to inspect available actions such as opening with another app, revealing in Finder, sharing or copying.
 
-Dockside can be customised to fit your workflow and screen size:
+<figure>
+  <img
+    src="/recordings/settings/settings-07.webp"
+    alt="Dockside Customisation settings with a live hover-button preview and Preview & Thumbnails options including Navigate Folders on Hover"
+    width="2200"
+    height="1355"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>
+    Customisation groups hover actions, preview options and folder navigation. The bottom two hover actions can be
+    changed independently.
+  </figcaption>
+</figure>
 
-1. **Files Location & Count** 📝: Set where temporary files that are dropped from exteneral sources like web are saved (default is "Downloads"). This is also where the local item copies are saved when "Store Only Item References" is turned off. Adjust how many files (up to 15) and notes (up to 10) are shown, beyond which the Dockside will remove the oldest item to hold the new item automatically.
+In **Settings → Customisation**, check **Disable File Previews** if previews are missing, adjust the preview controls to suit your pace and review the available PDF preview option. **Navigate Folders on Hover** opens a browsable menu for a Files-shelf folder instead of its usual folder preview. Folder previews in search also let you navigate into a folder without opening another Finder window.
 
-2. **Screenshots** 📸:
-   - **Location**: Define where screenshots are stored in your computer (default is "Desktop"). The Dockside looks for the screenshots attribute in the file to determine if the image is a screenshots, not all image files present in the directory are shown here.
-   - **Clipboard Monitoring**: Enable automatic download of Clipboard screenshots for later use in Screenshots area (if the destination is set to Clipboard for the macOS screenshots)
-   - **Screenshots Width & Count**: Adjust the display width and number of screenshots (up to 10). This will be automatically adjusted from the Downloads area.
+The bottom two file-hover actions can be customised with your preferred action, symbol and colour. The top controls and stack actions keep their own roles. For example, putting Copy File or Show in Finder within easy reach can be more useful than opening a context menu each time.
 
-3. **Downloads** ⬇️: Control how many recent downloads are shown (up to 10).
+## Search the shelf, and your Mac
 
-_Files Shelf settings_
+Use the shelf’s magnifying glass, or **Command–F** for the active shelf, to open search. Start with the shelf scopes when you know Dockside already has the item. Use the available file-type and date filters to narrow a large list, then select a result to inspect it.
 
-![Files Shelf Settings](/DocksideSettings-FilesShelf.png)
+**On This Mac** is different: it uses the optional [Cling app](https://lowtechguys.com/cling/) and its index. When Cling is installed and available, there is no separate Dockside connection step. Cling currently requires macOS 14 or later; Dockside itself supports macOS 13 or later. Search coverage follows Cling’s indexed locations, permissions and available plan features.
 
-_Screenshots & Downloads Shelf settings_
+<figure>
+  <img
+    src="/cling-dockside-2.png"
+    alt="Dockside On This Mac search results with a selected file preview and Open With, Finder, Copy, Share and Email actions"
+    width="2190"
+    height="1670"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>
+    Search, check the preview and choose the next file action in one panel. On This Mac uses Cling; shelf search works
+    without it.
+  </figcaption>
+</figure>
+
+Try a partial filename, then add `.pdf`, `in:Documents` or `!draft` in Cling-powered search. A query such as `proposal .pdf !draft` combines a name fragment, extension and exclusion. Select a result and use **Open With**, **Finder**, **Copy**, **Share** or **Email** as needed.
+
+If a file is absent, check the selected scope and whether its location is indexed. If a cloud-only file cannot be previewed, make sure its contents are available locally. The [search and preview guide](/search-preview-files-dockside) covers this in more detail.
+
+## Select several files and work on the group
+
+Use the selection checkbox on file icons, draw a selection rectangle where supported or use **Command–A** for the active file source. The bulk action controls let you act on the selection together. Select only the items the operation needs and inspect the action before applying it.
+
+File selection applies to file-backed sources. A full Applications shelf, media player or other widget does not become a file selection simply because it occupies the same shelf window.
 
-![Screenshots & Downloads Shelf Settings](/DocksideSettings-ScreenshotsDownloads.png)
+For a crowded shelf, use the existing expansion controls to show icon pages or a scrollable list. An expanded list’s file cards also support previews. This is usually easier to read than making the compact shelf increasingly small.
 
----
+## Use Drop Shelves for temporary work
 
-### Mouse Actions
+When you need a holding place during a drag, a temporary **Drop Shelf** can keep that collection separate from your main working set. Enable Drop Shelves in **Settings → Drop Shelf**. You can create one by shaking the pointer while dragging when that behaviour is enabled, or use the app’s new-shelf command.
 
-Dockside offers a range of mouse actions to help you interact with files and the Dockside interface more efficiently. You can perform actions directly on files or on the Dockside itself (including the empty space).
+<figure>
+  <img
+    src="/recordings/settings/settings-05.webp"
+    alt="Dockside Drop Shelf settings showing Enable Drop Shelves, Compact Shelf style, size, expanded view height, corner radius and display controls"
+    width="2200"
+    height="1355"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>
+    Drop Shelf settings control temporary-shelf appearance and behaviour separately from the main shelves.
+  </figcaption>
+</figure>
+
+Use a Drop Shelf to collect items from several locations before dragging them to a destination. A **Grid Shelf** is useful for a configured arrangement of folder destinations. In **Shelf Library**, review recent Drop Shelves and saved shelves or grids, and reopen the ones you need.
+
+Keep a temporary collection temporary unless it has become a useful reusable workspace. A saved configuration is still distinct from a backup of every original file it references.
+
+## Turn repeated tasks into named drop zones
+
+Open **Settings → Drop Zones & Automation** and configure a zone’s name, accepted type, action, destination and post-drop behaviour. Start with one clear job, such as copying images to a project folder. Test it on sample files before using it with important originals.
 
-#### Mouse Actions on Files:
+<figure>
+  <img
+    src="/recordings/settings/settings-03.webp"
+    alt="Dockside Drop Zones & Automation settings with named zones, file-type filters, primary actions and post-drop controls above the file-area configuration"
+    width="2200"
+    height="1355"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>
+    A drop zone describes an action, while a file area groups working items. Give each a name that explains its purpose.
+  </figcaption>
+</figure>
 
-- **Hover**: Move your mouse over a file to see a preview. For known file types, Dockside uses Quick Look previews, but for text files, it offers a custom preview that allows you to scroll through the document without even moving the mouse away from the icon. Simply use your scroll wheel when the preview appears (just hold the mouse still) to navigate through the content! You can also easily remove an item [x] or select an item [✓] using the action buttons.
-  ![Preview](/preview-file.png)
+Built-in utilities can handle tasks such as ZIP creation, supported image conversion or on-device text extraction. Use a Shortcut for a repeatable multi-step workflow. AppleScript, shell and CLI actions are available when you already have a suitable tested script or command.
 
-- **Double-click**: Open the file by double-clicking it. This action launches the file in its associated application.
-- **Right-click**: Right-click on a file to bring up the context menu with useful and commonly required actions including showing basic info about the item on the top and provides additional options such as opening with another app, renaming, sharing, copy item, copy contents or deleting the file.
-  ![Right click file](/rightclick.png)
+Dockside can start a workflow without you opening another management window. The workflow itself may still open other apps or use a network service, depending on what you configured. Clop, Dropshare and other integrations are separate optional apps with their own requirements. See the [automation walkthrough](/automate-mac-file-workflows-dockside) and [integrations](/integrations).
 
-- **Single-click**: Click once on the file’s checkbox to select it. You can select multiple files this way.
-- **Drag to select**: Click and hold your mouse to drag and create a selection rectangle. This action allows you to select multiple files at once by encompassing them within the rectangle.
+## Keep apps, media and useful information nearby
 
-#### Mouse Actions on Dockside (Empty Space):
+An Applications source can act as a launcher, and the Files shelf also has an optional **App Drawer** for favourite apps. Check the Left Shelf options if you want dropped apps to go to the drawer rather than remain ordinary file items. Use a split source when you want apps beside files, rather than switching the entire shelf to Apps mode.
 
-- **Double-click on empty space**: Double-clicking anywhere on the empty space in Dockside will force a refresh of the Dockside size, ensuring it automatically adjusts to fit the available space on your screen.
-- **Right-click on empty space**: Right-clicking on the Dockside (without selecting any files) will bring up the Dockside options menu. This menu includes options like:
-  - **Select All**: Selects all files currently visible in Dockside.
-  - **Remove All Files**: Removes all files from Dockside.
-  - **Settings**: Opens Dockside’s settings for further customisation.
-    ![Right click](/rightclick-dockside.png)
+Other sources can make the shelf useful between file tasks:
 
-These actions give you quick and efficient ways to interact with both files and Dockside itself in addition to the drag and drop functionality, making the item management easier and more intuitive.
+- **Media:** control Spotify or Apple Music and open the player panel for more controls.
+- **Calendar:** see dates and upcoming events after granting the relevant Calendar permission.
+- **World Clock:** choose time zones and a readable time format for the people you work with.
+- **System Info:** choose useful CPU, GPU, memory, disk, network or battery modules.
 
----
+<ShelfCapture
+  src="/recordings/shelves/current/media-controls.webp"
+  alt="Dockside media shelf with track information and playback controls"
+/>
 
-### Multiple File Selection
+Choose the source in the shelf’s settings, then configure its options. Start with one source you will use daily; you can cycle sources instead of keeping every module permanently visible. Additional media integrations can have their own account or developer-access requirements.
 
-Selecting multiple files in Dockside is simple and flexible. Here are three methods:
+## Learn a few shortcuts, then check your own settings
 
-1. **Draw a Selection Box:** Click and drag your mouse to create a rectangle around the files you want to select.
-2. **Checkbox Selection:** Hover over an icon to reveal a checkbox and select specific files.
-3. **Keyboard Shortcut:** Use `⌘ + A` to select all files currently visible in Dockside.
-   ![Multi selection](/MultiSelection.gif)
+**Settings → Shortcuts** is the reference for the controls and custom bindings in your installed version. General shortcuts apply when the appropriate shelf or item has focus; typing in another app should remain typing in that app.
 
----
+| Action                                                  | Shortcut or modifier                  |
+| ------------------------------------------------------- | ------------------------------------- |
+| Search the active shelf                                 | Command–F                             |
+| Quick Look for the hovered item                         | Space                                 |
+| Select all in the active file source                    | Command–A                             |
+| Copy / paste                                            | Command–C / Command–V                 |
+| Create a note in the appropriate shelf context          | Command–N                             |
+| Move a selected file to the Bin                         | Command–Delete; this affects the file |
+| Remove an item from the shelf during drag-out           | Option; the original is kept intact   |
+| Start a non-text file drag as a move rather than a copy | Hold Command as the drag begins       |
+| Keep hidden shelves from revealing on hover             | Option                                |
+| Ignore shelf activation during a drag                   | Fn                                    |
 
-### Keyboard Shortcuts for Efficiency
+<figure>
+  <img
+    src="/recordings/settings/settings-10.webp"
+    alt="Current Dockside Shortcuts settings showing drag modifiers, temporary shelf reveal, Select All, Copy, Search Shelf and Quick Look"
+    width="2200"
+    height="1355"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>
+    Check the current shortcut labels, enabled switches and custom bindings instead of relying on an old shortcut chart.
+  </figcaption>
+</figure>
 
-The mouse actions may not be enough for many like me, Dockside supports few handy keyboard shortcuts to streamline file management, just like Finder:
+For text dragged from the Files or Right Shelf, pressing either Command key toggles between plain text and the stored file. Holding the key switches once; release and press again to switch back. Drop/Grid shelves use Control at the start of the drag for their text/file choice.
 
-- **Copy/Paste:** Use `⌘ + C` and `⌘ + V` to copy and paste files.
-- **Select All:** Use `⌘ + A` to select all files in Dockside.
-- **Move to Bin:** Use the `⌘ + ⌫` to quickly delete files.
-- **Restore Previously Removed Items:** Use `⌘ + Z` to put back the recently removed files from the Files shelf.
-- **Full sized Quick Look previews:** Click the icon in the shelf and press space bar to show a full sized Quick Look preview of the item.
+The temporary reveal chord is **Control–Option–Command** when enabled. Show/hide and expand/collapse bindings are customisable, so check your own settings. The optional **Expand or Collapse Focused Shelves with Arrow Keys** setting is off by default and requires real shelf keyboard focus; enable it only if you want that behaviour.
 
-**Custom keyboard shortcuts:**
+## Match appearance and visibility to your desktop
 
-- **Show/Hide Dockside (toggles auto-hide mode):** Use `^ ⌘ ⌥ + X`
-- **Expand/Collapse Dockside:** Use `^ ⌘ ⌥ + E`
+In **General**, choose Transparent, Dock-Style or Opaque, then System, Light or Dark appearance. Liquid Glass options depend on the supported macOS version and chosen style. Choose a readable material before adjusting blur or tint; stronger visual effects are not necessary for a useful shelf.
 
-**HotKeys:**
+<figure>
+  <img
+    src="/recordings/settings/settings-08.webp"
+    alt="Dockside Dock Behaviours settings for independent placement, enhanced resizing, reveal with Dock, reveal all shelves and auto-hide behaviour"
+    width="2200"
+    height="1355"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>
+    Dock Behaviours controls how Dockside follows and reveals with the Dock. Independent placement still respects
+    Dockside’s own hiding and full-screen settings.
+  </figcaption>
+</figure>
 
-- **To reveal Dockside temporarily (when in auto-hide mode):** Press and hold the `Control(^) + Option (⌥) + Command(⌘)` key to temporarily reveal the Dockside shelves from hiding.
-- **Remove When Dragging Out:** Hold the `Option(⌥)` key while dragging an item out of Dockside to remove it from the Dockside shelf after the operation. This works even when the "Store only item references" option is enabled.
-- **Move File (Instead of Copy):** If you want to move the file to the target instead of copying it, hold the `Command(⌘)` key during the drag operation (just like in Finder).
-- **Ignore Dockside Activation During Drag:** To temporarily prevent Dockside from activating during a drag, press and hold the `Function(Fn)` key while dragging.
-- **Keep Dockside Hidden (In auto-hide Mode):** To ignore mouse hover near Dockside when it’s in auto-hide mode, press and hold the `Option (⌥)` key.
+Use **Dock Behaviours** to review enhanced resizing, Dock reveal and auto-hide. Independent mode keeps your shelf arrangement from following macOS Dock changes. Placement and display choices are in General; check them when working across several monitors or with a vertical Dock.
 
-![Keyboard shorcuts](/hotkeys.png)
+If the shelf disappears in a full-screen app, review the intended hiding settings before resetting anything. **Advanced → Full Screen Apps** shows detected full-screen apps and the ignore list. Follow the [current full-screen guide](/dockside-and-full-screen-apps) for that case instead of the older running-apps-list instructions.
 
-Dockside is designed to feel as intuitive as Finder, making file management smooth and familiar.
+## Handle missing files and recover recent items
 
----
+A manually added file whose original disappears can remain on the shelf with a grey icon and red question mark. Check whether its drive is mounted, its cloud contents are available or the original has moved. Restore the file or remove the stale reference yourself. Automatic folder sources and Recents manage missing entries differently.
 
-### Handling Non-Existent Files
+A refresh rechecks shelf content and layout; it is not a backup restore. Dockside’s recent-item history and undo can help recover a recently removed shelf entry, but they do not recreate a deleted original. If a file exists again yet stays unavailable in Dockside, include the steps in a [support report](/report-a-dockside-bug).
 
-Sometimes a file listed in Dockside is deleted from the disk. When this happens:
+## Save a useful setup and get help when needed
 
-- **Auto Cleanup:** Hover over the file, and Dockside will automatically delete it from the list when they have been deleted from the source.
-- **Manual Cleanup:** Use the refresh icon to remove any non-existent files or empty quick notes from Dockside.
+Once you have a setup that works, use **Saved Profiles** to review the available profile and import/export controls before making a larger configuration change. A configuration backup and a file backup solve different problems; keep your normal backup system for the actual documents.
 
-![No file](/non-exist-file.png)
+For a problem, start with a restart and **General → Permissions**, then capture the issue. If the developer asks for traces, enable logging in the red **Advanced → Diagnostics** section, reproduce the issue, save the debug ZIP, review it and email it. The [shareable troubleshooting checklist](/report-a-dockside-bug) includes a report template and the [logging guide](/enabling-advanced-logging) has the detailed steps.
 
----
+## Licence and privacy
 
-### Recently Added Files
+The full app has a **14-day free trial**. A **$5.99 USD lifetime licence** covers up to **three Macs**, with updates and support included. Moving to a new Mac does not require manually deregistering the old device; licence transfer is handled automatically.
 
-Dockside keeps track of recently added files and recently created notes, making it easy for you to quickly add them back if needed.
+Core shelf files and data stay on your Mac, and the shelf works offline after activation. Licence checks, updates and optional integrations have their own network activity. An automation that uses another service follows that service’s behaviour.
 
-- **Recent Files:** Files that are already in Dockside will appear greyed out in the recently added list.
-- **Recent Quick Notes:** Dockside also tracks your recently created quick notes for easy reference.
+<ArticleCallout title="Sharing diagnostics is a separate choice">
+  Download Debug Log saves a local ZIP; it does not upload or email that archive. Review it before sharing because it
+  can include settings paths, configured automations and crash context. The separate Send Crash Report to Developer
+  option can send crash reports through Sentry when enabled. See the [logging guide](/enabling-advanced-logging) and
+  [privacy policy](/privacy).
+</ArticleCallout>
 
-You can also go to the directory where these files are stored and managed by Dockside using the menu option.
-
-![Recent files](/recentfiles.png)
-
----
-
-### Customise
-
-Dockside offers several customisation options to fit your workflow:
-
-- **Styles & Appearance**: Change the appearance of the file shelf to suit your aesthetic preferences.
-- **Resize and Auto-hide**: You can activate sensitive mode to react dynamically to the Dock changes to allow Dockside to adjust to the available space. Optionally, you can enable auto-hide option to hide away the Dockside.
-  ![Styles](/ThemeSetting.png)
-  ![Styles](/Themes3.gif)
-
----
-
-### Advanced Options
-
-Dockside offers several advanced settings to fine-tune how it behaves on your Mac:
-
-- **Disable Desktop Features:** If macOS desktop features (like dragging icons) interfere with Dockside, you can disable these interactions from the advanced settings menu.
-- **Control Drag-and-Drop Behaviour:**
-  - Disable “Store only item references” if you prefer to store a copy of the item in Dockside. The location where this item is saved is also something you can specify using Files location, if you want this to be in the iCloud/OneDrive/DropBox - configure this in the settings.
-  - Enable or disable the "Remove items after dragging out" option based on your workflow.
-
-- **Enhanced Sizing Response:** Dockside will react to small changes in Dock size changes, make it more fluid in nature. This might be annoying at times, so by default it is turned off. To manually resize the Dockside for any changes in the Dock, just click or double-click the empty space of the Dockside.
-
-- **Ignore apps:** Dockside will automatically detect full screen apps and auto-hide when you are on it to keep your work distraction free. If there's an app that is registered in macOS as a full-screen app and is interfering with your workflow, identify such apps by looking through the running apps list with a [X] suffix (indicates that app is registered to be running in full screen mode) and add them to the ignore list, click 'Apply' and restart Dockside app.
-
-![Styles](/AdvancedSettings.png)
-
-These advanced settings give you full control over how Dockside integrates into your desktop experience.
-
----
-
-### Scripting/Automation and Third-party Apps
-
-[Check out our page on this](/integrations)
-
----
-
-<h3 id="license-limitations">Licence Limitations</h3>
-
-Dockside allows activation on up to **three devices** at a time. If you need to use Dockside on another machine:
-
-- **Deactivation:** Simply deactivate Dockside on one machine before activating it on another.
-
----
-
-### Data Privacy
-
-Your privacy is our priority. Dockside is designed to operate locally on your machine, and we do not collect any data or usage statistics. Here’s what you need to know:
-
-- **No Data Collection:** Dockside does not track or send any of your data to external servers. All your files, folders, and notes remain entirely on your device.
-- **Licence Activation:** The only time Dockside connects to the internet is during licence activation. After activation, the app functions completely offline.
-
-You can trust that Dockside is built with privacy at its core. As an indie developer, I built Dockside with a focus on privacy and utility. I have no need for your data and no interest in collecting it—my goal is to provide a simple, efficient tool for managing your files while keeping your privacy intact.
-
-[Read our privacy policy](/privacy)
-
----
-
-We hope these tips help you get the most out of Dockside. For any further questions or assistance, feel free to reach out at **hachipoo.apps@gmail.com** or through our Discord Server.
+For questions, email [hachipoo.apps@gmail.com](mailto:hachipoo.apps@gmail.com), visit [support](/contact) or browse the [full feature directory](/features). The aim is a shelf that fits a real task; add the next capability when you have a use for it.

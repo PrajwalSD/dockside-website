@@ -12,14 +12,49 @@ const groups = [
     title: 'Help with Dockside',
     links: [
       {
+        title: 'Troubleshoot and report a bug',
+        detail: 'Restart, permissions, recordings and a reviewed debug ZIP.',
+        href: '/report-a-dockside-bug',
+        icon: 'tabler:bug',
+      },
+      {
+        title: 'Check macOS permissions',
+        detail: 'Review Accessibility and System Events access.',
+        href: '/dockside-permissions-mac',
+        icon: 'tabler:shield-check',
+      },
+      {
         title: 'Frequently asked questions',
         detail: 'Quick answers about trials, licences and the app.',
         href: '/dockside-app#FAQs',
         icon: 'tabler:help-circle',
       },
       {
-        title: 'Usage tips',
-        detail: 'Get more out of your shelves and workflows.',
+        title: 'Getting started',
+        detail: 'Build your first useful shelf workflow.',
+        href: '/getting-started-with-dockside',
+        icon: 'tabler:book',
+      },
+    ],
+  },
+  {
+    title: 'Make Dockside part of your day',
+    links: [
+      {
+        title: 'Drop zones and automation',
+        detail: 'Build a repeatable file workflow beside your Dock.',
+        href: '/automate-mac-file-workflows-dockside',
+        icon: 'tabler:bolt',
+      },
+      {
+        title: 'Search and preview files',
+        detail: 'Check shelf files and use optional Cling search.',
+        href: '/search-preview-files-dockside',
+        icon: 'tabler:search',
+      },
+      {
+        title: 'More usage tips',
+        detail: 'Explore shelf controls and keyboard shortcuts.',
         href: '/dockside-usage-tips',
         icon: 'tabler:book',
       },
@@ -74,8 +109,10 @@ const groups = [
           </li>
         </ul>
         <p>
-          Dockside also has a <a href="/enabling-advanced-logging">Debugging mode</a>. Enable it, reproduce the issue,
-          then email me the logs.
+          Start with the <a href="/report-a-dockside-bug">troubleshooting checklist</a>: restart Dockside, check
+          permissions, then capture the issue. If I ask for logs, <a href="/enabling-advanced-logging"
+            >record and download a debug ZIP</a
+          >, review it and email it to me.
         </p>
       </aside>
     </section>

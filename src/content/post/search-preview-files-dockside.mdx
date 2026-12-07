@@ -1,0 +1,114 @@
+---
+publishDate: 2026-12-07T00:00:00Z
+title: 'Search and preview Mac files without leaving Dockside'
+excerpt: 'Find shelf files, inspect supported previews and search your Mac with optional Cling integration. Learn the scopes, useful queries and file actions.'
+image: /cling-dockside-2.png
+category: Userguides
+author: Hachipoo Apps
+tags:
+  - dockside
+  - macOS
+  - productivity
+  - file search
+metadata:
+  title: 'Search and preview Mac files without leaving Dockside'
+  description: 'Find shelf files, inspect supported previews and search your Mac with optional Cling integration. Learn the scopes, useful queries and file actions.'
+  canonical: https://hachipoo.com/search-preview-files-dockside
+---
+
+Searching for a file is often only the first step. You still need to confirm it is the right version, inspect it and send it somewhere. Dockside brings those checks and actions into its shelf interface, so a quick file task does not require opening a separate Finder or search window just for staging.
+
+There are two distinct searches: **your Dockside shelf content**, and **On This Mac**, which uses the optional [Cling app](https://lowtechguys.com/cling/). You can use Dockside’s shelf search without installing Cling.
+
+## Search the content already on a shelf
+
+Use the shelf’s magnifying-glass control to open search. Choose the relevant shelf scope, such as **Files** or **Clipboard**, and enter part of the item’s name or the query supported by that scope. Start here when you know the item is already in Dockside.
+
+If you cannot find it, check the selected scope before changing the query. A shelf filter is not a search of every file on your Mac, and a widget or media source is not a collection of searchable file results.
+
+## Search beyond the shelf with Cling
+
+For **On This Mac** search, install Cling separately and let it build its index. When Cling is available, Dockside uses that index from the On This Mac tab without a separate connection step. Cling currently requires **macOS 14 or later**; Dockside itself supports macOS 13 or later. Check [Cling’s current requirements and indexed locations](https://lowtechguys.com/cling/) for its own free and paid capabilities.
+
+1. Open Dockside’s shelf search.
+2. Select **On This Mac**.
+3. Type a partial filename or narrow the query with an operator.
+4. Select a result and inspect the preview.
+5. Choose the file action you need from the same window.
+
+<figure>
+  <img
+    src="/cling-dockside.png"
+    alt="Dockside search with On This Mac selected and guidance for Cling-powered file search"
+    width="2190"
+    height="1696"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>On This Mac searches Cling’s index rather than only the files currently held on the shelf.</figcaption>
+</figure>
+
+## Narrow a broad file search
+
+A few query patterns are useful when you remember more than the exact filename:
+
+| Query                  | Use it for                                        |
+| ---------------------- | ------------------------------------------------- |
+| `.pdf`                 | Limit the search to PDF files.                    |
+| `in:Documents`         | Narrow by a folder name.                          |
+| `!draft`               | Exclude a word from the results.                  |
+| `proposal .pdf !draft` | Combine a name fragment, extension and exclusion. |
+
+These examples apply to Cling-powered search. Start with a broad partial name, then add one constraint at a time; a very narrow query can hide the file you are trying to find. Results depend on the locations Cling has indexed and can access.
+
+## Preview a result, then take the next action
+
+Selecting a result lets you check its contents before opening the editing app. The results window provides actions such as **Open With**, **Finder**, **Copy**, **Share** and **Email**. Choose Finder when you need the containing folder; choose Open With when you want to work on the file in an application.
+
+<figure>
+  <img
+    src="/cling-dockside-2.png"
+    alt="Dockside On This Mac results showing filenames, paths, modified dates, a selected file preview and Open With, Finder, Copy, Share and Email controls"
+    width="2190"
+    height="1670"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>
+    The result list, preview and file actions sit together. You can confirm the item before handing it to another app.
+  </figcaption>
+</figure>
+
+For example, search for a proposal PDF, check its name and preview, then use Share or drag it into the destination that accepts it. Review the destination and attachment before sending. Finding and inspecting a file can stay within Dockside; full editing still opens the application responsible for that format.
+
+## Use shelf hover previews for quick checks
+
+You do not need to start a search for an item already visible on the shelf. Hover over it to inspect a supported preview. Images, PDFs, supported Office documents, text, videos and links have different preview behaviour; availability depends on the type and the preview support installed on your Mac.
+
+For supported longer documents, keep the pointer over the item and scroll to inspect more content. Use the Quick Look control or the shortcut shown in **Settings → Shortcuts** when you want a larger view. A folder can be browsed to reach a nested item instead of repeatedly opening Finder windows just to locate it.
+
+<figure>
+  <img
+    src="/recordings/settings/settings-07.webp"
+    alt="Dockside Customisation settings for hover action buttons, previews, thumbnails and appearance"
+    width="2200"
+    height="1355"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>
+    Customisation contains the preview and hover controls. Adjust them to match how you inspect files.
+  </figcaption>
+</figure>
+
+If a preview feels too eager or is not appearing, review its enabled options and delay rather than repeatedly moving the pointer in and out. For a cloud-only item, check that its contents are available locally before expecting a full preview.
+
+## Why is a file missing from On This Mac?
+
+First confirm the file exists in Finder. Then check the search scope, simplify the query and review whether Cling includes that location in its index. A connected drive, cloud download or recently created file may need attention in Cling before it can appear in its results. Dockside’s Accessibility permission is not a switch that adds folders to Cling’s index.
+
+If a file appears in Cling but not in Dockside with the same query, report the query and the differing result using a harmless sample where possible. Include the Dockside, Cling and macOS versions. The [support checklist](/report-a-dockside-bug) explains screenshots and focused debug logging.
+
+## Make it part of a real workflow
+
+Try the full sequence with one recurring task: find a recent document, inspect it, then copy or share it. If you repeatedly perform the same follow-up action, a [drop zone or automation](/automate-mac-file-workflows-dockside) may remove another step. If you are still deciding what belongs on each shelf, start with the [first-workflow guide](/getting-started-with-dockside).

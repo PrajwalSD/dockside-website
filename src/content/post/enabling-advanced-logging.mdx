@@ -1,32 +1,96 @@
 ---
 publishDate: 2024-12-24T18:33:01Z
-updateDate: 2026-12-03T00:00:00Z
-title: Enable Advanced Logging in Dockside
-excerpt: 'Enable advanced logging from Dockside’s red Diagnostics section and download a debug log to share with the developer.'
-image: /recordings/settings/settings-09.webp
+updateDate: 2026-12-07T00:00:00Z
+title: 'How to enable advanced logging and share Dockside debug logs'
+excerpt: 'Enable logging, reproduce the issue, then save and review a local debug ZIP before emailing the developer. Includes current Diagnostics screenshots.'
+image: /guides/dockside-diagnostics.webp
 category: Userguides
+author: Hachipoo Apps
 tags:
   - dockside
   - knowledgeBaseArticles
+  - troubleshooting
 metadata:
+  title: 'How to enable advanced logging and share Dockside debug logs'
+  description: 'Enable logging, reproduce the issue, then save and review a local debug ZIP before emailing the developer. Includes current Diagnostics screenshots.'
   canonical: https://hachipoo.com/enabling-advanced-logging
 ---
 
-## When to use advanced logging
+import ArticleCallout from '~/components/blog/ArticleCallout.astro';
 
-Advanced logging helps the developer investigate problems in Dockside. Enable it only when requested, as recording detailed logs may affect app performance.
+Advanced logging records detailed diagnostic events locally so Dockside’s developer can investigate an issue. The useful sequence is **enable logging → reproduce the problem → download the ZIP → review it → email it**. Downloading the debug ZIP does not send it anywhere.
 
-## Enable advanced logging
+If you have not contacted support yet, start with the [restart, permissions and bug-report checklist](/report-a-dockside-bug). Logging is normally a focused troubleshooting step requested by the developer; detailed recording can affect performance, so leave it off during ordinary use.
 
-1. Open Dockside’s **Settings** and select **Advanced** in the sidebar.
-2. Find the red **Diagnostics** section.
-3. Turn on **Enable Advanced Logging**.
-4. Repeat the steps that cause the problem so Dockside can record what happens.
+## 1. Enable Advanced Logging
 
-![Dockside Advanced settings, showing Enable Advanced Logging and Download Debug Log in the red Diagnostics section](/recordings/settings/settings-09.webp)
+1. Open Dockside’s **Settings** from its menu bar menu.
+2. Select **Advanced** in the sidebar.
+3. Scroll to the red **Diagnostics** section.
+4. Turn on **Enable Advanced Logging**.
 
-## Download and share the debug log
+<figure>
+  <img
+    src="/guides/dockside-diagnostics.webp"
+    alt="Dockside Advanced settings showing the red Diagnostics section, Enable Advanced Logging toggle and Download Debug Log button"
+    width="2960"
+    height="1800"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>
+    The red Diagnostics section contains local logging and export controls. Crash reporting has its own separate switch.
+  </figcaption>
+</figure>
 
-In the same red **Diagnostics** section, click **Download Debug Log**. Share the downloaded ZIP file with the developer when requested, and turn advanced logging off when you have finished troubleshooting.
+## 2. Reproduce the problem while logging is on
 
-Logs are created locally and may contain personal, behavioural or machine-specific information. Review the archive before sharing it directly with the developer.
+Repeat the actions that cause the issue. For example, perform the same drag, open the same preview, switch to the same full-screen app or repeat the display change that made the shelf move incorrectly. Recording only normal activity will not necessarily capture the problem.
+
+Note the approximate time and your time zone, and keep the steps short enough to describe in your report. If possible, use a harmless sample file that behaves the same way. If the issue only happens occasionally, leave logging enabled for the focused test and download the log soon after it occurs.
+
+A screenshot or short video complements the trace: it shows the visible result, while the log helps explain what Dockside was doing. Follow the [screen capture steps](/report-a-dockside-bug#3-send-a-screenshot-or-a-short-recording) if you need help recording it.
+
+## 3. Download the debug ZIP
+
+Return to **Settings → Advanced → Diagnostics** and click **Download Debug Log**. Choose a location in the save dialogue and save the ZIP, normally named `dockside_debugging_for_developer.zip`.
+
+The export can include the diagnostic log, settings exports and recent Dockside crash reports when available. The settings backup helps the developer understand the shelf configuration involved in the problem. Exporting does not require enabling the separate automatic crash-reporting switch.
+
+### If no debug log is found
+
+Turn on **Enable Advanced Logging**, reproduce the issue again, then retry the download. If you still cannot export, send the error message or a screenshot along with the report. A problem can be reported without a ZIP.
+
+### If Dockside crashes during the test
+
+Reopen your usual copy of Dockside and try downloading the log before running lots of unrelated steps. Include when the crash happened and what immediately preceded it. If the app will not reopen, email the symptom and any recording you have; you do not need to reset your configuration just to make a report.
+
+## 4. Review the archive before sharing
+
+The manual debug ZIP is created on your Mac. **Nothing is uploaded or emailed by the Download Debug Log action.** You choose whether to attach it to a support email.
+
+<ArticleCallout title="Local export and privacy">
+  Please do not treat the complete ZIP as completely anonymous. Settings may contain folder paths and configured
+  automations, and diagnostic or crash reports can contain contextual information. Licence and trial data are excluded
+  from the portable settings backup. Open the ZIP and review its contents before sharing it privately with the
+  developer.
+</ArticleCallout>
+
+If you are not comfortable sharing something in the archive, mention that in your email so we can agree a smaller reproduction or another way to investigate. Do not post the archive publicly.
+
+**Send Crash Report to Developer** is a separate Diagnostics option. When enabled, it can automatically send crash reports through Sentry, including technical device information. This is different from the manually saved debug ZIP and is not required for the email process above.
+
+## 5. Email the report and turn logging off
+
+Email the reviewed ZIP to [hachipoo.apps@gmail.com](mailto:hachipoo.apps@gmail.com?subject=Dockside%20debug%20log), ideally in the existing support conversation. Include:
+
+- Your Dockside and macOS versions.
+- What you expected and what actually happened.
+- The steps you repeated while logging was enabled.
+- The approximate time of the problem and your time zone.
+- Whether a restart helped and whether both permissions are allowed.
+- A screenshot or short recording when useful.
+
+The [bug-report template](/report-a-dockside-bug#copy-this-report-template) collects these details in one message.
+
+After the export, check that **Enable Advanced Logging** is off. Current versions turn it off after successfully saving the ZIP. If you cancelled the save dialogue, are using an older version or no longer need to record the issue, switch it off yourself. Keep the reviewed ZIP until your support conversation is resolved.

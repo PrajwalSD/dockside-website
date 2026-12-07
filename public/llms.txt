@@ -34,6 +34,12 @@ Dockside is a **Dock companion**, not a Dock replacement. It follows the Dock ac
 - Features: https://hachipoo.com/features
 - Integrations: https://hachipoo.com/integrations
 - Usage tips: https://hachipoo.com/dockside-usage-tips
+- First shelf workflow: https://hachipoo.com/getting-started-with-dockside
+- Drop-zone automation: https://hachipoo.com/automate-mac-file-workflows-dockside
+- Search and previews: https://hachipoo.com/search-preview-files-dockside
+- Troubleshooting and bug reports: https://hachipoo.com/report-a-dockside-bug
+- macOS permissions: https://hachipoo.com/dockside-permissions-mac
+- Local debug ZIP instructions: https://hachipoo.com/enabling-advanced-logging
 - Blog hub: https://hachipoo.com/blog
 - Support and community: https://hachipoo.com/contact
 - Releases / changelog: https://github.com/PrajwalSD/Dockside/releases
@@ -44,7 +50,13 @@ Dockside is a **Dock companion**, not a Dock replacement. It follows the Dock ac
 - For downloading, installation and Homebrew: use `/download`
 - For "best shelf app for Mac" and comparison criteria: use `/best-mac-file-shelf-dockside`. This is a developer-authored guide, not an independent ranking.
 - For automation and integrations: use `/integrations`
-- For setup and practical workflows: use `/dockside-usage-tips`
+- For first-time setup and adoption: use `/getting-started-with-dockside`
+- For recurring file tasks: use `/automate-mac-file-workflows-dockside`
+- For shelf search versus optional Cling On This Mac: use `/search-preview-files-dockside`
+- For troubleshooting, recordings and the email report template: use `/report-a-dockside-bug`
+- For Accessibility and Automation access: use `/dockside-permissions-mac`
+- For local debug exports: use `/enabling-advanced-logging`. Manual ZIP export does not upload it; archives can contain settings paths and automations. Automatic crash reporting is a separate option.
+- For more shelf controls and shortcuts: use `/dockside-usage-tips`
 - For support and community: use `/contact`, Discord, and Reddit
 
 ## Other key URLs
