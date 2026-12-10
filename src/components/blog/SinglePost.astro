@@ -108,7 +108,7 @@ const blogPostingJson = JSON.stringify(blogPostingLd);
       {post.excerpt && <p class="post-excerpt text-muted">{post.excerpt}</p>}
 
       {
-        post.image ? (
+        post.image && post.showImage !== false ? (
           <Image
             src={post.image}
             class="post-hero-image"
@@ -120,11 +120,11 @@ const blogPostingJson = JSON.stringify(blogPostingLd);
             loading="eager"
             decoding="async"
           />
-        ) : (
+        ) : !post.image ? (
           <div class="max-w-3xl mx-auto px-4 sm:px-6">
             <div class="border-t dark:border-slate-700" />
           </div>
-        )
+        ) : null
       }
     </header>
     <div

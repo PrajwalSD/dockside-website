@@ -24,6 +24,8 @@ export interface Post {
   previewExcerpt?: string;
   /**  */
   image?: ImageMetadata | string;
+  /** Show the cover image above the article body. Defaults to true. */
+  showImage?: boolean;
 
   /**  */
   category?: Taxonomy;

@@ -51,6 +51,7 @@ const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> =
     title,
     excerpt,
     image,
+    showImage = true,
     tags: rawTags = [],
     category: rawCategory,
     author,
@@ -86,6 +87,7 @@ const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> =
     excerpt: excerpt,
     previewExcerpt: excerpt?.trim() || remarkPluginFrontmatter?.openingExcerpt,
     image: image,
+    showImage,
 
     category: category,
     tags: tags,

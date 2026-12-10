@@ -1,0 +1,103 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  id: string;
+  title: string;
+  group?: string;
+}
+
+const { id, title, group } = Astro.props;
+---
+
+<details id={id} name={group} class="article-disclosure">
+  <summary>
+    <span>{title}</span>
+    <Icon name="tabler:chevron-down" aria-hidden="true" />
+  </summary>
+  <div class="article-disclosure-content"><slot /></div>
+</details>
+
+<script>
+  function openLinkedDisclosure() {
+    let id: string;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch {
+      return;
+    }
+    const target = id ? document.getElementById(id) : null;
+    if (!target?.closest('.article-disclosure')) return;
+
+    const parents: HTMLDetailsElement[] = [];
+    for (let element: HTMLElement | null = target; element; element = element.parentElement) {
+      if (element instanceof HTMLDetailsElement) parents.unshift(element);
+    }
+    parents.forEach((element) => (element.open = true));
+    requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  }
+
+  openLinkedDisclosure();
+  document.addEventListener('astro:page-load', openLinkedDisclosure);
+  window.addEventListener('hashchange', openLinkedDisclosure);
+</script>
+
+<style>
+  .article-disclosure {
+    margin: 0;
+    border-top: 1px solid var(--site-line);
+    scroll-margin-top: 8rem;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    min-height: 64px;
+    padding-block: 1rem;
+    list-style: none;
+    cursor: pointer;
+    color: var(--aw-color-text-heading);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover {
+    color: var(--site-link);
+  }
+  summary:focus-visible {
+    outline: 2px solid var(--site-link);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+  summary :global(svg) {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: var(--site-link);
+  }
+  details[open] > summary :global(svg) {
+    transform: rotate(180deg);
+  }
+  .article-disclosure-content {
+    padding-bottom: 1.25rem;
+    min-width: 0;
+  }
+  .article-disclosure-content > :global(:first-child) {
+    margin-top: 0;
+  }
+  .article-disclosure-content > :global(:last-child) {
+    margin-bottom: 0;
+  }
+  .article-disclosure-content :global(.article-disclosure) {
+    margin-block: 1rem;
+  }
+  .article-disclosure-content :global(.article-disclosure summary) {
+    font-size: 1rem;
+    min-height: 48px;
+    padding-block: 0.75rem;
+  }
+</style>

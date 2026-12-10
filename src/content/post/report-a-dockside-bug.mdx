@@ -1,9 +1,10 @@
 ---
 publishDate: 2026-12-07T00:00:00Z
 updateDate: 2026-12-10T00:00:00Z
-title: 'Dockside not working or not responding? How to report a bug'
-excerpt: 'Dockside frozen, not responding or failing to quit? Save an Activity Monitor sample, check permissions and collect debug logs for a useful bug report.'
+title: 'Help with Dockside'
+excerpt: 'Find your issue below and try its short checklist. Still stuck? You can email me without collecting logs.'
 image: /guides/dockside-diagnostics-clean.webp
+showImage: false
 category: Userguides
 author: Hachipoo Apps
 tags:
@@ -11,31 +12,20 @@ tags:
   - macOS
   - troubleshooting
 metadata:
-  title: 'Dockside not working or not responding? How to report a bug'
-  description: 'Dockside frozen, not responding or failing to quit? Save an Activity Monitor sample, check permissions and collect debug logs for a useful bug report.'
+  title: 'Dockside troubleshooting: not working, frozen or missing?'
+  description: 'Fix common Dockside problems: freezes, crashes, missing shelves, drag and drop, permissions and search. Short checklists and a simple way to get support.'
   canonical: https://hachipoo.com/report-a-dockside-bug
 ---
 
-import ArticleCallout from '~/components/blog/ArticleCallout.astro';
+import ArticleDisclosure from '~/components/blog/ArticleDisclosure.astro';
 
-If Dockside is not behaving as expected, this guide helps you collect the details I need to investigate. **If the app is frozen or macOS says Dockside failed to quit, try to save an Activity Monitor process sample while it is still stuck, before restarting or force quitting.** For other issues, start with a restart and a permissions check, then capture the problem with a short recording and a debug log **while you reproduce it**. You can send everything directly to me at [hachipoo.apps@gmail.com](mailto:hachipoo.apps@gmail.com?subject=Dockside%20bug%20report).
+<span id="1-restart-dockside-and-test-the-same-steps" />
 
-I’m Prajwal, Dockside’s developer. This is the checklist I use in support, collected in one place so you can work through it without waiting for several rounds of email.
+## What’s happening?
 
-## The quick checklist
+<ArticleDisclosure id="dockside-not-responding-or-failed-to-quit" title="Dockside is frozen or won’t quit" group="dockside-issues">
 
-1. **Is Dockside frozen or failing to quit?** Follow the [process sample steps below](#dockside-not-responding-or-failed-to-quit) while it is still unresponsive, if possible.
-2. **Does restarting Dockside help?** Note whether it fixes the issue temporarily or completely.
-3. **Are permissions allowed?** Check **Settings → General → Permissions**.
-4. **Can you show the problem?** Take a screenshot or a short screen recording.
-5. **Can you reproduce it with logging on?** Enable advanced logging when requested, repeat the issue, then download the ZIP.
-6. **Send the context and reviewed files by email.** Include your Dockside/macOS versions, exact steps and the result you expected. For a freeze, attach the saved process sample if you have one.
-
-You can report a problem even if you cannot collect logs. Please send what you have rather than abandoning the report.
-
-## Dockside not responding or failed to quit
-
-Use these steps if Dockside stops responding, shows a spinning beachball, or macOS displays **“Dockside” failed to quit and is not responding** during a restart, shutdown or logout. The warning tells us macOS could not finish quitting Dockside; it does not identify the cause on its own.
+This includes a spinning beachball or a **“Dockside” failed to quit and is not responding** warning during a restart.
 
 <figure>
   <img
@@ -47,181 +37,142 @@ Use these steps if Dockside stops responding, shows a spinning beachball, or mac
     loading="lazy"
     decoding="async"
   />
-  <figcaption>
-    If you can, choose Cancel and collect a process sample while Dockside is still unresponsive. Continue force quits
-    Dockside so the restart can proceed.
-  </figcaption>
 </figure>
 
-### Save an Activity Monitor process sample before force quitting
+1. If you see this warning, choose **Cancel** if you can.
+2. If possible, save a process sample using the optional steps below **before force quitting**. You can skip this if you need to get back to work.
+3. To close the stuck app, open **Activity Monitor**, select **Dockside**, click **Stop (×)** and choose **Force Quit**. Then reopen Dockside or retry your restart. Force quitting can lose unsaved edits. **Continue** in the warning also force quits Dockside so the restart can proceed.
 
-A process sample records what Dockside is doing over a short period. It can help investigate a hang even when Dockside’s Settings window will not open and advanced logging was not enabled.
+<ArticleDisclosure id="save-an-activity-monitor-process-sample-before-force-quitting" title="Optional: save a process sample before force quitting">
 
-1. If the warning appears during a restart, shutdown or logout, choose **Cancel** to return to your Mac, if possible. If Dockside is frozen during ordinary use, leave it running for the next steps.
-2. Open **Activity Monitor** from **Applications → Utilities**, or find it with Spotlight (**Command–Space**).
-3. Search for **Dockside** and select its main process in the list. It may be marked **Not Responding**. If you cannot find it, choose **View → All Processes** and search again.
-4. Open the **More (…)** menu in Activity Monitor’s toolbar and choose **Sample Process**.
-5. Wait for the sample to finish, then use **Save…** in the sample window to save the text report. A name such as `Dockside-process-sample.txt` makes it easy to identify.
-6. Review the report, then attach it privately to your support email. Note the approximate time, your time zone and whether Dockside was still frozen when you captured it.
+This helps investigate a freeze, even if Dockside’s Settings will not open.
 
-Apple’s [Activity Monitor diagnostics guide](https://support.apple.com/guide/activity-monitor/run-system-diagnostics-actmntr2225/mac) explains the Sample Process option. A sample captured after reopening Dockside shows a new session; it cannot capture the earlier hang. If Dockside recovers before sampling finishes, mention that too.
+1. Open **Activity Monitor** from **Applications → Utilities**, or find it with **Command–Space**.
+2. Search for **Dockside** and select its main process. If it is missing, choose **View → All Processes**.
+3. Open the toolbar’s **More (…)** menu and choose **Sample Process**.
+4. When it finishes, click **Save…** and save the text report.
+5. Review it, then attach it privately to your support email. It may contain file paths and device details.
 
-**After saving the sample, you can recover normally.** If Dockside remains stuck, select it in **Activity Monitor**, click the toolbar’s **Stop (×)** button and choose **Force Quit**, then reopen your usual installed copy or retry your restart. Force quitting can lose unsaved edits, so save other work where possible. If you need to restart immediately, you can use **Continue** in the warning; collecting a sample is helpful, but it is not a requirement for support.
+Capture the sample while Dockside is still stuck. A sample taken after reopening the app cannot show the earlier freeze. See [Apple’s Activity Monitor guide](https://support.apple.com/guide/activity-monitor/run-system-diagnostics-actmntr2225/mac) for more help.
 
-### Include what happened before the freeze
+</ArticleDisclosure>
 
-Please tell me:
+**Still happening?** [Email me](#still-need-help) whether this has happened before, whether Dockside was working normally before it froze, and whether force quitting let your Mac restart. Attach the warning screenshot and process sample if available.
 
-- Has this happened once or more than once? Does it happen every time you quit or restart?
-- Was Dockside working normally beforehand, or had a shelf, preview or Settings already stopped responding?
-- Did it happen during normal use, after waking the Mac, when quitting Dockside, or during restart, shutdown or logout?
-- What were you doing just before it happened—for example, dragging a file, opening a folder or preview, running an automation, switching Spaces or changing displays?
-- Does reopening Dockside help, and can the Mac restart normally after Dockside has been force quit?
+</ArticleDisclosure>
 
-A process sample complements the debug ZIP below. If I ask you to reproduce the issue with advanced logging, enable it **before** the next test. If Dockside freezes again, save a process sample while it is stuck; after recovering and reopening the app, try **Download Debug Log** before doing lots of unrelated work. If Settings or the export will not open, send the sample and the details you have—do not reset your configuration just to complete the report.
+<ArticleDisclosure id="dockside-keeps-closing-or-wont-open" title="Dockside keeps closing or won’t open" group="dockside-issues">
 
-Process samples can contain technical device details and file paths. Review them before sharing, just as you would a debug ZIP, and avoid posting them publicly.
+1. Reopen your usual installed copy of Dockside. If it opens, check **Settings → General → Updates**.
+2. If it still will not open, save your work, restart your Mac and try again.
+3. If the problem returns, [email me](#still-need-help) what happened just before it closed and whether it closes immediately or after a particular action. Include any error message.
 
-## 1. Restart Dockside and test the same steps
+You do not need to reinstall Dockside or reset your settings before asking for help. If I need a debug log, I’ll guide you through it.
 
-Save any text you are currently editing. Use Dockside’s menu bar menu to **Quit** the app, then reopen your usual installed copy. Hiding the shelves or closing Settings does not quit the app.
+</ArticleDisclosure>
 
-Repeat the same action that failed. Tell me whether the issue disappeared, returned after a particular action, or stayed unchanged. “A restart fixes it until I change displays” is much more useful than just “restart helped”.
+<ArticleDisclosure id="a-shelf-is-missing-or-in-the-wrong-place" title="A shelf is missing or in the wrong place" group="dockside-issues">
 
-If you can still see the issue before restarting, capture a screenshot first. If the app is completely unresponsive, try the [Activity Monitor sample steps above](#dockside-not-responding-or-failed-to-quit) first, then recover normally; you do not need to keep it stuck just to finish this checklist.
+1. Move your pointer to the screen edge where the shelf normally lives. It may be hidden automatically.
+2. Check your shelf’s position and display in **Settings → General**, and its hiding options in **Dock Behaviours**. Check **Settings → Shortcuts** for your shelf-reveal shortcut.
+3. If the settings look right, save any edits, quit Dockside from its menu bar menu and reopen it. For problems with a full-screen app or a particular window, use the [full-screen and auto-hide guide](/dockside-and-full-screen-apps).
 
-Open **Settings → Help & Support** to find your Dockside version. For macOS, choose **Apple menu → About This Mac**. Include the actual version numbers rather than “latest”, because releases and updates can differ between Macs.
+**Still missing or misplaced?** [Email me](#still-need-help) which shelf is affected, your number of displays and Dock position, and whether it follows waking, changing displays or switching Spaces. A screenshot showing the Dock and screen edge helps.
 
-## 2. Check Accessibility and Automation permissions
+</ArticleDisclosure>
 
-Open **Dockside Settings → General**, scroll to **Permissions**, and check these two rows:
+<ArticleDisclosure id="2-check-accessibility-and-automation-permissions" title="Dragging, dropping or a file action isn’t working" group="dockside-issues">
 
-- **Accessibility**
-- **Automation — System Events**
-
-The screenshot below shows both as **Allowed**. If a row says **Access required**, use its **Open Settings** button to review Dockside’s access in macOS. If Automation says **Not checked**, it has not been confirmed in that view; check the macOS panel rather than assuming access was denied.
+1. Open **Dockside Settings → General → Permissions**. Check **Accessibility** and **Automation — System Events**.
+2. If a row says **Access required**, click **Open Settings** and review Dockside’s access. Reopen Dockside if macOS asks. **Not checked** does not necessarily mean permission was denied; use the [permissions guide](/dockside-permissions-mac) to check.
+3. Retry with a harmless local file. If an action uses another app or a Shortcut, check that it works in that app too.
 
 <figure>
   <img
     src="/guides/dockside-permissions-clean.webp"
-    alt="Dockside Permissions card with Accessibility and Automation — System Events both showing Allowed and individual Open Settings buttons"
+    alt="Dockside Permissions card with Accessibility and Automation — System Events both showing Allowed"
     width="2352"
     height="300"
     loading="lazy"
     decoding="async"
   />
-  <figcaption>
-    General → Permissions is the first place to check. Open Settings takes you to the relevant macOS permission panel.
-  </figcaption>
+  <figcaption>Both permissions are Allowed in this example. Use Open Settings to check access on your Mac.</figcaption>
 </figure>
 
-Follow the [step-by-step Dockside permissions guide](/dockside-permissions-mac) if you need help with the macOS panels. After granting access, reopen Dockside if macOS asks you to, then retry the original action. Permission resets are a later troubleshooting step, not the first thing to try.
+**Still not working?** [Email me](#still-need-help) which file action failed, the apps involved and what happened instead. A short recording is useful for drag-and-drop issues. You do not need to reset permissions unless I ask you to.
 
-## 3. Send a screenshot or a short recording
+</ArticleDisclosure>
 
-A screenshot is useful for the wrong layout, an error message or a misplaced shelf. A video is better for dragging, flickering, hover previews, disappearing shelves or an action that works only sometimes.
+<ArticleDisclosure id="search-or-previews-arent-working" title="Search results or file previews aren’t right" group="dockside-issues">
 
-For a screenshot, press **Shift–Command–4** and select the relevant area. For a recording, press **Shift–Command–5**, choose **Record Selected Portion**, include the shelf and the app involved, and record the shortest sequence that shows the problem. Stop using the recording control in the menu bar. See [Apple’s screen capture instructions](https://support.apple.com/en-gb/guide/mac-help/mh26782/mac) for more options.
+1. **Missing search result?** Check the selected search scope. Shelf search finds items already in Dockside; **On This Mac** uses the optional **Cling** app and its indexed locations.
+2. **On This Mac cannot find a file?** Try the same query in Cling. If it is missing there too, check Cling’s indexed locations first.
+3. **Preview missing?** Check the preview options in **Settings → Customisation** and confirm the file is downloaded locally. Preview support varies by file type.
 
-Show the action just before the failure as well as the result. For positioning problems, include the Dock and enough of the display to see how the shelf is placed. Hide unrelated documents, notifications and private content before recording, then review the capture before attaching it.
+The [search and preview guide](/search-preview-files-dockside) has the full steps.
 
-## 4. Enable logging, then reproduce the issue
+**Still wrong?** [Email me](#still-need-help) the file type, selected search scope and what you expected to see. If Cling finds a file but Dockside does not, include the query and both app versions. Use a harmless example where possible.
 
-When I ask for a debug log, open **Settings → Advanced** and find the red **Diagnostics** section. Turn on **Enable Advanced Logging**, then repeat the steps that cause the issue. This order matters: enabling logging after the problem has already happened cannot recreate the missing trace.
+</ArticleDisclosure>
+
+## Still need help?
+
+I’m Prajwal, Dockside’s developer. [Email me at hachipoo.apps@gmail.com](mailto:hachipoo.apps@gmail.com?subject=Dockside%20help) with:
+
+- **What happened** and what you expected.
+- **How to trigger it**, and whether reopening Dockside helped.
+- **Your Dockside and macOS versions**. Find them in **Dockside Settings → Help & Support** and **Apple menu → About This Mac**.
+- **A screenshot or short recording**, if it helps show the issue.
+
+If you are not sure which issue to choose, just describe what you see. **You can ask for help without collecting logs or completing every step.**
+
+<ArticleDisclosure id="copy-this-report-template" title="Copy a short report template">
+
+```text
+What happened:
+What I expected:
+Steps to repeat it:
+Does reopening Dockside help?
+Dockside version / macOS version:
+Attachments, if available: screenshot, recording or process sample
+```
+
+For a freeze, also mention whether it happened during use, quitting or restarting, and whether it has happened before.
+
+</ArticleDisclosure>
+
+<ArticleDisclosure id="3-send-a-screenshot-or-a-short-recording" title="How to take a screenshot or recording">
+
+- **Screenshot:** press **Shift–Command–4** and select the relevant area.
+- **Recording:** press **Shift–Command–5**, choose **Record Selected Portion** and record a short example. Stop using the recording control in the menu bar.
+
+Include the action before the problem and its result. Hide unrelated private content and review the capture before sending. [Apple’s screen capture guide](https://support.apple.com/en-gb/guide/mac-help/mh26782/mac) explains the other options.
+
+</ArticleDisclosure>
+
+<ArticleDisclosure id="4-enable-logging-then-reproduce-the-issue" title="Only if requested: collect a debug log">
+
+Use this when I ask for more detail about an issue. You do not need it for your first email.
+
+1. Open **Settings → Advanced → Diagnostics**, the red section below.
+2. Turn on **Enable Advanced Logging**, then repeat the problem. Note the time and your time zone.
+3. Click **Download Debug Log**, save the ZIP, review it and email it privately to me. Check that logging is off afterwards; current versions turn it off after a successful export.
 
 <figure>
   <img
     src="/guides/dockside-diagnostics-clean.webp"
-    alt="Dockside Advanced settings with the red Diagnostics section, Enable Advanced Logging toggle and Download Debug Log button"
+    alt="Dockside Diagnostics settings with Enable Advanced Logging and Download Debug Log"
     width="2352"
     height="674"
     loading="lazy"
     decoding="async"
   />
-  <figcaption>
-    Enable Advanced Logging, repeat the problem, then choose Download Debug Log. Send Crash Report to Developer is a
-    separate option.
-  </figcaption>
 </figure>
 
-Make a note of the approximate time the problem happened and your time zone. If it involves waking the Mac, changing Spaces, full-screen apps or connecting a display, include that step in the reproduction. If it involves a file, a harmless sample file that fails the same way is ideal.
+<span id="5-save-review-and-email-the-debug-zip" />
 
-Detailed logging may affect performance, so keep the capture focused on the problem. For the complete process, including an unsuccessful export, use the [advanced logging guide](/enabling-advanced-logging).
+**The download saves a ZIP on your Mac; it does not upload or email it.** The archive can contain logs, settings, file paths, automations and recent crash reports, so review it before sharing. The separate **Send Crash Report to Developer** switch can send reports automatically; you do not need to enable it for this manual process.
 
-## 5. Save, review and email the debug ZIP
+If Dockside freezes, save a process sample before force quitting if you can, then try downloading the log after reopening. If Settings or the export will not open, send the information you already have. The [advanced logging guide](/enabling-advanced-logging) covers export problems and privacy in more detail.
 
-Click **Download Debug Log** in the same Diagnostics section and choose where to save the ZIP. The manual debug export is saved on your Mac; **the download button does not upload or email it**. You decide whether to share it.
-
-<ArticleCallout title="What is in the archive?">
-  The ZIP can include diagnostic logs, settings exports and recent Dockside crash reports when available. Settings may
-  contain folder paths and configured automations, so the complete archive should not be described as completely
-  anonymous. Licence and trial data are excluded from the portable settings backup. Open and review the archive before
-  sending it privately to the developer.
-</ArticleCallout>
-
-The separate **Send Crash Report to Developer** switch can automatically send crash reports through Sentry when enabled. You do not need to turn that switch on to download and email a debug ZIP.
-
-After saving, check that **Enable Advanced Logging** is off. Current versions switch it off after a successful export; turn it off yourself if you cancelled the export or are still on an older version.
-
-Email your report and the reviewed attachments to [hachipoo.apps@gmail.com](mailto:hachipoo.apps@gmail.com?subject=Dockside%20bug%20report). For freezes or quit failures, include your saved Activity Monitor sample if available. Please avoid attaching diagnostic archives or process samples to public bug reports. If a recording is too large for email, mention it in your message and we can agree a way to share it.
-
-## Copy this report template
-
-```text
-Subject: Dockside bug — [short description]
-
-Dockside version:
-macOS version:
-Mac model / Intel or Apple silicon:
-
-What I expected:
-What actually happened:
-
-Steps to reproduce:
-1.
-2.
-3.
-
-Does restarting Dockside help? For how long?
-Accessibility: Allowed / Access required
-Automation — System Events: Allowed / Access required / Not checked
-
-Display setup: number of displays, Dock position, auto-hide on/off
-Affected shelf: Left / Right / Drop Shelf / Grid Shelf
-Does it involve full-screen apps, Spaces, wake or a display change?
-Approximate time of the issue and time zone:
-
-For freezes or quit/restart problems:
-Did it happen during use, wake, quit, restart, shutdown or logout?
-How often has it happened, and was Dockside working normally beforehand?
-Can the Mac restart after force quitting Dockside?
-Process sample captured while Dockside was stuck: Yes / No / App recovered
-
-Attachments: screenshot/recording, reviewed process sample, debug ZIP if requested
-```
-
-## Common questions
-
-### What if I cannot reproduce it every time?
-
-Tell me what you were doing immediately before it happened and how often you see it. If logging was enabled when it occurred, download the log soon afterwards. A partial report with a clear recording is still useful.
-
-### What if I already clicked Continue, force quit or restarted?
-
-Send the warning screenshot and describe what happened, including whether Dockside had been working normally and whether it has happened before. The old process is gone, so a sample from a newly opened copy will not show that hang. If the issue happens again, try to save a sample before force quitting. You do not need to reproduce a disruptive restart problem just to submit a report.
-
-### What if Dockside is frozen and I cannot open Settings?
-
-Use Activity Monitor to sample Dockside instead; this does not require Dockside’s Settings or its logging switch. After recovering, try exporting any available debug log. If the app will not reopen or the export fails, email the sample, screenshot and reproduction details you have.
-
-### What if no debug log is found?
-
-Enable advanced logging, reproduce the issue again, then retry **Download Debug Log**. If exporting still fails, include a screenshot of the message in your email. You can send the report without a ZIP.
-
-### What if the shelves only disappear in full screen?
-
-Dockside has deliberate hiding and full-screen behaviour. Check the [full-screen app guide](/dockside-and-full-screen-apps) first, then describe the app and Space where the result differs from your settings.
-
-### Do I need to reinstall or reset everything first?
-
-No. Capture a process sample first if the app is stuck; otherwise start with restart, permissions and evidence. Keep your current configuration so I can understand the issue; I can suggest a targeted next step after reviewing your report.
+</ArticleDisclosure>
