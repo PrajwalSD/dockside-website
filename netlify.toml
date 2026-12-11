@@ -2,6 +2,10 @@
   publish = "dist"
   command = "npm run build"
 [[redirects]]
+  from = "/dockside-usage-guide"
+  to = "/dockside-usage-tips"
+  status = 301
+[[redirects]]
   from = "/api/development-status"
   to = "/.netlify/functions/development-status"
   status = 200
