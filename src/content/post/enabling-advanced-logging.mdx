@@ -1,6 +1,6 @@
 ---
 publishDate: 2024-12-24T18:33:01Z
-updateDate: 2026-12-07T00:00:00Z
+updateDate: 2026-12-12T00:00:00Z
 title: 'How to enable advanced logging and share Dockside debug logs'
 excerpt: 'Enable logging, reproduce the issue, then save and review a local debug ZIP before emailing the developer. Includes current Diagnostics screenshots.'
 image: /guides/dockside-diagnostics-clean.webp
@@ -21,6 +21,8 @@ import ArticleCallout from '~/components/blog/ArticleCallout.astro';
 Advanced logging records detailed diagnostic events locally so Dockside’s developer can investigate an issue. The useful sequence is **enable logging → reproduce the problem → download the ZIP → review it → email it**. Downloading the debug ZIP does not send it anywhere.
 
 If you have not contacted support yet, start with the [restart, permissions and bug-report checklist](/report-a-dockside-bug). Logging is normally a focused troubleshooting step requested by the developer; detailed recording can affect performance, so leave it off during ordinary use.
+
+**Dockside will not open or show its menu?** Use the [separate Terminal debugging guide](/dockside-debugging-terminal#enable-logging-with-terminal) to enable logging before launch and copy the raw log without opening Settings.
 
 ## 1. Enable Advanced Logging
 

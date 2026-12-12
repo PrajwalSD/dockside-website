@@ -1,0 +1,190 @@
+---
+publishDate: 2026-12-12T00:00:00Z
+title: 'Dockside won’t open? Enable debugging and export logs'
+excerpt: 'A step-by-step guide to collecting Dockside debug logs through Settings or Terminal, including when the app will not appear or stay open.'
+image: /guides/dockside-diagnostics-clean.webp
+showImage: false
+category: Userguides
+author: Hachipoo Apps
+tags:
+  - dockside
+  - macOS
+  - troubleshooting
+metadata:
+  title: 'Dockside Debug Logs: Settings & Terminal Troubleshooting'
+  description: 'Dockside not opening or showing? Enable advanced logging through the app or Terminal, reproduce the issue, export the log and turn debugging off afterwards.'
+  canonical: https://hachipoo.com/dockside-debugging-terminal
+---
+
+import ArticleCallout from '~/components/blog/ArticleCallout.astro';
+import ArticleDisclosure from '~/components/blog/ArticleDisclosure.astro';
+
+If Dockside will not appear, closes immediately or behaves unexpectedly, a debug log can help identify what happened. This guide explains how to **enable logging, repeat the problem, save the log and turn logging off**. It does not assume a particular cause or require you to reset your settings.
+
+**Choose the route that matches your situation:**
+
+- **Dockside’s menu or Settings opens:** [collect a debug ZIP in the app](#collect-logs-in-the-app).
+- **Dockside will not open, show its menu or stay running:** [enable logging with Terminal](#enable-logging-with-terminal).
+- **Dockside is frozen:** [save an Activity Monitor process sample first](/report-a-dockside-bug#save-an-activity-monitor-process-sample-before-force-quitting), if possible. Then use the Terminal route.
+
+A missing shelf does not necessarily mean the app has stopped. Open **Activity Monitor** with Command–Space and search for **Dockside**. If it is listed, the app is running; its shelves or menu may be hidden. The [missing-shelf checklist](/report-a-dockside-bug#a-shelf-is-missing-or-in-the-wrong-place) covers positioning and hiding settings.
+
+## Collect logs in the app
+
+### 1. Enable Advanced Logging
+
+Open **Dockside Settings → Advanced**, scroll to the red **Diagnostics** section and turn on **Enable Advanced Logging**. Alternatively, use **Dockside’s menu bar menu → Debugging → Enable Advanced Logging**.
+
+<figure>
+  <img
+    src="/guides/dockside-enable-logging.webp"
+    alt="Enable Advanced Logging toggle in Dockside’s red Diagnostics settings section"
+    width="2312"
+    height="190"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>
+    Turn on Enable Advanced Logging before repeating the problem. The screenshot shows the switch off.
+  </figcaption>
+</figure>
+
+### 2. Repeat the problem
+
+Repeat the same action that failed: launch Dockside, reveal the shelf, drag a file, open a preview or make the same display change. Note the approximate time and your time zone. Allow about **30 seconds after the attempt**, if possible, before collecting the log.
+
+If the problem is that Dockside never appears, trying to launch it is the reproduction step. A short screen recording or the exact error message can help explain what you saw.
+
+### 3. Download the ZIP
+
+Return to **Settings → Advanced → Diagnostics** and click **Download Debug Log**, or choose **Debugging → Download Debug Log** from the menu bar menu. Save the file somewhere easy to find, such as Downloads.
+
+<figure>
+  <img
+    src="/guides/dockside-export-debug-log.webp"
+    alt="Download Debug Log button beside Log Stream and Export Settings in Dockside Diagnostics"
+    width="2312"
+    height="110"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>Choose Download Debug Log to save the support ZIP. Export Settings is a different action.</figcaption>
+</figure>
+
+The default filename is **`dockside_debugging_for_developer.zip`**. It can contain the diagnostic log, settings exports and recent Dockside crash reports when available. Current versions turn advanced logging off after a successful save; check that the switch is off afterwards. Cancelling the save does not complete the export.
+
+If Settings or the download will not open, use the Terminal route below to copy the raw log instead.
+
+## Enable logging with Terminal
+
+This route sets the same logging preference before Dockside starts. It does not reinstall the app or clear its configuration.
+
+### 1. Close Dockside, then enable logging
+
+Save any notes or edits first. If Dockside is running, choose **Quit** from its menu. If its menu is unavailable, use **Activity Monitor → Dockside → Stop (×) → Quit**. If the app is frozen, collect a process sample if possible before using **Force Quit**, which can lose unsaved edits. Confirm that the main Dockside process has disappeared before continuing.
+
+Open **Terminal** from **Applications → Utilities**, or find it with Command–Space. Copy these two lines, paste them into Terminal and press Return:
+
+```sh
+defaults write com.hachipoo.Dockside debugModeKey -bool true
+open -a Dockside
+```
+
+The first command enables logging. The second asks macOS to open Dockside. These commands do not need `sudo` or an administrator password.
+
+If you have several copies of Dockside, open your usual installed copy from Finder after the first command instead. This helps avoid launching an older copy with different permissions. If Terminal says it cannot find Dockside, open the app from its actual location in Finder and keep the error message for your report.
+
+### 2. Try the failing action
+
+Try to launch or use Dockside as you normally would. Wait about **30 seconds after the attempt**, if possible. If the app exits immediately, you can still try copying the log it wrote before it closed. Logging cannot record an event that happened before it was enabled.
+
+### 3. Copy the log to Downloads
+
+For the default storage location, paste this block into Terminal and press Return:
+
+```sh
+dockside_export="$HOME/Downloads/Dockside-Debug-$(date +%Y%m%d-%H%M%S).log"
+cp "$HOME/Downloads/.Dockside/Logs/dockside_debugging_for_developer.log" "$dockside_export" &&
+open -R "$dockside_export"
+```
+
+Finder reveals the copied file in Downloads. Its name includes the date and time, for example **`Dockside-Debug-20261212-143000.log`**. This copies the raw text log; it does not create the app’s fuller diagnostic ZIP. The original log stays in place.
+
+To open the original folder manually, use **Finder → Go → Go to Folder…** (Shift–Command–G) and enter:
+
+```text
+~/Downloads/.Dockside/Logs
+```
+
+<ArticleDisclosure id="no-log-file-found" title="No such file or directory? Check the storage location">
+
+Downloads is the default for a new installation. If you changed Dockside’s files storage location, the log is under **`.Dockside/Logs` inside that selected folder** instead.
+
+If Settings opens, check the files storage location in **Advanced**. If it does not, this read-only command shows the saved selection:
+
+```sh
+defaults read com.hachipoo.Dockside filesDirectory
+```
+
+For **Desktop** or **Documents**, use `~/Desktop/.Dockside/Logs` or `~/Documents/.Dockside/Logs` in Finder’s Go to Folder dialogue. For a custom selection, check its saved path:
+
+```sh
+defaults read com.hachipoo.Dockside customFilesDirectory
+```
+
+Append `/.Dockside/Logs` to that path and look for `dockside_debugging_for_developer.log`. Copy the file to Downloads using Finder. A message that a preference “does not exist” means that key has not been saved; it is not itself an app error.
+
+If there is still no log, confirm that logging was enabled before the launch attempt. The app may have stopped before it could create a file, or its storage location may be unavailable. **A missing log is useful information too; you can report the issue without one.**
+
+</ArticleDisclosure>
+
+### 4. Turn logging off
+
+If Dockside opens, switch **Enable Advanced Logging** off in Settings. Otherwise, quit Dockside if it is running, then run:
+
+```sh
+defaults write com.hachipoo.Dockside debugModeKey -bool false
+```
+
+The preference takes effect on the next launch. Open your usual Dockside copy when ready. Detailed logging can affect performance, so leave it off after the test. Copying the raw log through Terminal does **not** turn it off automatically.
+
+## If Dockside never starts or creates a log
+
+Keep any launch error or screenshot, and mention that no Dockside log was created. You do not need to keep repeating a failed launch or reset your settings.
+
+<ArticleDisclosure id="startup-system-log" title="Optional: save a macOS startup log">
+
+If the developer asks for more startup information, run this soon after the failed launch attempt:
+
+```sh
+dockside_startup="$HOME/Downloads/Dockside-Startup-$(date +%Y%m%d-%H%M%S).log"
+/usr/bin/log show --last 10m --style compact --predicate 'process == "Dockside"' > "$dockside_startup" &&
+open -R "$dockside_startup"
+```
+
+This saves available **macOS system log entries** for the Dockside process from the last ten minutes. It is different from Dockside’s own advanced log and may be empty or incomplete. It cannot recover entries macOS did not retain. Review the file before sharing it.
+
+If macOS reports a crash, a recent Dockside report may also be available in **Console → Crash Reports**. Save only the relevant report if support requests it.
+
+</ArticleDisclosure>
+
+## Review and share the files
+
+**Enabling advanced logging and saving or copying a log does not send it anywhere.** You decide what to share. Review the ZIP or text file before attaching it privately to [hachipoo.apps@gmail.com](mailto:hachipoo.apps@gmail.com?subject=Dockside%20debug%20log), ideally in your existing support conversation.
+
+<ArticleCallout title="What can be in the files?">
+  Do not assume the complete export is anonymous. Logs, settings and crash reports can contain contextual details,
+  including folder paths and configured automations. Licence and trial data are excluded from the portable settings
+  backup. The separate **Send Crash Report to Developer** switch controls automatic crash reporting; it is not required
+  for this manual process.
+</ArticleCallout>
+
+Include these details with the file:
+
+- What happened, what you expected and the steps you tried.
+- Your Dockside and macOS versions, when available.
+- The approximate time of the failed attempt and your time zone.
+- Whether Dockside appeared in Activity Monitor, stayed running or closed immediately.
+- Any error message, screenshot or short recording, and whether reopening helped.
+
+If you could not collect a file, send those details anyway. For other symptoms, use the [Dockside troubleshooting checklist](/report-a-dockside-bug). For more about the app’s ZIP export, see the [advanced logging guide](/enabling-advanced-logging).
