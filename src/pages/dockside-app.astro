@@ -1,5 +1,6 @@
 ---
 import ShelfCapture from '~/components/common/ShelfCapture.astro';
+import TerminalCommand from '~/components/common/TerminalCommand.astro';
 import SearchDemo from '~/components/common/SearchDemo.astro';
 import RoadmapSection from '~/components/common/RoadmapSection.astro';
 import CommunityCard from '~/components/common/CommunityCard.astro';
@@ -222,35 +223,7 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g&t=52s';
       >
         Install Dockside via Homebrew
       </h2>
-      <div class="mt-6 overflow-hidden rounded-xl border border-slate-700/90 bg-[#1a1b1e] shadow-lg">
-        <div class="relative flex h-9 shrink-0 items-center justify-center border-b border-slate-600/60 bg-[#323232]">
-          <div class="absolute left-3 flex gap-1.5" aria-hidden="true">
-            <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f57] ring-1 ring-black/20"></span>
-            <span class="h-2.5 w-2.5 rounded-full bg-[#febc2e] ring-1 ring-black/20"></span>
-            <span class="h-2.5 w-2.5 rounded-full bg-[#28c840] ring-1 ring-black/20"></span>
-          </div>
-          <span class="text-[11px] font-medium text-slate-400">Terminal</span>
-        </div>
-        <div class="flex items-center gap-2 px-3 py-4 sm:px-4">
-          <span class="shrink-0 font-mono text-sm font-medium text-emerald-400" aria-hidden="true">$</span>
-          <span
-            id="dockside-brew-command-text"
-            class="min-w-0 flex-1 break-all font-mono text-sm leading-relaxed text-white"
-            >brew install --cask dockside</span
-          >
-          <button
-            type="button"
-            id="dockside-brew-copy"
-            class="inline-flex shrink-0 rounded-md bg-slate-700/90 p-2 text-slate-200 ring-1 ring-slate-600/80 transition-colors hover:bg-slate-600 hover:text-white"
-            aria-label="Copy command"
-          >
-            <span class="dockside-brew-copy-icon"><Icon name="tabler:copy" class="h-4 w-4" /></span>
-            <span class="dockside-brew-copied-icon hidden"
-              ><Icon name="tabler:check" class="h-4 w-4 text-emerald-400" /></span
-            >
-          </button>
-        </div>
-      </div>
+      <TerminalCommand command="brew install --cask dockside" />
       <button
         type="button"
         data-homebrew-modal-close
@@ -302,8 +275,6 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g&t=52s';
     function initDocksideHomebrewModal() {
       const modal = document.getElementById('dockside-homebrew-modal');
       const openBtn = document.getElementById('dockside-open-homebrew-modal');
-      const cmdEl = document.getElementById('dockside-brew-command-text');
-      const copyBtn = document.getElementById('dockside-brew-copy');
       if (!modal || !openBtn) return;
 
       const open = () => {
@@ -319,25 +290,6 @@ const featuredMacVinceUrl = 'https://www.youtube.com/watch?v=06Zn0NVoG2g&t=52s';
       modal.querySelectorAll<HTMLElement>('[data-homebrew-modal-close]').forEach((el) => {
         el.onclick = () => closeDocksideHomebrewModal();
       });
-
-      if (copyBtn && cmdEl) {
-        copyBtn.onclick = async () => {
-          const text = (cmdEl.textContent || '').trim() || 'brew install --cask dockside';
-          try {
-            await navigator.clipboard.writeText(text);
-          } catch {
-            return;
-          }
-          const ic = copyBtn.querySelector('.dockside-brew-copy-icon');
-          const ok = copyBtn.querySelector('.dockside-brew-copied-icon');
-          ic?.classList.add('hidden');
-          ok?.classList.remove('hidden');
-          setTimeout(() => {
-            ic?.classList.remove('hidden');
-            ok?.classList.add('hidden');
-          }, 1600);
-        };
-      }
     }
 
     if (!document.documentElement.dataset.docksideBrewEsc) {

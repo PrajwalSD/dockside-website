@@ -18,6 +18,16 @@ metadata:
 ---
 
 import ArticleCallout from '~/components/blog/ArticleCallout.astro';
+import TerminalCommand from '~/components/common/TerminalCommand.astro';
+
+export const commands = {
+  enable: 'defaults write com.hachipoo.Dockside debugModeKey -bool true; open -a Dockside',
+  log: 'dockside_export="$HOME/Downloads/Dockside-Debug-$(date +%Y%m%d-%H%M%S).log"; if cp "$HOME/Downloads/.Dockside/Logs/dockside_debugging_for_developer.log" "$dockside_export"; then open -R "$dockside_export"; fi',
+  settings:
+    'dockside_settings="$HOME/Downloads/Dockside-Settings-$(date +%Y%m%d-%H%M%S).plist"; dockside_backup="$(defaults read com.hachipoo.Dockside settingsBackupDirectoryPath 2>/dev/null)/Dockside-Managed-Settings.plist"; if cp -p "$dockside_backup" "$dockside_settings"; then open -R "$dockside_settings"; fi',
+  sample: '/usr/bin/sample Dockside 10 -file "$HOME/Downloads/Dockside-Sample.txt"',
+  disable: 'defaults write com.hachipoo.Dockside debugModeKey -bool false; open -a Dockside',
+};
 
 **If Dockside’s developer asks you to collect debug logs, follow one of these two methods.** Advanced logging records technical diagnostic events so the developer can follow what Dockside was doing during your test and investigate accurately.
 
@@ -76,11 +86,16 @@ Alternatively, choose **Debugging → Download Debug Log** from Dockside’s men
   <figcaption>Choose Download Debug Log to save the diagnostic ZIP.</figcaption>
 </figure>
 
-Save **`dockside_debugging_for_developer.zip`** to Downloads or another location you can easily find. The ZIP can include the diagnostic log, settings exports and recent Dockside crash reports when available.
+Save **`dockside_debugging_for_developer.zip`** to Downloads or another location you can easily find. **Settings are already included in this ZIP; you do not need to export them separately.** A successful export contains:
+
+- **`dockside_debugging_for_developer.log`** — the diagnostic log.
+- **`Dockside-Settings.csv`** — a readable table of settings and their values.
+- **`Dockside-Settings.plist`** — a portable settings backup.
+- Recent Dockside crash reports, when available.
 
 ### 4. Review and share
 
-Double-click the ZIP to extract it and inspect its contents. Open the `.log` file with TextEdit to read it.
+Double-click the ZIP in Finder to extract its contents. Open the `.log` file with TextEdit, and review **Dockside-Settings.csv** in Numbers, Excel or TextEdit. The `.plist` backup is also readable in a text editor. Send the reviewed ZIP if the developer requested the complete export.
 
 Attach the files you choose to share to your existing support conversation, or email them privately to [hachipoo.apps@gmail.com](mailto:hachipoo.apps@gmail.com?subject=Dockside%20debug%20log). Include the actions you tested, the approximate test time and your Dockside and macOS versions.
 
@@ -96,48 +111,50 @@ Return to **Enable Advanced Logging** and confirm it is off. Current versions tu
 
 Save any notes or edits. If Dockside is running, quit it using its menu or **Activity Monitor → Dockside → Stop (×) → Quit**. Confirm that the main Dockside process has ended before continuing.
 
-Open **Terminal** from **Applications → Utilities**, or find it with Command–Space. Paste these two lines and press Return:
+Open **Terminal** from **Applications → Utilities**, or find it with Command–Space. Use the copy button to copy this one-liner, paste it into Terminal and press Return:
 
-```sh
-defaults write com.hachipoo.Dockside debugModeKey -bool true
-open -a Dockside
-```
+<TerminalCommand command={commands.enable} label="Copy enable logging command" />
 
 The first command enables logging for the next launch. The second opens Dockside. No `sudo` or administrator password is required.
 
-If you have several Dockside copies, run the first line, then open your usual installed copy from Finder instead of using the second line.
+If you have several Dockside copies, run only the part before the semicolon, then open your usual installed copy from Finder instead of using `open -a Dockside`.
 
 ### 2. Perform the requested actions
 
 Follow the developer’s test steps, or repeat the actions you are reporting. Note the approximate time and your time zone. Allow about **30 seconds** after the test before copying the log.
 
-### 3. Copy the log to Downloads
+### 3. Copy the log and settings to Downloads
 
-For Dockside’s default storage location, paste this block into Terminal and press Return:
+For Dockside’s default storage location, copy this one-liner, paste it into Terminal and press Return:
 
-```sh
-dockside_export="$HOME/Downloads/Dockside-Debug-$(date +%Y%m%d-%H%M%S).log"
-cp "$HOME/Downloads/.Dockside/Logs/dockside_debugging_for_developer.log" "$dockside_export" &&
-open -R "$dockside_export"
-```
+<TerminalCommand command={commands.log} label="Copy log export command" />
 
 Finder reveals the copied file in Downloads. Its name includes the date and time, for example **`Dockside-Debug-20261212-143000.log`**. The original stays in place. This copies the raw text log rather than creating the app’s fuller diagnostic ZIP.
 
 **If you selected a different storage folder:** use that folder in place of `$HOME/Downloads` in the source path on the `cp` line. The original log is inside **`.Dockside/Logs`** within your selected folder. You can check your files storage location in Dockside’s **Advanced** settings.
 
+**Copy the settings backup as well:** use this one-liner to copy Dockside’s existing automatic portable backup to Downloads:
+
+<TerminalCommand command={commands.settings} label="Copy settings backup command" />
+
+Finder reveals **`Dockside-Settings-20261212-143000.plist`** after the copy. This uses the backup folder recorded by Dockside, rather than exporting the entire preferences database. It copies the latest available backup; check its modification date. If your version has not created an automatic backup, use **Download Debug Log** in the app to include settings, or tell the developer that no backup was available. The Terminal copies do not create the app’s ZIP or its CSV settings table.
+
+**If the developer requests a process sample:** keep Dockside running, paste this command and wait for the 10-second sample to finish:
+
+<TerminalCommand command={commands.sample} label="Copy process sample command" />
+
+The result is **`Dockside-Sample.txt`** in Downloads. A process sample records what the running process is doing; it is separate from the log and settings backup. It requires a running Dockside process and may include file paths and technical system details.
+
 ### 4. Review and share
 
-Open the copied `.log` file with TextEdit and read it before sharing. Attach it to your existing support conversation, or email it privately to [hachipoo.apps@gmail.com](mailto:hachipoo.apps@gmail.com?subject=Dockside%20debug%20log).
+Open the copied `.log` file with TextEdit and read it before sharing. Review the `.plist` settings backup and **Dockside-Sample.txt** too, if collected. Attach the requested files to your existing support conversation, or email them privately to [hachipoo.apps@gmail.com](mailto:hachipoo.apps@gmail.com?subject=Dockside%20debug%20log).
 
 Include the actions you tested, the approximate test time and your Dockside and macOS versions. If a command did not complete, share its message with the developer.
 
 ### 5. Turn logging off
 
-Quit Dockside again, then paste these lines into Terminal and press Return:
+Quit Dockside again, then copy this one-liner, paste it into Terminal and press Return:
 
-```sh
-defaults write com.hachipoo.Dockside debugModeKey -bool false
-open -a Dockside
-```
+<TerminalCommand command={commands.disable} label="Copy disable logging command" />
 
 This disables logging for the next launch and reopens Dockside. Use your usual installed copy if you have several copies. **Copying the raw log does not turn logging off automatically.** Detailed logging can affect performance, so leave it off after the test.

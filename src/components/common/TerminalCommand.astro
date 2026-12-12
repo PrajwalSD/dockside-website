@@ -1,0 +1,205 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  command: string;
+  label?: string;
+}
+const { command, label = 'Copy command' } = Astro.props;
+---
+
+<dockside-terminal-command class="terminal-command not-prose">
+  <div class="terminal-titlebar">
+    <div class="terminal-lights" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <span>Terminal</span>
+  </div>
+  <div class="terminal-body">
+    <span class="terminal-prompt" aria-hidden="true">$</span>
+    <code>{command}</code>
+    <button type="button" aria-label={label} data-copy-label={label}>
+      <span data-copy-icon><Icon name="tabler:copy" aria-hidden="true" /></span>
+      <span data-copied-icon hidden><Icon name="tabler:check" aria-hidden="true" /></span>
+    </button>
+  </div>
+  <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+</dockside-terminal-command>
+
+<script>
+  class DocksideTerminalCommand extends HTMLElement {
+    private controller?: AbortController;
+    private resetTimer?: ReturnType<typeof setTimeout>;
+
+    connectedCallback() {
+      if (this.controller) return;
+      const button = this.querySelector('button');
+      const code = this.querySelector('code');
+      const status = this.querySelector<HTMLElement>('[data-copy-status]');
+      const copyIcon = this.querySelector<HTMLElement>('[data-copy-icon]');
+      const copiedIcon = this.querySelector<HTMLElement>('[data-copied-icon]');
+      if (!button || !code) return;
+      this.controller = new AbortController();
+      button.addEventListener(
+        'click',
+        async () => {
+          try {
+            await navigator.clipboard.writeText(code.textContent || '');
+            if (!this.isConnected) return;
+            if (this.resetTimer) clearTimeout(this.resetTimer);
+            if (copyIcon) copyIcon.hidden = true;
+            if (copiedIcon) copiedIcon.hidden = false;
+            button.setAttribute('aria-label', 'Command copied');
+            if (status) status.textContent = 'Command copied to clipboard.';
+            this.resetTimer = setTimeout(() => {
+              if (copyIcon) copyIcon.hidden = false;
+              if (copiedIcon) copiedIcon.hidden = true;
+              button.setAttribute('aria-label', button.dataset.copyLabel || 'Copy command');
+              if (status) status.textContent = '';
+            }, 1600);
+          } catch {
+            if (status) status.textContent = 'Could not copy. Select the command text and copy it manually.';
+          }
+        },
+        { signal: this.controller.signal }
+      );
+    }
+
+    disconnectedCallback() {
+      this.controller?.abort();
+      this.controller = undefined;
+      if (this.resetTimer) clearTimeout(this.resetTimer);
+      const button = this.querySelector('button');
+      const copyIcon = this.querySelector<HTMLElement>('[data-copy-icon]');
+      const copiedIcon = this.querySelector<HTMLElement>('[data-copied-icon]');
+      if (copyIcon) copyIcon.hidden = false;
+      if (copiedIcon) copiedIcon.hidden = true;
+      if (button) button.setAttribute('aria-label', button.dataset.copyLabel || 'Copy command');
+      const status = this.querySelector<HTMLElement>('[data-copy-status]');
+      if (status) status.textContent = '';
+    }
+  }
+
+  if (!customElements.get('dockside-terminal-command')) {
+    customElements.define('dockside-terminal-command', DocksideTerminalCommand);
+  }
+</script>
+
+<style>
+  .terminal-command {
+    display: block;
+    min-width: 0;
+    margin-block: 1.5rem;
+    overflow: hidden;
+    border: 1px solid rgb(51 65 85 / 90%);
+    border-radius: 0.75rem;
+    background: #1a1b1e;
+    box-shadow:
+      0 10px 15px -3px rgb(0 0 0 / 10%),
+      0 4px 6px -4px rgb(0 0 0 / 10%);
+    color: #fff;
+  }
+  .terminal-titlebar {
+    position: relative;
+    display: flex;
+    height: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid rgb(71 85 105 / 60%);
+    background: #323232;
+    color: #94a3b8;
+    font-size: 0.6875rem;
+    font-weight: 500;
+  }
+  .terminal-lights {
+    position: absolute;
+    left: 0.75rem;
+    display: flex;
+    gap: 0.375rem;
+  }
+  .terminal-lights span {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: #ff5f57;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 20%);
+  }
+  .terminal-lights span:nth-child(2) {
+    background: #febc2e;
+  }
+  .terminal-lights span:nth-child(3) {
+    background: #28c840;
+  }
+  .terminal-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+  .terminal-prompt {
+    flex-shrink: 0;
+    padding-top: 0.6875rem;
+    color: #34d399;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.875rem;
+  }
+  code {
+    flex: 1;
+    min-width: 0;
+    align-self: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.65;
+    white-space: pre;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #64748b #1a1b1e;
+  }
+  code::before,
+  code::after {
+    content: none;
+  }
+  button {
+    display: inline-flex;
+    flex-shrink: 0;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgb(71 85 105 / 80%);
+    border-radius: 0.375rem;
+    background: rgb(51 65 85 / 90%);
+    color: #e2e8f0;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #475569;
+    color: #fff;
+  }
+  button:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 3px;
+  }
+  button :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+  [data-copied-icon] {
+    color: #34d399;
+  }
+  [hidden] {
+    display: none;
+  }
+  @media (max-width: 640px) {
+    .terminal-body {
+      gap: 0.5rem;
+      padding-inline: 0.75rem;
+    }
+  }
+</style>
