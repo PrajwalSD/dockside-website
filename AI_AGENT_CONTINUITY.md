@@ -1,6 +1,6 @@
 # Dockside website continuity
 
-Updated: 7 December 2026. Compact handoff for future sessions.
+Updated: 13 December 2026. Compact handoff for future sessions.
 
 ## Repository and status
 
@@ -147,3 +147,12 @@ Inside the **roadmap section, directly above the Featurebase iframe**, show **th
 - Include the user-requested /usr/bin/sample Dockside 10 -file command as an optional developer-requested process sample within the Terminal method. It requires the app process to be running; it was syntax/help-checked, not executed on the user's app.
 - TerminalCommand.astro now owns the actual Homebrew terminal-box design and copy behavior for both the product modal and guide. Keep the dark surface, macOS traffic lights, Terminal title, green prompt, fixed 44px copy button, single-line scrollable code, exact clipboard text, accessible success/failure feedback and disconnect cleanup. The Homebrew modal retains its existing open/close behavior.
 - Verification: all five guide buttons and the Homebrew button copied exact command text; keyboard activation, timed feedback reset, modal close/scroll restoration, light/dark and 390px overflow checks passed. Shell one-liners were tested on generated files with spaced paths, unchanged originals and preserved backup date. No live Dockside settings, logs or process sample were used for those tests. The mechanical design detector reported no findings.
+
+## 13 December 2026 — Reorganised settings in blog guides
+
+- All ten blog posts now use the relevant supplied 2.9.46 settings captures under `public/guides/settings-2026-12/`. These supersede the older `/recordings/settings/` images and light Diagnostics crops in articles; the product-page carousel is outside this blog refresh. Preserve existing workflow banners, shelf captures and Cling images.
+- Current page names are Profiles, Drag & Drop Behaviours, Full Screen Apps, Diagnostics and Misc, and Hotkeys and Shortcuts. Drag activation and drag-in/drag-out handling have their own page; full-screen detected/ignored lists also have their own page. The Terminal guide’s storage path is Left Shelf → Files Area → Files Work Directory. Keep its two methods, five steps per method, commands and legacy anchors unchanged.
+- Profiles contains Settings Backup export/import and named profiles. Download Debug Log is disabled until a readable log exists; the supplied screenshot shows that pre-logging state. The app ZIP already contains settings. Do not confuse the Diagnostics CSV export with the portable Profiles backup.
+- Permission instructions use Search Settings → Accessibility, then the Accessibility and Automation — System Events rows. The native checkout has a separate Permissions page beyond the supplied captures; older versions put those controls in General. Retain the existing tight permissions-row crop, which has no obsolete sidebar, rather than substituting an unrelated supplied screen.
+- Twelve supplied screenshots were used. Full-window WebPs extract the native 2960×1800 frame at (112, 76), preserving the existing rounded corners. Profiles is a focused 2324×880 crop at (700, 170). Diagnostics crops: (700, 350)/2324×660 (card), (700, 350)/2324×266 (logging), and (2194, 898)/814×78 (export controls). Encoding is lossless; no UI text is redrawn. Inline settings images link to their full-size asset for inspecting labels. Do not publish the supplied Licence screenshot, which contains masked credentials. The Help & Support capture was not needed for these instructions.
+- Validation: all 15 assets are referenced and preserve opaque source pixels and alpha; inline dimensions match their assets. All ten rendered posts retain their original publication dates; 396 local links/anchors and 23 full-size image links pass. The five Terminal commands and two-method/five-step structure are unchanged. Astro/lint/format checks, static build and SEO audit pass. Desktop usage/full-screen and 390px logging checks show loaded images and no page overflow; the full-size image link opens correctly and the checked guide has no console errors.

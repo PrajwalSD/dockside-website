@@ -1,9 +1,9 @@
 ---
 publishDate: 2024-12-25T20:17:01Z
-updateDate: 2026-12-03T00:00:00Z
+updateDate: 2026-12-13T00:00:00Z
 title: How does Dockside manage full-screen apps?
-excerpt: 'Learn how Dockside behaves with full-screen apps and use Advanced settings to stop specific apps from triggering auto-hide.'
-image: /recordings/settings/settings-09.webp
+excerpt: 'Learn how Dockside behaves with full-screen apps and use the Full Screen Apps settings page to stop specific apps from triggering auto-hide.'
+image: /guides/settings-2026-12/full-screen-apps.webp
 category: Userguides
 tags:
   - dockside
@@ -16,18 +16,30 @@ metadata:
 
 Dockside detects full-screen apps and hides its shelves while you use them. Move your pointer to the screen edge where your shelves are placed to reveal them when needed.
 
-You can also use the shelf-reveal shortcut configured in **Settings → Shortcuts**.
+You can also use the shelf-reveal shortcut configured in **Settings → Hotkeys and Shortcuts**.
 
 Some utilities or overlay windows can trigger full-screen detection even when you are not using a full-screen app. If a particular app makes Dockside hide unexpectedly, add it to **Ignored Apps**.
 
 ## Stop an app from triggering auto-hide
 
-1. Open Dockside’s **Settings** and select **Advanced** in the sidebar.
-2. Find the **Full Screen Apps** section. Click **Refresh** if you need to update the detected apps.
+1. Open Dockside’s **Settings** and select **Full Screen Apps** in the sidebar.
+2. Click **Refresh** if you need to update the detected apps.
 3. Select the app under **Detected Full Screen Apps**.
 4. Click **Add to Ignored**, which appears when you select an eligible app.
 
-![Dockside Advanced settings, showing Detected Full Screen Apps, Ignored Apps and Add App to Ignore List](/recordings/settings/settings-09.webp)
+<figure>
+  <a href="/guides/settings-2026-12/full-screen-apps.webp" target="_blank" rel="noopener">
+    <img
+      src="/guides/settings-2026-12/full-screen-apps.webp"
+      alt="Dockside’s separate Full Screen Apps page with Detected Full Screen Apps, Ignored Apps and Add App to Ignore List"
+      width="2960"
+      height="1800"
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+  <figcaption>Full Screen Apps has its own settings page. Built-in exclusions show a lock.</figcaption>
+</figure>
 
 Changes are saved automatically. Apps in **Ignored Apps** no longer trigger Dockside’s full-screen hiding behaviour.
 

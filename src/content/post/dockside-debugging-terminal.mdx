@@ -1,9 +1,9 @@
 ---
 publishDate: 2026-12-12T00:00:00Z
-updateDate: 2026-12-12T00:00:00Z
+updateDate: 2026-12-13T00:00:00Z
 title: 'How to enable Dockside debugging and export logs'
 excerpt: 'If the developer asks for debug logs, follow these steps using the app or Terminal. Review the local files before sharing them.'
-image: /guides/dockside-diagnostics-clean.webp
+image: /guides/settings-2026-12/diagnostics-and-misc.webp
 showImage: false
 category: Userguides
 author: Hachipoo Apps
@@ -48,19 +48,21 @@ export const commands = {
 
 ### 1. Enable logging
 
-Open **Dockside Settings → Advanced → Diagnostics** and turn on **Enable Advanced Logging**.
+Open **Dockside Settings → Diagnostics and Misc → Diagnostics** and turn on **Enable Advanced Logging**.
 
 Alternatively, choose **Dockside’s menu bar menu → Debugging → Enable Advanced Logging**.
 
 <figure>
-  <img
-    src="/guides/dockside-enable-logging.webp"
-    alt="Enable Advanced Logging toggle in Dockside’s red Diagnostics settings section"
-    width="2312"
-    height="190"
-    loading="lazy"
-    decoding="async"
-  />
+  <a href="/guides/settings-2026-12/enable-logging.webp" target="_blank" rel="noopener">
+    <img
+      src="/guides/settings-2026-12/enable-logging.webp"
+      alt="Enable Advanced Logging toggle in Dockside’s red Diagnostics settings section"
+      width="2324"
+      height="266"
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
   <figcaption>Turn on Enable Advanced Logging. The screenshot shows the switch off.</figcaption>
 </figure>
 
@@ -70,20 +72,25 @@ Follow the steps the developer asked you to test, or repeat the actions you are 
 
 ### 3. Export the ZIP
 
-Return to **Settings → Advanced → Diagnostics** and click **Download Debug Log**.
+Return to **Settings → Diagnostics and Misc → Diagnostics** and click **Download Debug Log**.
 
 Alternatively, choose **Debugging → Download Debug Log** from Dockside’s menu bar menu.
 
 <figure>
-  <img
-    src="/guides/dockside-export-debug-log.webp"
-    alt="Download Debug Log button in Dockside Diagnostics settings"
-    width="2312"
-    height="110"
-    loading="lazy"
-    decoding="async"
-  />
-  <figcaption>Choose Download Debug Log to save the diagnostic ZIP.</figcaption>
+  <a href="/guides/settings-2026-12/export-debug-log.webp" target="_blank" rel="noopener">
+    <img
+      src="/guides/settings-2026-12/export-debug-log.webp"
+      alt="Download Debug Log button in Dockside Diagnostics settings"
+      width="814"
+      height="78"
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+  <figcaption>
+    Download Debug Log becomes available when a readable log exists. This screenshot was taken before logging was
+    enabled.
+  </figcaption>
 </figure>
 
 Save **`dockside_debugging_for_developer.zip`** to Downloads or another location you can easily find. **Settings are already included in this ZIP; you do not need to export them separately.** A successful export contains:
@@ -131,7 +138,7 @@ For Dockside’s default storage location, copy this one-liner, paste it into Te
 
 Finder reveals the copied file in Downloads. Its name includes the date and time, for example **`Dockside-Debug-20261212-143000.log`**. The original stays in place. This copies the raw text log rather than creating the app’s fuller diagnostic ZIP.
 
-**If you selected a different storage folder:** use that folder in place of `$HOME/Downloads` in the source path on the `cp` line. The original log is inside **`.Dockside/Logs`** within your selected folder. You can check your files storage location in Dockside’s **Advanced** settings.
+**If you selected a different storage folder:** use that folder in place of `$HOME/Downloads` in the source path on the `cp` line. The original log is inside **`.Dockside/Logs`** within your selected folder. Check **Settings → Left Shelf → Files Area → Files Work Directory** for your storage location.
 
 **Copy the settings backup as well:** use this one-liner to copy Dockside’s existing automatic portable backup to Downloads:
 

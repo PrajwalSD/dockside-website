@@ -1,9 +1,9 @@
 ---
 publishDate: 2026-12-07T00:00:00Z
-updateDate: 2026-12-12T00:00:00Z
+updateDate: 2026-12-13T00:00:00Z
 title: 'Help with Dockside'
 excerpt: 'Find your issue below and try its short checklist. Still stuck? You can email me without collecting logs.'
-image: /guides/dockside-diagnostics-clean.webp
+image: /guides/settings-2026-12/diagnostics-and-misc.webp
 showImage: false
 category: Userguides
 author: Hachipoo Apps
@@ -74,7 +74,7 @@ You do not need to reinstall Dockside or reset your settings before asking for h
 <ArticleDisclosure id="a-shelf-is-missing-or-in-the-wrong-place" title="A shelf is missing or in the wrong place" group="dockside-issues">
 
 1. Move your pointer to the screen edge where the shelf normally lives. It may be hidden automatically.
-2. Check your shelf’s position and display in **Settings → General**, and its hiding options in **Dock Behaviours**. Check **Settings → Shortcuts** for your shelf-reveal shortcut.
+2. Check your shelf’s position and display in **Settings → General**, and its hiding options in **Dock Behaviours**. Check **Settings → Hotkeys and Shortcuts** for your shelf-reveal shortcut.
 3. If the settings look right, save any edits, quit Dockside from its menu bar menu and reopen it. For problems with a full-screen app or a particular window, use the [full-screen and auto-hide guide](/dockside-and-full-screen-apps).
 
 **Still missing or misplaced?** [Email me](#still-need-help) which shelf is affected, your number of displays and Dock position, and whether it follows waking, changing displays or switching Spaces. A screenshot showing the Dock and screen edge helps.
@@ -83,7 +83,7 @@ You do not need to reinstall Dockside or reset your settings before asking for h
 
 <ArticleDisclosure id="2-check-accessibility-and-automation-permissions" title="Dragging, dropping or a file action isn’t working" group="dockside-issues">
 
-1. Open **Dockside Settings → General → Permissions**. Check **Accessibility** and **Automation — System Events**.
+1. Open **Dockside Settings** and search for **Accessibility**. Check **Accessibility** and **Automation — System Events**.
 2. If a row says **Access required**, click **Open Settings** and review Dockside’s access. Reopen Dockside if macOS asks. **Not checked** does not necessarily mean permission was denied; use the [permissions guide](/dockside-permissions-mac) to check.
 3. Retry with a harmless local file. If an action uses another app or a Shortcut, check that it works in that app too.
 
@@ -154,19 +154,21 @@ Include the action before the problem and its result. Hide unrelated private con
 
 Use this when I ask for more detail about an issue. You do not need it for your first email.
 
-1. Open **Settings → Advanced → Diagnostics**, the red section below.
+1. Open **Settings → Diagnostics and Misc → Diagnostics**, the red section below.
 2. Turn on **Enable Advanced Logging**, then repeat the problem. Note the time and your time zone.
 3. Click **Download Debug Log**, save the ZIP, review it and email it privately to me. Check that logging is off afterwards; current versions turn it off after a successful export.
 
 <figure>
-  <img
-    src="/guides/dockside-diagnostics-clean.webp"
-    alt="Dockside Diagnostics settings with Enable Advanced Logging and Download Debug Log"
-    width="2352"
-    height="674"
-    loading="lazy"
-    decoding="async"
-  />
+  <a href="/guides/settings-2026-12/diagnostics.webp" target="_blank" rel="noopener">
+    <img
+      src="/guides/settings-2026-12/diagnostics.webp"
+      alt="Dockside Diagnostics settings with Enable Advanced Logging and Download Debug Log"
+      width="2324"
+      height="660"
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
 </figure>
 
 <span id="5-save-review-and-email-the-debug-zip" />
