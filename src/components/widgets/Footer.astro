@@ -1,6 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { getHomePermalink } from '~/utils/permalinks';
+import KoFiSupport from '~/components/common/KoFiSupport.astro';
 interface Link {
   text?: string;
   href?: string;
@@ -165,6 +166,7 @@ const legalLinks = secondaryLinks.filter(({ text }) => legalNames.has(text || ''
             ))
           }
         </div>
+        <KoFiSupport />
       </div>
     </div>
     <div class="footer-bottom">
@@ -408,7 +410,7 @@ const legalLinks = secondaryLinks.filter(({ text }) => legalNames.has(text || ''
   }
   @media (max-width: 1000px) {
     .footer-main {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(210px, 1fr);
       gap: 2rem;
     }
     .footer-brand {

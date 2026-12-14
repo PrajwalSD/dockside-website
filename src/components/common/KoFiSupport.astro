@@ -1,0 +1,75 @@
+---
+// The official widget writes into its document; keep it out of Astro's page swaps.
+const widgetDocument = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+      html { color-scheme: light dark; }
+      html, body { margin: 0; background: transparent; }
+      body { padding: 6px; font-family: Helvetica, sans-serif; }
+      [hidden] { display: none !important; }
+      .kofi-embed a.kofi-button, .kofi-fallback {
+        box-sizing: border-box;
+        min-height: 44px;
+        line-height: 40px !important;
+        box-shadow: 0 2px 6px rgb(3 6 32 / 16%);
+      }
+      .kofi-embed a.kofi-button span.kofitext, .kofi-fallback {
+        color: #13213c !important;
+      }
+      .kofi-fallback {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 12px;
+        border-radius: 7px;
+        background: #72a4f2;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      a:focus-visible { outline: 2px solid #0161ef; outline-offset: 3px; }
+      @media (prefers-reduced-motion: reduce) {
+        .kofi-embed .kofitext img.kofiimg { animation: none !important; }
+      }
+    </style>
+  </head>
+  <body class="kofi-embed">
+    <a id="kofi-fallback" class="kofi-fallback" href="https://ko-fi.com/P5P615YXLE" target="_blank" rel="noopener noreferrer">Support me on Ko-fi</a>
+    <script src="https://storage.ko-fi.com/cdn/widget/Widget_2.js"></script>
+    <script>
+      if (typeof kofiwidget2 !== 'undefined') {
+        kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'P5P615YXLE');
+        kofiwidget2.draw();
+        document.getElementById('kofi-fallback').hidden = true;
+      }
+      document.addEventListener('DOMContentLoaded', function () {
+        var button = document.querySelector('a.kofi-button');
+        if (button) button.rel = 'noopener noreferrer';
+      });
+    </script>
+  </body>
+</html>`;
+---
+
+<iframe
+  title="Support me on Ko-fi"
+  srcdoc={widgetDocument}
+  width="240"
+  height="60"
+  loading="lazy"
+  sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+  referrerpolicy="no-referrer"></iframe>
+
+<style>
+  iframe {
+    display: block;
+    width: 240px;
+    max-width: 100%;
+    height: 60px;
+    margin-top: 1rem;
+    margin-left: -6px;
+    border: 0;
+  }
+</style>

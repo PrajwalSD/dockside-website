@@ -1,6 +1,6 @@
 # Dockside website continuity
 
-Updated: 13 December 2026. Compact handoff for future sessions.
+Updated: 14 December 2026. Compact handoff for future sessions.
 
 ## Repository and status
 
@@ -156,3 +156,10 @@ Inside the **roadmap section, directly above the Featurebase iframe**, show **th
 - Permission instructions use Search Settings → Accessibility, then the Accessibility and Automation — System Events rows. The native checkout has a separate Permissions page beyond the supplied captures; older versions put those controls in General. Retain the existing tight permissions-row crop, which has no obsolete sidebar, rather than substituting an unrelated supplied screen.
 - Twelve supplied screenshots were used. Full-window WebPs extract the native 2960×1800 frame at (112, 76), preserving the existing rounded corners. Profiles is a focused 2324×880 crop at (700, 170). Diagnostics crops: (700, 350)/2324×660 (card), (700, 350)/2324×266 (logging), and (2194, 898)/814×78 (export controls). Encoding is lossless; no UI text is redrawn. Inline settings images link to their full-size asset for inspecting labels. Do not publish the supplied Licence screenshot, which contains masked credentials. The Help & Support capture was not needed for these instructions.
 - Validation: all 15 assets are referenced and preserve opaque source pixels and alpha; inline dimensions match their assets. All ten rendered posts retain their original publication dates; 396 local links/anchors and 23 full-size image links pass. The five Terminal commands and two-method/five-step structure are unchanged. Astro/lint/format checks, static build and SEO audit pass. Desktop usage/full-screen and 390px logging checks show loaded images and no page overflow; the full-size image link opens correctly and the checked guide has no console errors.
+
+## 14 December 2026 — Ko-fi footer support button
+
+- The shared footer includes the requested official Ko-fi widget beneath the social links: “Support me on Ko-fi”, background `#72a4f2`, account `P5P615YXLE`. `KoFiSupport.astro` puts the unmodified vendor init/draw API in a lazy, sandboxed srcdoc iframe because `draw()` uses document.writeln, which must not run in Astro's parent document during page swaps. No allow-same-origin permission is needed; outgoing links use noopener/noreferrer. A direct support link remains when the vendor script or JavaScript is unavailable.
+- Keep `color-scheme: light dark` on the iframe document's html so its transparent canvas follows the parent theme; a default light canvas painted an opaque white block in dark mode. The supplied blue is unchanged, with dark text for readable contrast, a 44px target, a focus ring and reduced-motion handling. Helvetica is only the vendor-compatible fallback; the widget supplies its own Quicksand font.
+- At 601–1000px, reserve a 210px minimum for the community column so the button and frame padding fit. Smaller phones retain the existing full-width community row. Verified desktop dark mode, light mode at 390px, 640/768px containment, keyboard Tab entry/focus, exact destination/colour and one widget after homepage-to-blog client navigation. Fresh code review returned ship at code-review scope; visual checks were performed separately in CUA.
+- Astro/lint/format checks, build and SEO pass. The generated Changelog.html needed formatting to clear a pre-existing Prettier failure; its release text/styles are unchanged. The one mechanical detector pass flagged the intentional widget fallback font and existing legacy changelog contrast/type styles; those legacy styles were not redesigned as part of this footer addition.
