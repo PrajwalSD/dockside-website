@@ -1,6 +1,6 @@
 ---
 publishDate: 2026-12-07T00:00:00Z
-updateDate: 2026-12-13T00:00:00Z
+updateDate: 2026-12-19T00:00:00Z
 title: 'Help with Dockside'
 excerpt: 'Find your issue below and try its short checklist. Still stuck? You can email me without collecting logs.'
 image: /guides/settings-2026-12/diagnostics-and-misc.webp
@@ -45,15 +45,17 @@ This includes a spinning beachball or a **“Dockside” failed to quit and is n
 
 <ArticleDisclosure id="save-an-activity-monitor-process-sample-before-force-quitting" title="Optional: save a process sample before force quitting">
 
-This helps investigate a freeze, even if Dockside’s Settings will not open.
+Leave Dockside running while it is frozen. Sampling helps investigate the freeze, even if Dockside’s Settings will not open, and does not require advanced logging to be enabled.
 
 1. Open **Activity Monitor** from **Applications → Utilities**, or find it with **Command–Space**.
-2. Search for **Dockside** and select its main process. If it is missing, choose **View → All Processes**.
-3. Open the toolbar’s **More (…)** menu and choose **Sample Process**.
-4. When it finishes, click **Save…** and save the text report.
+2. Choose **View → All Processes**, search for **Dockside** and select its main process. It may be marked **Not Responding**.
+3. Open the toolbar’s **More (…)** menu and choose **Sample Process**. Wait for the sample to finish.
+4. In the sample report window, click **Save…** and save it to Downloads as **`Dockside-Sample.txt`**.
 5. Review it, then attach it privately to your support email. It may contain file paths and device details.
 
 Capture the sample while Dockside is still stuck. A sample taken after reopening the app cannot show the earlier freeze. See [Apple’s Activity Monitor guide](https://support.apple.com/guide/activity-monitor/run-system-diagnostics-actmntr2225/mac) for more help.
+
+The sample is a separate text file, not a Dockside debug ZIP. If you prefer Terminal, use the [10-second process sample command](/dockside-debugging-terminal#terminal-process-sample).
 
 </ArticleDisclosure>
 

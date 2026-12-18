@@ -1,6 +1,6 @@
 ---
 publishDate: 2026-12-12T00:00:00Z
-updateDate: 2026-12-13T00:00:00Z
+updateDate: 2026-12-19T00:00:00Z
 title: 'How to enable Dockside debugging and export logs'
 excerpt: 'If the developer asks for debug logs, follow these steps using the app or Terminal. Review the local files before sharing them.'
 image: /guides/settings-2026-12/diagnostics-and-misc.webp
@@ -18,6 +18,7 @@ metadata:
 ---
 
 import ArticleCallout from '~/components/blog/ArticleCallout.astro';
+import ArticleDisclosure from '~/components/blog/ArticleDisclosure.astro';
 import TerminalCommand from '~/components/common/TerminalCommand.astro';
 
 export const commands = {
@@ -33,6 +34,8 @@ export const commands = {
 
 - [**Method 1: Via App**](#method-1-via-app)
 - [**Method 2: Via Terminal**](#method-2-via-terminal)
+
+**If Dockside is already frozen:** leave it running and save a process sample **before force quitting, restarting or reopening it**. Follow the [Activity Monitor steps](#sample-a-frozen-process) or use the [Terminal sample command](#terminal-process-sample). Sampling works even when Dockside’s Settings will not open and does not require advanced logging to be enabled.
 
 <ArticleCallout title="Local and transparent">
   Enabling advanced logging, exporting a ZIP or copying a log **does not send anything automatically**. The files stay
@@ -69,6 +72,22 @@ Alternatively, choose **Dockside’s menu bar menu → Debugging → Enable Adva
 ### 2. Perform the requested actions
 
 Follow the steps the developer asked you to test, or repeat the actions you are reporting. Keep logging on throughout the test. Note the approximate time and your time zone, then allow about **30 seconds** before exporting.
+
+<ArticleDisclosure id="sample-a-frozen-process" title="Optional: save a process sample if Dockside freezes">
+
+If Dockside stops responding, collect the sample while it is still stuck; you do not need to wait 30 seconds or open Dockside’s Settings.
+
+1. Open **Activity Monitor** from **Applications → Utilities**, or find it with **Command–Space**.
+2. Choose **View → All Processes**, search for **Dockside** and select its main process. It may be marked **Not Responding**.
+3. Open the toolbar’s **More (…)** menu and choose **Sample Process**. Wait for the sample to finish.
+4. In the sample report window, click **Save…** and save it to Downloads as **`Dockside-Sample.txt`**.
+5. Open the saved text report and review it before attaching it privately to your support conversation. It may contain file paths and technical system details.
+
+You can then [force quit and reopen Dockside](/report-a-dockside-bug#dockside-not-responding-or-failed-to-quit), and continue with the log export if logging was enabled. The sample is a separate text file; attach it alongside the debug ZIP if requested. A sample taken after reopening Dockside cannot show the earlier freeze.
+
+See [Apple’s Activity Monitor guide](https://support.apple.com/guide/activity-monitor/run-system-diagnostics-actmntr2225/mac) for more about process samples.
+
+</ArticleDisclosure>
 
 ### 3. Export the ZIP
 
@@ -116,6 +135,8 @@ Return to **Enable Advanced Logging** and confirm it is off. Current versions tu
 
 ### 1. Quit Dockside and enable logging
 
+If Dockside is already frozen, [save a process sample first](#terminal-process-sample), before ending the stuck process. You do not need to enable logging or restart the app to take that sample.
+
 Save any notes or edits. If Dockside is running, quit it using its menu or **Activity Monitor → Dockside → Stop (×) → Quit**. Confirm that the main Dockside process has ended before continuing.
 
 Open **Terminal** from **Applications → Utilities**, or find it with Command–Space. Use the copy button to copy this one-liner, paste it into Terminal and press Return:
@@ -129,6 +150,8 @@ If you have several Dockside copies, run only the part before the semicolon, the
 ### 2. Perform the requested actions
 
 Follow the developer’s test steps, or repeat the actions you are reporting. Note the approximate time and your time zone. Allow about **30 seconds** after the test before copying the log.
+
+If Dockside freezes during the test, [collect a process sample immediately](#terminal-process-sample) while it is still stuck, before force quitting or reopening it.
 
 ### 3. Copy the log and settings to Downloads
 
@@ -146,11 +169,13 @@ Finder reveals the copied file in Downloads. Its name includes the date and time
 
 Finder reveals **`Dockside-Settings-20261212-143000.plist`** after the copy. This uses the backup folder recorded by Dockside, rather than exporting the entire preferences database. It copies the latest available backup; check its modification date. If your version has not created an automatic backup, use **Download Debug Log** in the app to include settings, or tell the developer that no backup was available. The Terminal copies do not create the app’s ZIP or its CSV settings table.
 
-**If the developer requests a process sample:** keep Dockside running, paste this command and wait for the 10-second sample to finish:
+<span id="terminal-process-sample" />
+
+**If Dockside is frozen or the developer requests a process sample:** leave the Dockside process running, even if it is not responding. Open Terminal, paste this command and press Return. Wait for the 10-second sample to finish **before force quitting or reopening Dockside**:
 
 <TerminalCommand command={commands.sample} label="Copy process sample command" />
 
-The result is **`Dockside-Sample.txt`** in Downloads. A process sample records what the running process is doing; it is separate from the log and settings backup. It requires a running Dockside process and may include file paths and technical system details.
+The result is **`Dockside-Sample.txt`** in Downloads. A process sample records what the running process is doing; it is separate from the log and settings backup. Advanced logging does not need to be enabled. The sample may include file paths and technical system details. If Dockside has already quit, a new sample cannot capture the earlier freeze.
 
 ### 4. Review and share
 

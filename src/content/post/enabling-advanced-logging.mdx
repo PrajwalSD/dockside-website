@@ -1,6 +1,6 @@
 ---
 publishDate: 2024-12-24T18:33:01Z
-updateDate: 2026-12-13T00:00:00Z
+updateDate: 2026-12-19T00:00:00Z
 title: 'How to enable advanced logging and share Dockside debug logs'
 excerpt: 'Enable logging, reproduce the issue, then save and review a local debug ZIP before emailing the developer. Includes current Diagnostics screenshots.'
 image: /guides/settings-2026-12/diagnostics.webp
@@ -23,6 +23,8 @@ Advanced logging records detailed diagnostic events locally so Dockside’s deve
 If you have not contacted support yet, start with the [restart, permissions and bug-report checklist](/report-a-dockside-bug). Logging is normally a focused troubleshooting step requested by the developer; detailed recording can affect performance, so leave it off during ordinary use.
 
 For two step-by-step methods, follow [how to enable Dockside debugging and export logs](/dockside-debugging-terminal): **Via App** or **Via Terminal**.
+
+**If Dockside is already frozen:** [save a process sample in Activity Monitor](/dockside-debugging-terminal#sample-a-frozen-process) **before force quitting, restarting or reopening it**. You can sample a stuck process even if its Settings will not open and advanced logging was never enabled.
 
 ## 1. Enable Advanced Logging
 
@@ -54,6 +56,10 @@ Repeat the actions that cause the issue. For example, perform the same drag, ope
 Note the approximate time and your time zone, and keep the steps short enough to describe in your report. If possible, use a harmless sample file that behaves the same way. If the issue only happens occasionally, leave logging enabled for the focused test and download the log soon after it occurs.
 
 A screenshot or short video complements the trace: it shows the visible result, while the log helps explain what Dockside was doing. Follow the [screen capture steps](/report-a-dockside-bug#3-send-a-screenshot-or-a-short-recording) if you need help recording it.
+
+### If Dockside freezes during the test
+
+Leave it running and [collect a process sample](/dockside-debugging-terminal#sample-a-frozen-process) while it is still stuck. After saving the sample, you can [force quit and reopen Dockside](/report-a-dockside-bug#dockside-not-responding-or-failed-to-quit), then try exporting the log. Review and attach **`Dockside-Sample.txt`** alongside the ZIP; the sample is a separate file and is not automatically included in the export.
 
 ## 3. Download the debug ZIP
 
